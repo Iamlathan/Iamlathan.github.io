@@ -10,14 +10,18 @@
 <meta name="theme-color" content="#17181a">
 <meta property="og:title" content="Westbrook Body and Tire | Waco, Texas">
 <meta property="og:description" content="Auto body, paint and tires in Waco, Texas. Call 254 555 0149.">
-<meta property="og:image" content="https://granitecitydigital.me/designs/westbrook-body-and-tire/hero-shop-1600.webp">
+<meta property="og:image" content="https://granitecitydigital.me/designs/westbrook-body-and-tire/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://granitecitydigital.me/designs/westbrook-body-and-tire/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h26l6 6v26H0z' fill='%23c1121f'/%3E%3Ccircle cx='16' cy='16' r='13' fill='%2317191c'/%3E%3Cpath d='M27.9 16L29.4 16M27.3 19.7L28.7 20.1M25.6 23L26.8 23.9M23 25.6L23.9 26.8M19.7 27.3L20.1 28.7M16 27.9L16 29.4M12.3 27.3L11.9 28.7M9 25.6L8.1 26.8M6.4 23L5.2 23.9M4.7 19.7L3.3 20.1M4.1 16L2.6 16M4.7 12.3L3.3 11.9M6.4 9L5.2 8.1M9 6.4L8.1 5.2M12.3 4.7L11.9 3.3M16 4.1L16 2.6M19.7 4.7L20.1 3.3M23 6.4L23.9 5.2M25.6 9L26.8 8.1M27.3 12.3L28.7 11.9' stroke='%23c1121f' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='7.4' fill='%23d5d9dd'/%3E%3Ccircle cx='16' cy='12.1' r='1.25' fill='%2317191c'/%3E%3Ccircle cx='19.7' cy='14.8' r='1.25' fill='%2317191c'/%3E%3Ccircle cx='18.3' cy='19.2' r='1.25' fill='%2317191c'/%3E%3Ccircle cx='13.7' cy='19.2' r='1.25' fill='%2317191c'/%3E%3Ccircle cx='12.3' cy='14.8' r='1.25' fill='%2317191c'/%3E%3C/svg%3E" type="image/svg+xml">
-<link rel="preload" as="image" type="image/webp" imagesrcset="hero-shop-800.webp 800w, hero-shop-1600.webp 1488w" imagesizes="(max-width:1000px) 160vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="film/poster-port.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="film/poster-land.webp" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/fira-sans-400-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/rajdhani-700-latin.woff2" crossorigin>
+<link rel="stylesheet" href="film/film.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* web fonts, served from this site (SIL Open Font License); latin and latin-ext only */
@@ -53,6 +57,7 @@
   --body:"Fira Sans","Fira fb",system-ui,-apple-system,"Segoe UI",sans-serif;
   /* type: five steps */
   --t-small:.875rem;
+  --t-desc:1rem;   /* card and list descriptions: 16 px on phones and tablets, 17 px on laptops */
   --t-body:1.0625rem;
   --t-lead:clamp(1.125rem,1.05rem + .35vw,1.3125rem);
   --t-h3:clamp(1.5rem,1.3rem + .6vw,1.875rem);
@@ -92,10 +97,12 @@ h1,h2,h3{font-family:var(--head);font-weight:700;text-transform:uppercase;letter
 p{text-wrap:pretty}
 .wrap{max-width:calc(var(--wrap) + var(--m)*2);margin-inline:auto;padding-inline:var(--m)}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--text);color:var(--bg);padding:10px 14px;font-size:var(--t-small);text-decoration:none;border-radius:var(--r1)}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--text);color:var(--bg);padding:11px 14px;font-size:var(--t-small);text-decoration:none;border-radius:var(--r1)}
 .skip:focus{top:12px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (min-width:1100px){body{font-size:1.125rem}}
+@media (min-width:1100px){body{font-size:1.125rem}:root{--t-desc:1.0625rem}}
+/* short last lines: answers, list items and descriptions even out their breaks */
+:where(.board,.sec,.band) :is(dd,dt,li){text-wrap:pretty}
 .ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
 /* section label: a red cut tab and a word */
 .label{display:inline-flex;align-items:flex-start;gap:10px;margin-bottom:var(--sp4);font:700 .9375rem/1.35 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--red-t);text-wrap:balance}
@@ -160,16 +167,80 @@ p{text-wrap:pretty}
 .hero .lead{margin-top:20px;font-size:var(--t-lead);max-width:46ch;color:#dfe1e4}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 
+/* hero film: the hero text sits over the first frame, then the wheel comes apart as the page scrolls.
+   Stage height: the screen under the sticky header on laptops, above the call bar on phones. */
+.film{--stick:0px;--sh:calc(100vh - var(--stick) - var(--bar));--film-bg:var(--deep);--film-accent:var(--red);--film-accent-t:var(--red-t)}
+@supports (height:100svh){.film{--sh:calc(100svh - var(--stick) - var(--bar))}}
+@media (min-width:900px){.film{--stick:var(--head-h)}}
+.film .hero{align-self:start;z-index:2;background:none}
+.film .hero::after{background:linear-gradient(90deg,rgba(14,15,16,.88) 0%,rgba(14,15,16,.62) 38%,rgba(14,15,16,0) 64%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 86%,transparent 100%)}
+/* portrait tablets without the film (reduced motion, scripts off): the poster fits the height so the wheel stays whole */
+.film-stage{container-type:size}
+@container (min-aspect-ratio: 9/16) and (max-aspect-ratio: 1/1){.film-poster img{object-fit:contain}}
+/* laptops and landscape tablets: the headline and the lead line stay left of the wheel on the first frame.
+   --fw is the cover-fitted frame width, --tl the text's left edge; the tire's left edge sits at 0.523 (headline rows)
+   and 0.534 (lead rows) of the frame width; 6.87 is the headline's longest line in em. Today's sizes stay the maximum. */
+@media (min-width:641px) and (min-aspect-ratio:1/1){
+  .film{--fw:max(100vw, calc((100svh - var(--stick)) * 1.7778));--tl:max(var(--m), calc((100vw - 1280px) / 2))}
+  .film .hero h1{font-size:min(var(--t-h1), calc((50vw + 0.023 * var(--fw) - var(--tl) - 32px) / 6.87))}
+  .film .hero .lead{max-width:min(46ch, calc(50vw + 0.034 * var(--fw) - var(--tl) - 32px))}
+}
+/* stage lines: top left under the header on laptops (the parts fill the middle and bottom) */
+.film-lines{top:0;bottom:auto}
+.film-lines .film-in{padding-top:clamp(20px,4vh,36px)}
+.film-kick{display:flex;align-items:center;gap:10px;font:700 .875rem/1.2 var(--head);letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.film-kick::before{content:"";flex:none;width:12px;height:12px;background:var(--red);clip-path:polygon(0 0,60% 0,100% 40%,100% 100%,0 100%)}
+.film-say{margin-top:8px;font:700 clamp(1.5rem,1.15rem + .95vw,2.25rem)/1.02 var(--head);text-transform:uppercase;letter-spacing:.01em;color:#fff;max-width:34ch;text-wrap:balance}
+.film-line{align-self:start}
+/* part tags: number and name in the heading face, the fact in the body face */
+.film-tag{font:400 14px/1.35 var(--body);max-width:240px}
+.film-tag b{font:700 15px/1.15 var(--head);letter-spacing:.06em;text-transform:uppercase}
+.film-tag em{color:#d0d3d7}
+/* reduced motion: the line-up still and the seven facts as a plain list */
+.film-still{padding-block:var(--sp6) calc(var(--sp8) + var(--sp6));background:var(--deep)}
+.film-still-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--sp6);align-items:center}
+.film-still img{width:100%;height:auto;border-radius:var(--r3);box-shadow:var(--lift1)}
+.film-still-list{display:grid;gap:var(--sp3);padding-left:1.6em;color:var(--chrome);font-size:.9688rem}
+.film-still-list li::marker{color:var(--red-t);font:700 1rem var(--head)}
+.film-still-list b{display:block;color:#fff;font:700 1.125rem/1.2 var(--head);text-transform:uppercase;letter-spacing:.04em}
+.film-still-list li{text-wrap:pretty}
+/* phones and portrait tablets (the portrait frames): the shade travels with the text block, so it sits behind the words at every height */
+@media (max-width:640px),(max-aspect-ratio:1/1){
+  .film .hero::after{display:none}
+  .film .hero .wrap::before{content:"";position:absolute;left:0;right:0;top:-72px;bottom:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(14,15,16,0) 0,rgba(14,15,16,.84) 72px,rgba(14,15,16,.9) 100%);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 40px),transparent 100%)}
+}
+@media (max-width:960px){.film-still-in{grid-template-columns:minmax(0,1fr)}}
+/* the portrait still: a 3:4 crop centered on the parts (they sit between 10.7% and 79% of the frame height) */
+@media (max-aspect-ratio:1/1){.film-still img{aspect-ratio:3/4;object-fit:cover;object-position:50% 29%}}
+/* phones and portrait tablets: the stage line and the newest fact sit at the bottom, above the call bar, small */
+@media (max-width:640px),(max-aspect-ratio:1/1){
+  .film-lines{top:auto;bottom:0;padding-bottom:14px;background:linear-gradient(0deg,rgba(14,15,16,.92) 60%,rgba(14,15,16,0))}
+  .film-lines .film-in{padding-top:22px}
+  .film-line{align-self:end}
+  .film-kick{font-size:.75rem}
+  .film-say{margin-top:4px;font-size:1.125rem}
+  .film-fact{margin-top:6px;font-size:.875rem;line-height:1.4;color:#e4e6e9;min-height:2.8em}
+  .film-fact b{color:#fff}
+  /* short phone stages: while a part's fact shows, the panel keeps the kicker and the fact, so it stays clear of the hub */
+  .film.is-short .film-lines{padding-bottom:10px}
+  .film.is-short .film-lines .film-in{padding-top:14px}
+  .film.is-short .film-lines:has(.film-fact.on) .film-say{display:none}
+  .film.is-short .film-fact{margin-top:4px;font-size:.8125rem;min-height:0}
+}
+
 /* the shop board: a floating panel that overlaps the bottom of the hero */
 .board{position:relative;z-index:3;margin-top:calc(var(--sp8) * -1)}
 .board .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.9fr);gap:var(--sp2);padding:var(--sp2);background:var(--s1);border-radius:var(--r3);box-shadow:var(--lift2)}
-.lane{display:grid;grid-template-columns:36% minmax(0,1fr);gap:var(--sp4);align-items:stretch;padding:var(--sp3);border-radius:var(--r2);background:var(--s2);text-decoration:none;color:var(--text);box-shadow:var(--lift1)}
+/* the photo gives up width before the lane name wraps (the name, arrow and gaps need about 228 px) */
+.lane{display:grid;grid-template-columns:clamp(80px,calc(100% - 228px),36%) minmax(0,1fr);gap:var(--sp4);align-items:stretch;padding:var(--sp3);border-radius:var(--r2);background:var(--s2);text-decoration:none;color:var(--text);box-shadow:var(--lift1)}
 .lane img{width:100%;height:100%;min-height:120px;object-fit:cover;border-radius:var(--r1)}
 .lane > div{padding:var(--sp2) var(--sp2) var(--sp2) 0}
 .lane b{display:flex;align-items:center;justify-content:space-between;gap:var(--sp2);font:700 1.5rem/1 var(--head);text-transform:uppercase;letter-spacing:.02em}
 .lane b svg{width:18px;height:18px;color:var(--red-t);transition:transform 220ms var(--ease)}
-.lane ul{list-style:none;padding:0;margin-top:var(--sp2);display:flex;flex-wrap:wrap;gap:2px 0;font-size:.9375rem;color:var(--chrome)}
-.lane li:not(:last-child)::after{content:"\00b7";padding-inline:6px;color:var(--s3)}
+/* a dot before every item; the list starts one dot width to the left and that strip is clipped,
+   so a dot shows only between two items on the same line, never at a line end */
+.lane ul{--dot:calc(.24em + 12px);list-style:none;padding:0;margin-top:var(--sp2);margin-left:calc(var(--dot) * -1);clip-path:inset(0 0 0 var(--dot));display:flex;flex-wrap:wrap;gap:2px 0;font-size:var(--t-desc);color:var(--chrome)}
+.lane li::before{content:"\00b7";display:inline-block;width:var(--dot);text-align:center;color:var(--s3)}
 @media (hover:hover) and (pointer:fine){.lane:hover b svg{transform:translateX(3px)}}
 .reach{padding:var(--sp4) var(--sp5);display:grid;align-content:start;gap:var(--sp2)}
 .reach h2{font:700 1.25rem/1 var(--head);letter-spacing:.06em;color:var(--chrome)}
@@ -207,10 +278,10 @@ p{text-wrap:pretty}
 .spec div{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:4px 20px;padding:14px 20px}
 .spec div+div{box-shadow:inset 0 1px 0 var(--s2)}
 .spec dt{font:700 1.25rem/1.15 var(--head);text-transform:uppercase;letter-spacing:.02em}
-.spec dd{margin:0;color:var(--chrome);font-size:.9688rem}
+.spec dd{margin:0;color:var(--chrome);font-size:var(--t-desc)}
 .note{margin-top:var(--sp4);background:var(--s2);border-radius:var(--r2);padding:20px 22px;box-shadow:var(--lift1)}
 .note h3{font:600 1.0625rem/1.3 var(--body);text-transform:none;letter-spacing:0;color:#fff;margin-bottom:6px}
-.note p{color:var(--chrome);font-size:.9688rem}
+.note p{color:var(--chrome);font-size:var(--t-desc)}
 
 /* row under a service: when to come in, what happens, quick facts */
 .more{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--sp5);margin-top:var(--sp8);align-items:stretch}
@@ -232,10 +303,10 @@ p{text-wrap:pretty}
 .facts{background:var(--deep)!important;box-shadow:inset 0 0 0 1px var(--s2)!important}
 .facts dl{display:grid;gap:var(--sp5);align-content:center;height:100%}
 .facts dt{font:700 .9375rem/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--red-t)}
-.facts dd{margin:2px 0 0;font-size:.9688rem}
+.facts dd{margin:2px 0 0;font-size:var(--t-desc)}
 .facts a{text-decoration-color:var(--red);text-decoration-thickness:2px}
 .more .facts.wide{grid-column:1/-1;padding-block:var(--sp5)}
-.more .facts.wide dl{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.more .facts.wide dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
 
 /* tires band: a dim tread photo sits behind the band, faded out to the left */
 .tires{position:relative;background:var(--s1);overflow:hidden}
@@ -260,18 +331,22 @@ p{text-wrap:pretty}
 .parts dd{margin:0;color:var(--chrome)}
 .js .parts div{display:none}
 .js .parts div.on{display:grid;animation:swap 260ms var(--ease)}
-.reader .ex{margin-top:16px;font-size:.875rem;color:#9ea3aa}
+.reader .ex{margin-top:16px;font-size:1rem;color:#9ea3aa}
 
 /* gallery: the shop wall, rounded tiles with room between them */
 .wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(120px,12vw,176px);gap:var(--sp4);margin-top:var(--sp7);grid-template-areas:"a a a a a a a b b b c c" "a a a a a a a b b b c c" "d d d e e e e b b b c c" "d d d e e e e f f f f f"}
 .wall .ph{box-shadow:var(--lift1)}
 .wall img{transition:transform 700ms var(--ease)}
-.g1{grid-area:a}.g2{grid-area:b}.g3{grid-area:c}.g4{grid-area:d}.g5{grid-area:e}.g6{grid-area:f}
+.g1{grid-area:a}.g2{grid-area:b}.g3{grid-area:c}
+/* painter tile: on laptops the tall narrow tile shows the right side, so the head and mask stay in with the gun hand */
+.g3 img{object-position:78% 50%}.g4{grid-area:d}.g5{grid-area:e}.g6{grid-area:f}
 @media (hover:hover) and (pointer:fine){.wall .ph:hover img{transform:scale(1.04)}}
 
 /* how we work: one contained panel, the photo breaks out of its top edge */
 .crew .panel{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center;background:var(--s1);border-radius:var(--r3);box-shadow:var(--lift1);padding:clamp(28px,4vw,56px)}
 .crew .frame{position:relative;margin-top:calc(var(--sp8) * -1.5)}
+/* the photo rises out of the panel, so the section starts lower by that amount: the gap from the bays to the photo is one --sec, like every other section gap */
+@media (min-width:961px){.crew{padding-top:calc(var(--sec) + var(--sp8) * 1.5 - clamp(28px,4vw,56px))}}
 .crew .frame::before{content:"";position:absolute;inset:var(--sp5) calc(var(--sp5) * -1) calc(var(--sp5) * -1) var(--sp5);background:var(--red);border-radius:var(--r3);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
 .crew .frame .ph{box-shadow:var(--lift2)}
 .crew .frame .ph img{aspect-ratio:3/2;object-position:50% 50%}
@@ -282,19 +357,20 @@ p{text-wrap:pretty}
 .wreck{background:var(--red);color:#fff}
 .wreck .lead{margin-top:var(--sp4);font:500 var(--t-lead)/1.45 var(--body);max-width:40ch}
 .wsteps{list-style:none;padding:0;margin-top:var(--sp7);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp4)}
-.wsteps li{background:rgba(14,15,16,.24);border-radius:var(--r2);padding:clamp(22px,3vw,32px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 30px -18px rgba(60,0,6,.9)}
-.wsteps h3{font-size:clamp(1.75rem,1.4rem + 1vw,2.25rem)}
+.wsteps li{container-type:inline-size;background:rgba(14,15,16,.24);border-radius:var(--r2);padding:clamp(22px,3vw,32px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 30px -18px rgba(60,0,6,.9)}
+/* each step title stays on one line, so the three paragraphs start level (the longest title is 10.4 em wide) */
+.wsteps h3{font-size:1.75rem;font-size:max(1.25rem,min(2rem,9.4cqi))}
 .wsteps p{margin-top:12px;max-width:34ch}
 
 /* questions: questions set in sentence case, easier to read than caps */
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp4);margin-top:var(--sp7)}
 .qa div{background:var(--s1);border-radius:var(--r2);padding:clamp(20px,2.6vw,30px);box-shadow:var(--lift1)}
-.qa dt{font:600 1.1875rem/1.35 var(--body);color:#fff}
+.qa dt{font:600 1.1875rem/1.35 var(--body);color:#fff;text-wrap:balance}
 .qa dd{margin:10px 0 0;color:var(--chrome)}
 
 /* contact */
-.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,72px);align-items:start;margin-top:var(--sp7)}
-.ways{list-style:none;padding:0;display:grid;gap:var(--sp2)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:start;margin-top:var(--sp7)}
+.ways{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp2);align-content:start}
 .ways li{background:var(--s1);border-radius:var(--r2);padding:16px 18px;box-shadow:var(--lift1)}
 .ways span{display:block;font-size:.875rem;color:var(--chrome)}
 .ways a{font:700 1.5rem/1.2 var(--head);letter-spacing:.03em;min-height:44px;display:inline-flex;align-items:center;text-decoration-color:var(--red);text-decoration-thickness:2px}
@@ -302,19 +378,38 @@ p{text-wrap:pretty}
 .townlist li{display:inline-flex;align-items:center;gap:8px;background:var(--s2);padding:10px 14px;border-radius:var(--r1);box-shadow:none;font:700 1.125rem/1 var(--head);text-transform:uppercase;letter-spacing:.04em}
 .townlist li.home{background:var(--red)}
 .townlist .ico{width:16px;height:16px}
+/* service area card: the town list beside a town-only map (no street) */
+.ways .area{grid-column:1/-1;display:grid;gap:var(--sp3)}
+.area h3{font:700 .9375rem/1.2 var(--head);letter-spacing:.14em;color:var(--red-t)}
+.area-in{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:var(--sp4);align-items:stretch}
+.map{position:relative;min-height:250px;border-radius:var(--r1);overflow:hidden;clip-path:inset(0 round var(--r1));background:var(--s2)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+/* the card clips the frame's own outline, so the 2 px focus ring is drawn inside the card */
+.map::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
+.map:focus-within::after{box-shadow:inset 0 0 0 2px var(--text)}
+@media (min-width:641px){.ways{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* laptops: ways and map on the left, the form on the right, both columns the same height */
+@media (min-width:1100px){
+  .contact{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ways > li:nth-child(3){grid-column:1/-1}
+  .formcard .f textarea{min-height:142px}
+  /* the thanks message sits in the middle of the tall card after a send */
+  .formcard{display:flex;flex-direction:column;justify-content:center}
+}
 .formcard{background:var(--s1);border-radius:var(--r3);padding:clamp(22px,3vw,36px);box-shadow:var(--lift2)}
 
 form{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
 form[hidden]{display:none}
 .f{display:grid;gap:6px;min-width:0;align-content:start}
 .f.full{grid-column:1/-1}
-.f label{font-size:.9375rem;font-weight:500}
+.f label{font-size:1rem;font-weight:500}
 .f input,.f select,.f textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid #474a50;border-radius:var(--r1);background:var(--bg);color:var(--text);font:inherit;font-size:1rem;transition:border-color 160ms ease,box-shadow 160ms ease;appearance:none;-webkit-appearance:none}
 .f select{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23b9bec4' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:40px}
 .f textarea{min-height:124px;resize:vertical;line-height:1.5}
 .f input::placeholder,.f textarea::placeholder{color:#979ca3}
 @media (hover:hover) and (pointer:fine){.f input:hover,.f select:hover,.f textarea:hover{border-color:#5d6168}}
-.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--chrome);box-shadow:0 0 0 1px var(--chrome)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--text);outline-offset:2px;border-color:var(--chrome);box-shadow:none}
 /* a wrong field keeps its red edge while it is focused, and the message stays under it */
 .f [aria-invalid="true"],.f [aria-invalid="true"]:focus,.f [aria-invalid="true"]:hover{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
 .f [aria-invalid="true"]:focus{outline:2px solid var(--err);outline-offset:3px}
@@ -322,7 +417,7 @@ form[hidden]{display:none}
 .err::before{content:"!";flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--err);color:var(--bg);font:700 .75rem/1 var(--body)}
 .err:empty{display:none}
 .submit{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-.submit p{font-size:.875rem;color:var(--chrome)}
+.submit p{font-size:1rem;color:var(--chrome)}
 .thanks[hidden]{display:none}
 .thanks:focus{outline:none}
 .thanks h3{font-size:clamp(2rem,1.6rem + 1.6vw,3rem);overflow-wrap:anywhere}
@@ -331,11 +426,20 @@ form[hidden]{display:none}
 .thanks .btn{margin-top:24px}
 
 /* footer */
-.foot{margin-top:var(--sec);background:var(--deep);padding-block:clamp(56px,7vw,96px) 40px;font-size:.875rem;color:var(--chrome)}
+.foot{margin-top:var(--sec);background:var(--deep);padding-block:clamp(56px,7vw,96px) 40px;font-size:1rem;color:var(--chrome)}
 .foot .big{font:700 clamp(3rem,1rem + 9vw,9.5rem)/.85 var(--head);letter-spacing:.06em;color:var(--chrome);text-transform:uppercase;overflow-x:clip}
 .foot .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:28px}
 .foot .row b{color:var(--text);font-weight:500}
+.foot .row p{line-height:1.4}
+/* name and town: the dot (as wide as " · ") belongs to the town; when the town wraps to its own line,
+   the dot lands in a clipped strip left of the text, so it never ends or starts a line */
+.foot .where{--dot:.77em;display:flex;flex-wrap:wrap;margin-left:calc(var(--dot) * -1);clip-path:inset(0 0 0 var(--dot))}
+.foot .where b{margin-left:var(--dot)}
+.foot .where .place{white-space:nowrap}
+.foot .where .sep{display:inline-block;width:var(--dot);text-align:center}
 .foot a{color:var(--text)}
+/* the footer number: invisible padding makes a 44 px tall tap box, the negative margin keeps the line the same height */
+.foot .row a{display:inline-block;padding-block:12px;margin-block:-12px}
 
 /* phone bar */
 .bar{display:none}
@@ -362,13 +466,25 @@ form[hidden]{display:none}
   .reach ul{grid-template-columns:repeat(3,auto);gap:var(--sp2) var(--sp5)}
   .reach li{grid-template-columns:auto auto;gap:var(--sp2)}
 }
+/* the board: lanes stack where the two lane names cannot each keep one line */
+@media (min-width:641px) and (max-width:760px){.board .panel{grid-template-columns:minmax(0,1fr)}}
+/* after a wreck below laptops: one step per row, the title beside its text */
+@media (max-width:1099px){.wsteps{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:641px) and (max-width:1099px){
+  .wsteps li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp5);align-items:baseline}
+  .wsteps h3{font-size:1.5rem;font-size:min(1.75rem,4.5cqi)}
+  .wsteps p{margin-top:0}
+}
 @media (max-width:960px){
-  .svc,.contact,.crew .panel{grid-template-columns:minmax(0,1fr)}
+  .svc,.crew .panel{grid-template-columns:minmax(0,1fr)}
   .svc.flip > .pics{order:0}
   .pics{max-width:640px}
-  .wsteps,.qa{grid-template-columns:minmax(0,1fr)}
-  .wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px;grid-template-areas:"a a" "b c" "b c" "d e" "f f"}
-  .crew .frame{margin-top:0;max-width:440px}
+  /* tablets: the two cards under a service share the row evenly */
+  .more{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* the wide photos (tires, parts on the stand) take two rows so the wheel and the gun stay whole */
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px;grid-template-areas:"a a" "a a" "b c" "b c" "d e" "f f" "f f"}
+  .g3 img{object-position:50% 5%}
+  .crew .frame{margin-top:0;max-width:640px;margin-right:var(--sp5)}
 }
 
 /* phone */
@@ -391,6 +507,12 @@ form[hidden]{display:none}
   .svc.flip .pics::before{right:calc(var(--m) * -1)}
   .pics .over{border-width:4px;width:46%}
   .more{grid-template-columns:minmax(0,1fr)}
+  .more > div{padding:var(--sp5)}
+  .more .facts.wide dl{grid-template-columns:minmax(0,1fr)}
+  .qa{grid-template-columns:minmax(0,1fr)}
+  .area-in{grid-template-columns:minmax(0,1fr)}
+  /* a fixed height, not aspect-ratio: WebKit gave an empty grid item with an aspect ratio no width */
+  .map{min-height:250px;aspect-ratio:auto}
   .hail{grid-template-columns:minmax(0,1fr);gap:var(--sp4)}
   .hail .ph{order:-1}
   .hail .ph img{aspect-ratio:16/10;object-position:50% 40%}
@@ -462,10 +584,8 @@ html{scroll-padding-bottom:calc(var(--bar) + 16px)}
 </header>
 
 <main id="main">
+  <div class="film" data-film style="--film-run:4.45">
   <section class="hero" id="top" aria-labelledby="hero-h">
-    <div class="hero-pic">
-      <img src="hero-shop-1600.webp" srcset="hero-shop-800.webp 800w, hero-shop-1600.webp 1488w" sizes="(max-width:1000px) 160vw, 100vw" width="1488" height="1067" fetchpriority="high" alt="A mechanic in blue coveralls fitting a wheel onto an orange car raised on a lift in a bright shop">
-    </div>
     <div class="wrap">
       <p class="label">Waco, Texas</p>
       <h1 id="hero-h">Body and tires. <span>One shop.</span></h1>
@@ -476,6 +596,52 @@ html{scroll-padding-bottom:calc(var(--bar) + 16px)}
       </div>
     </div>
   </section>
+  <div class="film-stage">
+    <picture class="film-poster">
+      <source media="(max-aspect-ratio: 1/1)" srcset="film/poster-port.webp" width="900" height="1600" type="image/webp">
+      <img src="film/poster-land.webp" width="1920" height="1080" fetchpriority="high" alt="A tire on a five-spoke silver wheel, with a red brake caliper behind the spokes, on a dark background">
+    </picture>
+  </div>
+  <script type="application/json" class="film-config">
+  {
+    "base": "film/",
+    "libs": ["js/gsap.min.js", "js/ScrollTrigger.min.js", "js/lenis.min.js"],
+    "pick": "(max-aspect-ratio: 1/1)",
+    "story": "land",
+    "sets": {
+      "land": { "frames": 330, "w": 1920, "h": 1080, "sharp": "land/f_{n}.webp", "lq": "land-lq/f_{n}.webp", "lqEvery": 2, "poster": "poster-land.webp", "focus": [0.5, 0.5], "tagScale": 0.765 },
+      "port": { "frames": 330, "w": 900, "h": 1600, "sharp": "port/f_{n}.webp", "lq": "port-lq/f_{n}.webp", "lqEvery": 2, "poster": "poster-port.webp", "focus": [0.5, 0.5], "tagScale": 0.49, "safe": { "box": [0.15, 0.04, 0.85, 0.95] }, "band": "mirror" }
+    },
+    "run": 4.3,
+    "hold": 0.15,
+    "endFade": 140,
+    "clearOf": [".hero .label", ".hero .cta"],
+    "narrowSets": ["port"],
+    "smooth": 0.12,
+    "catchUp": 0.06,
+    "blend": false,
+    "linesWrap": "wrap",
+    "stages": [
+      { "from": 24.0, "to": 90.6, "kicker": "The wheel", "line": "Five lug nuts, then the wheel comes off." },
+      { "from": 90.6, "to": 122.8, "kicker": "Tire and rim", "line": "The tire slides off the rim." },
+      { "from": 122.8, "to": 151.0, "kicker": "The brakes", "line": "Caliper, pads and rotor, one at a time." },
+      { "from": 151.0, "to": 181.3, "kicker": "Every part", "line": "Seven parts, each with one fact." },
+      { "from": 181.3, "to": "end", "kicker": "Back on", "line": "Back together, the way it came apart." }
+    ],
+    "anchors": "anchors.json",
+    "labels": [
+      { "key": "lugs", "n": 1, "name": "Lug nuts", "fact": "Tighten in a star pattern to the carmaker's torque spec.", "from": 40.2, "to": 278.9, "toNarrow": 198.2, "factFrom": 40.2, "tag": [-30, 210, "c"], "tagMid": [51, 199, "c"], "tagNarrow": [30, 0] },
+      { "key": "tire", "n": 2, "name": "Tire", "fact": "At 2/32 inch of tread, a tire is due for\u00a0replacement.", "from": 116.0, "to": 209.5, "factFrom": 116.0, "tag": [0, 399, "c"], "tagMid": [64, 415, "c"], "tagNarrow": [34, -20] },
+      { "key": "rim", "n": 3, "name": "Alloy wheel", "fact": "A bent rim can cause steering wheel shake and slow air loss.", "from": 116.0, "to": 209.5, "factFrom": 126.1, "fromNarrow": 120.9, "tag": [62, 290, "c"], "tagMid": [93, 255, "c"], "tagNarrow": [-158, -40, "c"] },
+      { "key": "caliper", "n": 4, "name": "Caliper", "fact": "Squeezes the pads onto the rotor. If it sticks, the car may pull.", "from": 129.3, "to": 195.6, "factFrom": 132.5, "tag": [66, -48], "tagMid": [60, -100, "c"], "tagNarrow": [10, -78, "c"] },
+      { "key": "pads", "n": 5, "name": "Brake pads", "fact": "A high-pitched squeal can mean the pads are worn.", "from": 138.9, "to": 185.9, "toNarrow": 183.3, "factFrom": 140.8, "tag": [-30, -70], "tagMid": [-30, -60], "tagNarrow": [-185, -56] },
+      { "key": "rotor", "n": 6, "name": "Rotor", "fact": "Marked with a minimum thickness (MIN\u00a0TH). Thinner means replace.", "from": 146.1, "to": 181.3, "factFrom": 149.3, "tag": [20, 186, "c"], "tagMid": [51, 333, "c"], "tagNarrow": [-141, -48, "c"] },
+      { "key": "hub", "n": 7, "name": "Hub and bearing", "fact": "A hum or growl that changes with speed can mean a worn wheel bearing.", "from": 147.7, "to": 181.3, "factFrom": 163.4, "tag": [35, 0], "tagMid": [38, 169, "c"], "tagNarrow": [-111, 6, "c"] }
+    ],
+    "reduced": { "still": { "land": "land/f_170.webp", "port": "port/f_170.webp" }, "w": 1920, "h": 1080, "list": true, "alt": "The wheel taken apart: five lug nuts, the tire, the alloy wheel, two brake pads, the red caliper, the rotor and the hub" }
+  }
+  </script>
+  </div>
 <script>
 /* phones: the hero fills the screen down to the phone bar, so its buttons sit just above the bar.
    When a short screen cannot hold the hero text and a button above the bar, that button starts below the bar instead of being cut by it. */
@@ -698,10 +864,16 @@ html{scroll-padding-bottom:calc(var(--bar) + 16px)}
         <li><span>Call the shop</span><a class="num" href="tel:+12545550149" aria-label="Call 254 555 0149">254 555 0149</a></li>
         <li><span>Text the shop</span><a class="num" href="sms:+12545550149" aria-label="Text 254 555 0149">254 555 0149</a></li>
         <li><span>Where the shop is</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Waco+TX">Waco, Texas</a></li>
-        <li><span>Drivers come in from</span>
-          <ul class="townlist">
-            <li class="home"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Waco</li><li>Robinson</li><li>Lacy Lakeview</li><li>Bellmead</li><li>Woodway</li><li>Hewitt</li><li>China Spring</li>
-          </ul>
+        <li class="area">
+          <h3>Service area</h3>
+          <div class="area-in">
+            <div><span>Drivers come in from</span>
+              <ul class="townlist">
+                <li class="home"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Waco</li><li>Robinson</li><li>Lacy Lakeview</li><li>Bellmead</li><li>Woodway</li><li>Hewitt</li><li>China Spring</li>
+              </ul>
+            </div>
+            <div class="map"><iframe src="https://maps.google.com/maps?q=Waco%2C%20TX&amp;z=11&amp;output=embed" referrerpolicy="no-referrer" width="600" height="450" loading="lazy" allow="fullscreen" title="Map of the Waco, Texas service area"></iframe></div>
+          </div>
         </li>
       </ul>
       <div class="formcard rv" style="--d:90ms">
@@ -766,7 +938,7 @@ html{scroll-padding-bottom:calc(var(--bar) + 16px)}
   <div class="wrap">
     <p class="big" aria-hidden="true">Westbrook</p>
     <div class="row">
-      <p><b>Westbrook Body and Tire</b> &middot; Waco, Texas</p>
+      <p class="where"><b>Westbrook Body and Tire</b><span class="place"><span class="sep"> &middot; </span>Waco, Texas</span></p>
       <p><a class="num hit" href="tel:+12545550149">254 555 0149</a></p>
     </div>
   </div>
@@ -847,6 +1019,7 @@ html{scroll-padding-bottom:calc(var(--bar) + 16px)}
   document.getElementById('t-again').addEventListener('click',function(){f.reset();thanks.hidden=true;f.hidden=false;F['name'].focus()});
 })();
 </script>
+<script src="film/film.js" defer onerror="[].forEach.call(document.querySelectorAll('[data-film]'),function(f){f.classList.add('film-off')})"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31a3f47819f449f59b28a51b74d61f30"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

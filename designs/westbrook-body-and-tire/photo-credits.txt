@@ -4,17 +4,12 @@ All are generic stock photos shown as examples. Nobody in them works for this bu
 
 Photos on the page
 
-hero-shop-800.webp, hero-shop-1600.webp (cropped to leave out lettering on a lift post)
-  Photographer: Pexels @gustavo-fring
-  Source: https://www.pexels.com/photo/6870331/
-  Shows: a mechanic in blue coveralls fitting a wheel to a car on a lift
-
-hood-polish-800.webp (same photo as polish.jpg)
+hood-polish-800.webp
   Photographer: Orhun Rüzgar Öz
   Source: https://www.pexels.com/photo/6026083/
   Shows: a gloved hand polishing a dark hood
 
-tread-close-800.webp (same photo as tread.jpg)
+tread-close-800.webp
   Photographer: cottonbro studio
   Source: https://www.pexels.com/photo/7019611/
   Shows: tire tread blocks close up
@@ -29,12 +24,12 @@ polish-arch-800.webp (cropped to the hand, polisher and fender)
   Source: https://www.pexels.com/photo/6870310/
   Shows: a polisher on a dark fender above the wheel
 
-trim-buffer-800.webp, trim-buffer-1400.webp (same photo as buffer.jpg)
+trim-buffer-800.webp, trim-buffer-1400.webp
   Photographer: Luke Miller
   Source: https://www.pexels.com/photo/14231684/
   Shows: a buffer on black trim by a headlight
 
-tire-fender-800.webp, tire-fender-1400.webp (same photo as tire-road.jpg)
+tire-fender-800.webp, tire-fender-1400.webp
   Photographer: Mike Bird
   Source: https://www.pexels.com/photo/20303832/
   Shows: a tire on rough pavement under a fender
@@ -78,11 +73,3 @@ parts-spray-800.webp, parts-spray-1600.webp
   Photographer: Pexels @dextarstudio
   Source: https://www.pexels.com/photo/14615263/
   Shows: trim parts on a stand being sprayed
-
-Older files still in the folder (no longer on the page)
-polish.jpg: Orhun Rüzgar Öz, https://www.pexels.com/photo/6026083/
-tread.jpg: cottonbro studio, https://www.pexels.com/photo/7019611/
-buffer.jpg: Luke Miller, https://www.pexels.com/photo/14231684/
-tire-road.jpg: Mike Bird, https://www.pexels.com/photo/20303832/
-alignment-800.webp, alignment-1600.webp: Pexels @gustavo-fring, https://www.pexels.com/photo/6720507/
-tire-swap-800.webp, tire-swap-1600.webp: Gregory Costa (Pexels @gregory-costa), https://www.pexels.com/photo/5733659/
