@@ -512,7 +512,7 @@ class Site(SiteBase):
         # the only design leads (no featured.json), so its picture is on the first screen: not lazy
         self.assertIn('<img src="/work/shots/desktop/bluebird-roofing.webp" '
                       'alt="Desktop view of a sample design for a roofer in Testville" width="1200" height="750" '
-                      'decoding="async"></div>', page)
+                      'decoding="async" fetchpriority="low"></div>', page)
         self.assertNotIn('loading="lazy"', page)
         self.assertNotIn('src="/work/shots/bluebird-roofing.webp"', page)
         # samples.json (read by the free check) keeps the phone shot
@@ -858,7 +858,7 @@ class Feature(SiteBase):
         self.town(True)
         page, _ = self.build()
         self.assertIn('<img src="/sample/card.png" alt="Desktop view of a sample design for a stone mason in Testville" '
-                      'width="1000" height="800" decoding="async">', page)
+                      'width="1000" height="800" decoding="async" fetchpriority="low">', page)
         put(self.root, "work/shots/desktop/granite-ridge-test.webp", "desktop")
         page, _ = self.build()
         self.assertIn('<img src="/work/shots/desktop/granite-ridge-test.webp" alt="Desktop view of a sample design for '
@@ -874,7 +874,7 @@ class Feature(SiteBase):
             put(self.root, "designs/%s/index.html" % e["slug"], DESIGN)
         shutil.rmtree(os.path.join(self.root, "designs", "bluebird-roofing"))
         self.designs(entries)
-        lead_img = r'<img src="[^"]+" alt="[^"]+" width="\d+" height="\d+" decoding="async">'
+        lead_img = r'<img src="[^"]+" alt="[^"]+" width="\d+" height="\d+" decoding="async" fetchpriority="low">'
         lazy_img = r'<img src="[^"]+" alt="[^"]+" width="\d+" height="\d+" loading="lazy" decoding="async">'
         for featured, lead_src in ((True, "/sample/card.png"), (False, "/work/shots/desktop/test-shop-1.webp")):
             with self.subTest(featured=featured):
@@ -892,6 +892,8 @@ class Feature(SiteBase):
                 for i in imgs[1:]:
                     self.assertRegex(i[0], "^%s$" % lazy_img)
                 self.assertEqual(page.count('loading="lazy"'), len(cards) - 1)
+                # only the lead picture carries the low priority hint (the page's own hero picture comes first)
+                self.assertEqual(page.count('fetchpriority="low"'), 1)
 
     def test_feature_image_is_not_written_or_changed(self):
         folder = os.path.join(self.root, "sample")
@@ -1057,14 +1059,14 @@ class SmallShots(SiteBase):
         self.assertEqual(self.imgs(),
                          ['<img src="/work/shots/desktop/bluebird-roofing.webp" ' + ROOFER_ALT +
                           ' width="1200" height="750" srcset="/work/shots/desktop/bluebird-roofing-800.webp 800w, '
-                          '/work/shots/desktop/bluebird-roofing.webp 1200w" ' + SIZES + ' decoding="async">'])
+                          '/work/shots/desktop/bluebird-roofing.webp 1200w" ' + SIZES + ' decoding="async" fetchpriority="low">'])
 
     def test_card_without_an_800_copy_keeps_the_old_tag(self):
         self.shot("bluebird-roofing", 1200, 750)
         self.shot("granite-ridge-test", 1920, 1200)
         self.assertEqual(self.imgs(),
                          ['<img src="/work/shots/desktop/granite-ridge-test.webp" ' + MASON_ALT +
-                          ' width="1200" height="750" decoding="async">',
+                          ' width="1200" height="750" decoding="async" fetchpriority="low">',
                           '<img src="/work/shots/desktop/bluebird-roofing.webp" ' + ROOFER_ALT +
                           ' width="1200" height="750" loading="lazy" decoding="async">'])
 
@@ -1077,7 +1079,7 @@ class SmallShots(SiteBase):
         self.assertEqual(imgs[0],
                          '<img src="/work/shots/desktop/granite-ridge-test.webp" ' + MASON_ALT +
                          ' width="1200" height="750" srcset="/work/shots/desktop/granite-ridge-test-800.webp 800w, '
-                         '/work/shots/desktop/granite-ridge-test.webp 1920w" ' + SIZES + ' decoding="async">')
+                         '/work/shots/desktop/granite-ridge-test.webp 1920w" ' + SIZES + ' decoding="async" fetchpriority="low">')
         # only the card that has a copy gets it
         self.assertNotIn("srcset", imgs[1])
 
@@ -1106,7 +1108,7 @@ class SmallShots(SiteBase):
         self.shot("granite-ridge-test-800", 800, 500)
         imgs = self.imgs()
         self.assertEqual(imgs[0], '<img src="/sample/card.png" ' + MASON_ALT +
-                         ' width="1000" height="800" decoding="async">')
+                         ' width="1000" height="800" decoding="async" fetchpriority="low">')
 
     def test_a_copy_one_pixel_off_in_height_still_counts(self):
         # 1200 x 751 scaled to 800 wide is 500.67 high: 500 or 501 are both the same picture
@@ -1155,6 +1157,172 @@ class SmallShots(SiteBase):
     def test_no_remake_note_for_a_first_shot_without_a_copy(self):
         out = self.retake(webp_head(1200, 750))
         self.assertNotIn("make_small_shots", out)
+
+
+class LeadDesign(SiteBase):
+    """A design marked "lead": true in designs.json is the feature card on /work/; the featured.json page then
+    follows it as the first normal card. Also the optional "tags" and "film" fields of a design."""
+
+    def setUp(self):
+        super().setUp()
+        self.town(True)
+        put(self.root, "sample/index.html", FEATURE_PAGE)
+        put_bytes(self.root, "sample/card.png", png_head(1000, 800))
+        put(self.root, "_tools/data/featured.json", json.dumps(FEATURE))
+        self.entries = [dict(ENTRY, real="real-shop-%d" % i, slug="test-shop-%d" % i, name="Test Shop %d" % i)
+                        for i in range(1, 9)]
+        for e in self.entries:
+            put(self.root, "designs/%s/index.html" % e["slug"], DESIGN)
+        shutil.rmtree(os.path.join(self.root, "designs", "bluebird-roofing"))
+
+    def build(self, entries):
+        self.designs(entries)
+        code, out = self.run_main("--no-shots")
+        self.assertEqual(code, 0, out)
+        return self.read("work/index.html"), out
+
+    def cards(self, page):
+        return re.findall(r'<li class="([^"]*)">(.*?)</li>', page, re.S)
+
+    def marked(self, n, **more):
+        """The eight designs with design number n marked lead (plus any other fields for it)."""
+        return [dict(e, lead=True, **more) if i == n else e for i, e in enumerate(self.entries, 1)]
+
+    def test_lead_design_is_the_feature_and_the_featured_page_comes_second(self):
+        page, out = self.build(self.marked(4))
+        cards = self.cards(page)
+        names = [re.search(r"<h2>(.*?)</h2>", body).group(1) for _, body in cards]
+        self.assertEqual(names, ["Test Shop 4", "Granite Ridge Masonry", "Test Shop 1", "Test Shop 2", "Test Shop 3",
+                                 "Test Shop 5", "Test Shop 6", "Test Shop 7", "Test Shop 8"])
+        # one feature card; the fourth of the eight normal cards runs two columns wide in the three column grid
+        self.assertEqual([c for c, _ in cards], ["work-card feature"] + ["work-card"] * 3 + ["work-card wide-3"]
+                         + ["work-card"] * 4)
+        self.assertIn('href="/designs/test-shop-4/"', cards[0][1])
+        self.assertIn('href="/sample/"', cards[1][1])
+        self.assertIn("after the lead design (/designs/test-shop-4/)", out)
+
+    def test_only_the_lead_design_picture_is_not_lazy(self):
+        page, _ = self.build(self.marked(4))
+        imgs = [re.findall(r"<img [^>]*>", body)[0] for _, body in self.cards(page)]
+        self.assertNotIn("loading=", imgs[0])
+        self.assertIn('decoding="async" fetchpriority="low">', imgs[0])
+        for i in imgs[1:]:
+            self.assertIn('loading="lazy" decoding="async">', i)
+        self.assertEqual(page.count('fetchpriority="low"'), 1)
+
+    def test_lead_design_keeps_samples_json_in_designs_json_order(self):
+        self.build(self.marked(4))
+        with_lead = self.read("work/samples.json")
+        self.build(self.entries)
+        self.assertEqual(with_lead, self.read("work/samples.json"))
+        self.assertEqual([c["slug"] for c in json.loads(with_lead)], [e["slug"] for e in self.entries])
+
+    def test_lead_design_without_a_featured_page(self):
+        os.remove(os.path.join(self.root, "_tools/data/featured.json"))
+        page, _ = self.build(self.marked(3))
+        names = [re.search(r"<h2>(.*?)</h2>", body).group(1) for _, body in self.cards(page)]
+        self.assertEqual(names, ["Test Shop 3", "Test Shop 1", "Test Shop 2", "Test Shop 4", "Test Shop 5",
+                                 "Test Shop 6", "Test Shop 7", "Test Shop 8"])
+        self.assertNotIn('href="/sample/"', page)
+
+    def test_lead_false_changes_nothing(self):
+        plain, _ = self.build(self.entries)
+        marked, _ = self.build([dict(e, lead=False) for e in self.entries])
+        self.assertEqual(plain, marked)
+        self.assertIn('<li class="work-card feature">', plain[:plain.index("Granite Ridge Masonry")])
+
+    def test_lead_design_with_no_page_falls_back_to_the_featured_page(self):
+        shutil.rmtree(os.path.join(self.root, "designs", "test-shop-4"))
+        page, out = self.build(self.marked(4))
+        cards = self.cards(page)
+        self.assertIn("<h2>Granite Ridge Masonry</h2>", cards[0][1])
+        self.assertEqual(cards[0][0], "work-card feature")
+        self.assertIn("designs/test-shop-4/index.html does not exist yet", out)
+
+    def test_check_names_the_lead_design_and_the_card_after_it(self):
+        self.designs(self.marked(4))
+        code, out = self.run_main("--check")
+        self.assertEqual(code, 0, out)
+        self.assertIn("Feature card: Test Shop 4 (/designs/test-shop-4/), a design marked lead; then Granite Ridge "
+                      "Masonry (/sample/) as the first normal card", out)
+
+    def test_extra_tags_sit_right_after_sample_design(self):
+        page, _ = self.build(self.marked(4, tags=["3D design"]))
+        cards = self.cards(page)
+        self.assertIn('<div class="tag-row"><span class="tag tag-sample">Sample design</span>'
+                      '<span class="tag">3D design</span><span class="tag">Roofing</span>'
+                      '<span class="tag">Testville, NC</span></div>', cards[0][1])
+        self.assertEqual(page.count("3D design"), 1)                  # no other card carries it
+        self.assertNotIn("3D design", self.read("work/samples.json"))
+
+    def test_extra_tags_are_escaped(self):
+        page, _ = self.build(self.marked(4, tags=["<b>3D</b> & more"]))
+        self.assertIn('<span class="tag">&lt;b&gt;3D&lt;/b&gt; &amp; more</span>', page)
+        self.assertNotIn("<b>3D</b>", page)
+
+    def test_film_on_disk_is_carried_on_the_frame(self):
+        put_bytes(self.root, "work/films/test-shop-4.mp4", b"film")
+        page, out = self.build(self.marked(4, film="/work/films/test-shop-4.mp4"))
+        cards = self.cards(page)
+        self.assertIn('<div class="frame" data-film="/work/films/test-shop-4.mp4"><div class="frame-bar">', cards[0][1])
+        self.assertEqual(page.count("data-film"), 1)
+        self.assertNotIn("<video", page)                              # the page asks for no film on its own
+        self.assertNotIn("has no film", out)
+        for _, body in cards[1:]:
+            self.assertIn('<div class="frame"><div class="frame-bar">', body)
+
+    def test_film_top_is_carried_beside_the_film(self):
+        put_bytes(self.root, "work/films/test-shop-4.mp4", b"film")
+        page, _ = self.build(self.marked(4, film="/work/films/test-shop-4.mp4", film_top=12.65))
+        self.assertIn('<div class="frame" data-film="/work/films/test-shop-4.mp4" data-film-top="12.65">', page)
+        page, _ = self.build(self.marked(4, film="/work/films/test-shop-4.mp4", film_top=0))
+        self.assertIn('<div class="frame" data-film="/work/films/test-shop-4.mp4"><div class="frame-bar">', page)
+        self.assertNotIn("data-film-top", page)
+
+    def test_film_not_on_disk_is_left_out_with_a_note(self):
+        page, out = self.build(self.marked(4, film="/work/films/test-shop-4.mp4"))
+        self.assertNotIn("data-film", page)
+        self.assertIn("work/films/test-shop-4.mp4 is not on disk yet, so the test-shop-4 card has no film", out)
+
+    def test_film_works_on_a_normal_card_too(self):
+        put_bytes(self.root, "work/films/test-shop-2.mp4", b"film")
+        entries = [dict(e, film="/work/films/test-shop-2.mp4") if e["slug"] == "test-shop-2" else e
+                   for e in self.entries]
+        page, _ = self.build(entries)
+        card = next(body for _, body in self.cards(page) if "Test Shop 2" in body)
+        self.assertIn('<div class="frame" data-film="/work/films/test-shop-2.mp4">', card)
+
+    def test_bad_lead_tags_or_film_stop_and_write_nothing(self):
+        cases = [[dict(e, lead="yes") if i == 4 else e for i, e in enumerate(self.entries, 1)],
+                 [dict(e, lead=True) if i in (2, 4) else e for i, e in enumerate(self.entries, 1)],
+                 self.marked(4, tags="3D design"), self.marked(4, tags=["3D design", " "]), self.marked(4, tags=[3]),
+                 self.marked(4, film="work/films/a.mp4"), self.marked(4, film="/work/films/a.webm"),
+                 self.marked(4, film="/samples/acme-roof-pros/a.mp4"), self.marked(4, film="/../a.mp4"),
+                 self.marked(4, film="https://example.com/a.mp4"), self.marked(4, film="/_tools/a.mp4"),
+                 self.marked(4, film=7), self.marked(4, film_top=12),
+                 self.marked(4, film="/work/films/a.mp4", film_top=95),
+                 self.marked(4, film="/work/films/a.mp4", film_top="12"),
+                 self.marked(4, film="/work/films/a.mp4", film_top=True)]
+        for entries in cases:
+            with self.subTest(entry=[e for e in entries if set(e) & {"lead", "tags", "film", "film_top"}]):
+                self.designs(entries)
+                code, out = self.run_main("--no-shots")
+                self.assertEqual(code, 2, out)
+                self.assertRegex(out, "lead|tags|film")
+                self.assertFalse(os.path.exists(os.path.join(self.root, "work")))
+
+    def test_town_off_keeps_the_lead_order_and_drops_the_town(self):
+        self.town(False)
+        entries = self.marked(4, tags=["3D design"],
+                              line="A sturdy website for a Testville roofer. Scroll and the roof comes apart.")
+        page, _ = self.build(entries)
+        cards = self.cards(page)
+        self.assertIn("<h2>Test Shop 4</h2>", cards[0][1])
+        self.assertIn('<p class="card-line">A sturdy website for a roofer. Scroll and the roof comes apart.</p>',
+                      cards[0][1])
+        self.assertIn('<span class="tag tag-sample">Sample design</span><span class="tag">3D design</span>'
+                      '<span class="tag">Roofing</span></div>', cards[0][1])
+        self.assertNotIn("Testville", page)
 
 
 class Layout(SiteBase):

@@ -29,7 +29,11 @@
     "trade": "Auto body, paint and tires",
     "town": "Waco",
     "state": "TX",
-    "line": "A sturdy website for a Waco auto body and tire shop."
+    "line": "A sturdy website for a Waco auto body and tire shop. Scroll and the wheel comes apart into seven labeled parts.",
+    "lead": true,
+    "tags": ["3D design"],
+    "film": "/work/films/westbrook-body-and-tire.mp4",
+    "film_top": 12.65
   },
   {
     "slug": "red-clay-concrete-grading",

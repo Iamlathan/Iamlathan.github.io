@@ -81,12 +81,22 @@ SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOKEN_RE = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 DESIGN_KEYS = ("real", "slug", "name", "trade", "town", "state")
+# Optional fields on a designs.json entry (public facts only), besides "line" (the sentence under the card name):
+#   "lead"  true on one design at most. Its card is the full width feature card at the top of /work/, and the
+#           featured.json page follows it as the first normal card. The designs keep their designs.json order.
+#   "tags"  extra tags on its /work/ card, shown right after "Sample design" (for example ["3D design"]).
+#   "film"  a short silent clip (a site path to an .mp4 file) for the browser frame on its /work/ card. The card
+#           carries it as data-film and assets/hover-film.js plays it once while a mouse rests on the card.
+#   "film_top"  where the film starts in the card picture, as a percent of the picture's height (0 to 90, default
+#           0). The film runs full width from there down, so a page header in the picture stays in view above it.
+FILM_EXT = ".mp4"
 # Private fields. They live only in the gitignored designs.private.json,
 # never in the tracked designs.json (the repo is public).
 PRIVATE_DESIGN_KEYS = ("real", "block")
 PRIVATE_FILE = "designs.private.json"
 # Optional feature card: one made up sample page outside designs/ (the /sample/ page), shown first and full width
-# on /work/. Public facts only. Its desktop shot is work/shots/desktop/<shot>.webp, taken from its own page;
+# on /work/. When a design is marked "lead" in designs.json, that design is the feature card and this page is the
+# first normal card after it. Public facts only. Its desktop shot is work/shots/desktop/<shot>.webp, taken from its own page;
 # until that shot exists the card shows "image", a picture the page folder already has (never written to).
 FEATURE_FILE = "featured.json"
 FEATURE_KEYS = ("page", "shot", "image", "name", "trade", "town", "state", "line")
@@ -349,10 +359,27 @@ def load_designs(samples):
             raise BuildError("%s: block must be a list of words or names" % where)
         if it["slug"] in seen_slug or it["real"] in seen_real:
             raise BuildError("%s repeats a slug or a private slug" % where)
+        if "lead" in it and not isinstance(it["lead"], bool):
+            raise BuildError("%s: lead must be true or false" % where)
+        tags = it.get("tags", [])
+        if not isinstance(tags, list) or not all(isinstance(t, str) and t.strip() for t in tags):
+            raise BuildError("%s: tags must be a list of short tag words" % where)
+        if "film" in it:
+            film = it["film"]
+            if not site_path_ok(film, False) or is_private_path(film) or not film.lower().endswith(FILM_EXT):
+                raise BuildError("%s: film %r must be a site path to an %s file on a public page, like "
+                                 "/work/films/%s%s" % (where, film, FILM_EXT, it["slug"], FILM_EXT))
+        if "film_top" in it:
+            top = it["film_top"]
+            if isinstance(top, bool) or not isinstance(top, (int, float)) or not 0 <= top <= 90 or "film" not in it:
+                raise BuildError("%s: film_top must be a number from 0 to 90, on a design that has a film" % where)
         if it["slug"] == it["real"] or it["slug"] in samples or it["slug"] in ("mark", "_mark"):
             raise BuildError("%s: the public slug must not be a samples/ folder name" % where)
         seen_slug.add(it["slug"])
         seen_real.add(it["real"])
+    leads = [it["slug"] for it in items if it.get("lead")]
+    if len(leads) > 1:
+        raise BuildError("designs.json: only one design can have lead true, found %s" % ", ".join(leads))
     return items
 
 
@@ -442,8 +469,16 @@ def collect_cards(designs):
         if not SHOW_SAMPLE_TOWN:
             line = town_free_line(line if has_line(d) else "", town, state, kind)
             town = state = ""
+        film = d.get("film", "")
+        if film and not os.path.isfile(os.path.join(ROOT, film.lstrip("/"))):
+            warnings.append("%s is not on disk yet, so the %s card has no film" % (film.lstrip("/"), slug))
+            film = ""
         cards.append({
             "slug": slug,
+            "lead": d.get("lead") is True,
+            "tags": [t.strip() for t in d.get("tags", [])],
+            "film": film,
+            "film_top": d.get("film_top", 0),
             "name": d["name"].strip(),
             "trade": trade,
             "town": town,
@@ -654,19 +689,25 @@ def card_srcset(c):
 
 
 def card_html(c, classes="work-card", lazy=True):
+    """One card. The lead card (lazy=False) is near the top of the page: its picture is not lazy, and it is
+    fetched at low priority so the page's own hero picture and font come first."""
     label = "Preview the sample design for %s, %s %s%s" % (c["name"], article(c["kind"]), c["kind"], in_town(c["town"]))
     place = '<span class="tag">%s, %s</span>' % (esc(c["town"]), esc(c["state"])) if SHOW_SAMPLE_TOWN else ""
+    extra = "".join('<span class="tag">%s</span>' % esc(t) for t in c.get("tags", ()))
+    film = ' data-film="%s"' % esc(c["film"]) if c.get("film") else ""
+    if film and c.get("film_top"):
+        film += ' data-film-top="%s"' % esc("%g" % c["film_top"])
     return ('<li class="%s">'
-            '<div class="tag-row"><span class="tag tag-sample">Sample design</span>'
+            '<div class="tag-row"><span class="tag tag-sample">Sample design</span>%s'
             '<span class="tag">%s</span>%s</div>'
             '<h2>%s</h2><p class="card-line">%s</p>'
-            '<div class="frame"><div class="frame-bar"><span></span><span></span><span></span>'
+            '<div class="frame"%s><div class="frame-bar"><span></span><span></span><span></span>'
             '<span class="frame-url">%s</span></div>'
-            '<img src="%s" alt="%s" width="%d" height="%d" %s%sdecoding="async"></div>'
+            '<img src="%s" alt="%s" width="%d" height="%d" %s%sdecoding="async"%s></div>'
             '<a class="link" href="%s" target="_blank" rel="noopener" aria-label="%s">Preview</a></li>') % (
-        esc(classes), esc(c["trade"]), place, esc(c["name"]), esc(c["line"]),
+        esc(classes), extra, esc(c["trade"]), place, esc(c["name"]), esc(c["line"]), film,
         esc(c["url_text"]), esc(c["desktop"]), esc(c["desktop_alt"]), c["img_w"], c["img_h"], card_srcset(c),
-        'loading="lazy" ' if lazy else "", esc(c["preview"]), esc(label))
+        'loading="lazy" ' if lazy else "", "" if lazy else ' fetchpriority="low"', esc(c["preview"]), esc(label))
 
 
 def wide_cards(n, cols):
@@ -700,10 +741,27 @@ def work_template():
     raise BuildError("no _tools/templates/work.html")
 
 
+def lead_design(cards):
+    """The design card marked "lead": true in designs.json, or None."""
+    return next((c for c in cards if c.get("lead")), None)
+
+
+def card_order(cards, feature=None):
+    """(lead card, the other cards in order). A design marked lead leads, and the featured.json page follows it
+    as the first normal card. With no lead design the featured.json page leads, and with neither the first
+    design does. The designs always keep their designs.json order."""
+    lead = lead_design(cards)
+    if lead:
+        return lead, ([feature] if feature else []) + [c for c in cards if c is not lead]
+    if feature:
+        return feature, list(cards)
+    return (cards[0] if cards else None), list(cards[1:])
+
+
 def cards_markup(cards, feature=None):
-    """The card list items. The feature card (or, with none, the first design) leads full width; the rest fill
-    the grid, with wide-3 and wide-2 on the cards that run two columns wide in the three and two column grids."""
-    lead, rest = (feature, cards) if feature else (cards[0] if cards else None, cards[1:])
+    """The card list items. The lead card (see card_order) runs full width; the rest fill the grid, with
+    wide-3 and wide-2 on the cards that run two columns wide in the three and two column grids."""
+    lead, rest = card_order(cards, feature)
     items = [card_html(lead, "work-card feature", lazy=False)] if lead else []
     w3, w2 = wide_cards(len(rest), 3), wide_cards(len(rest), 2)
     for i, c in enumerate(rest):
@@ -1470,7 +1528,13 @@ def run_check(designs, samples, cards, card_notes, work_html, json_text, feature
     print("CHECK (nothing written)")
     problems = 0
     print("\ndesigns.json: %d entries, %d with a page in designs/ (cards on /work/)" % (len(designs), len(cards)))
-    print("Feature card: %s" % ("%s (%s)" % (feature["name"], feature["preview"]) if feature else "none"))
+    lead = lead_design(cards)
+    if lead:
+        print("Feature card: %s (%s), a design marked lead%s" % (
+            lead["name"], lead["preview"],
+            "; then %s (%s) as the first normal card" % (feature["name"], feature["preview"]) if feature else ""))
+    else:
+        print("Feature card: %s" % ("%s (%s)" % (feature["name"], feature["preview"]) if feature else "none"))
     for n in card_notes:
         print("  Note: " + n)
     mapped = {d["real"] for d in designs}
@@ -1591,8 +1655,10 @@ def main(argv=None):
         print("Note: " + n)
     write_atomic(os.path.join(WORK, "index.html"), work_html)
     write_atomic(os.path.join(WORK, "samples.json"), json_text)
-    print("Wrote work/index.html from %s with %d cards%s, and work/samples.json"
-          % (work_name, len(cards), " plus the feature card (%s)" % feature["preview"] if feature else ""))
+    lead = lead_design(cards)
+    extra = "" if not feature else (" plus the %s card after the lead design (%s)" % (feature["preview"], lead["preview"])
+                                    if lead else " plus the feature card (%s)" % feature["preview"])
+    print("Wrote work/index.html from %s with %d cards%s, and work/samples.json" % (work_name, len(cards), extra))
     if not SHOW_SAMPLE_TOWN:
         for h in town_leaks(sample_places(designs, feature_data),
                             [("work/ cards", cards_markup(cards, feature)), ("work/samples.json", json_text)]):

@@ -52,8 +52,8 @@
   .work-card:hover .link::after{transform:translateX(3px)}
 }
 
-/* mixed card sizes. The build marks the cards: .feature leads full width (the featured sample, or the
-   first design), .wide-3 runs two columns wide in the three column grid and .wide-2 in the two column
+/* mixed card sizes. The build marks the cards: .feature leads full width (the lead design, the featured sample, or
+   the first design), .wide-3 runs two columns wide in the three column grid and .wide-2 in the two column
    grid, so every row is full. A wide card shows its shot on the left and the text on the right. */
 .work-card.feature{grid-column:1/-1}
 .work-card.feature h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1.08}
@@ -75,25 +75,23 @@
   .work-card.wide-3 h2{grid-column:2;grid-row:3;margin:16px 16px 0;font-size:28px;line-height:1.1}
   .work-card.wide-3 .card-line{grid-column:2;grid-row:4;margin:10px 16px 0}
   .work-card.wide-3 .link{grid-column:2;grid-row:5;justify-self:start;margin:12px 16px 0}
-  /* Westbrook: the tire sits on the right of its shot, so this card shows the right part, a little closer: the whole
-     tire, the menu row from the space between two menu words, and the top line left out. The steps below follow the
-     card's height as it grows; from 1226 to 1249 px, where the card text rewraps, the menu row is left out as well. */
-  .work-card.wide-3 .frame img[src="/work/shots/desktop/westbrook-body-and-tire.webp"]{object-position:-388px -23.5px;transform:scale(1.055);transform-origin:0 0}
+  /* True Line: this card shows the left part of its shot, a little closer, so no word is cut at the frame's edge:
+     the header row from its top, the menu up to the space between two menu words, and the top line left out.
+     The steps below follow the card's size as it grows; from 1233 to 1249 px, where the card text rewraps, the
+     header row is left out as well. */
+  .work-card.wide-3 .frame img[src="/work/shots/desktop/true-line-painting.webp"]{object-position:-34px -23px;transform:scale(1.055);transform-origin:0 0}
 }
-@media (min-width:1133px){
-  .work-card.wide-3 .frame img[src="/work/shots/desktop/westbrook-body-and-tire.webp"]{object-position:-393.5px -23.5px}
+@media (min-width:1152px){
+  .work-card.wide-3 .frame img[src="/work/shots/desktop/true-line-painting.webp"]{object-position:-33px -23.5px;transform:scale(1.08)}
 }
-@media (min-width:1165px){
-  .work-card.wide-3 .frame img[src="/work/shots/desktop/westbrook-body-and-tire.webp"]{object-position:-399px -24px}
+@media (min-width:1208px){
+  .work-card.wide-3 .frame img[src="/work/shots/desktop/true-line-painting.webp"]{object-position:-15px -23.5px;transform:scale(1.055)}
 }
-@media (min-width:1197px){
-  .work-card.wide-3 .frame img[src="/work/shots/desktop/westbrook-body-and-tire.webp"]{object-position:-404px -24.5px}
-}
-@media (min-width:1226px){
-  .work-card.wide-3 .frame img[src="/work/shots/desktop/westbrook-body-and-tire.webp"]{object-position:-397.5px -66px;transform:scale(1.17)}
+@media (min-width:1233px){
+  .work-card.wide-3 .frame img[src="/work/shots/desktop/true-line-painting.webp"]{object-position:-20px -64px;transform:scale(1.16)}
 }
 @media (min-width:1250px){
-  .work-card.wide-3 .frame img[src="/work/shots/desktop/westbrook-body-and-tire.webp"]{object-position:-390px -25px;transform:scale(1.145)}
+  .work-card.wide-3 .frame img[src="/work/shots/desktop/true-line-painting.webp"]{object-position:-26px -23px;transform:scale(1.055)}
 }
 @media (max-width:1100px){
   .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
