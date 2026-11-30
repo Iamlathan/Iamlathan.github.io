@@ -1,0 +1,14 @@
+Photo credits for this page. Every photo is a free stock photo from Unsplash, saved with the site and used as an example.
+
+file | what it shows | photographer | photo page link | license
+assets/photos/hero.jpg (phone copy hero-800.jpg) | A golden retriever lying in a field of yellow dandelions | Wojciech Wyszkowski | https://unsplash.com/photos/zO5L8zzI3ZY | Unsplash License
+assets/photos/hero-cat-tall.jpg (phone copy hero-cat-tall-400.jpg) | An orange cat sitting on a sunny lawn | Tatyana Rubleva | https://unsplash.com/photos/m3FHn7o3WXg | Unsplash License
+assets/photos/visit-cat-1600.jpg (phone copy visit-cat-800.jpg) | An orange and white cat sitting in long grass in a garden | Stefan Szankowski | https://unsplash.com/photos/EU4e__Bxzis | Unsplash License
+assets/photos/walk-dog.jpg (phone copy walk-dog-800.jpg) | A shaggy little dog running across a grassy field | Zoltan Tukacs | https://unsplash.com/photos/ciT5Qjy5gjg | Unsplash License
+assets/photos/steps-kitten-1600.jpg (phone copy steps-kitten-800.jpg) | A kitten stepping through grass under leafy plants | Fotografia Lui Vlad | https://unsplash.com/photos/WZ8C2BqF4JE | Unsplash License
+assets/photos/reviews-cat.jpg (phone copy reviews-cat-800.jpg) | A black cat standing on a green lawn | Tatyana Rubleva | https://unsplash.com/photos/BSRo02mUTug | Unsplash License
+assets/photos/farm-goat.jpg (phone copy farm-goat-800.jpg) | A brown goat resting in green grass | Robin Teng | https://unsplash.com/photos/7MThIqFUSPQ | Unsplash License
+assets/photos/farm-horse.jpg (phone copy farm-horse-800.jpg) | A horse looking over a black board fence in a green pasture | Cristina Anne Costello | https://unsplash.com/photos/ojeniae90bI | Unsplash License
+assets/photos/farm-hens.jpg (phone copy farm-hens-800.jpg) | Two fluffy tan and white hens on grass | Fran Pencliffe | https://unsplash.com/photos/LMO5iOZrDAQ | Unsplash License
+assets/photos/farm-dog.jpg (phone copy farm-dog-800.jpg) | A tan dog running through tall weeds with a stick in its mouth | Chandler Cruttenden | https://unsplash.com/photos/_xxrMGI7_XE | Unsplash License
+assets/photos/request-dog.jpg (phone copy request-dog-800.jpg) | A fluffy white dog running toward the camera across a clover lawn | Joe Caione | https://unsplash.com/photos/KVeogBZzl4M | Unsplash License

@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dani the Pet Sitter | Pet sitting around Jonesville, NC</title>
+<meta name="description" content="Pet sitting, drop-in visits, house sitting and farm chores in Elkin, Jonesville, Wilkes County, Hamptonville and Union Grove, NC, from a former registered vet tech.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF7EC">
+<meta property="og:title" content="Dani the Pet Sitter">
+<meta property="og:description" content="Drop-in visits, house sitting, dog walks and farm chores around Jonesville, NC.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/besley-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/photos/hero.jpg" imagesrcset="assets/photos/hero-800.jpg 800w, assets/photos/hero.jpg 1600w" imagesizes="(min-width: 960px) 800px, 96vw" fetchpriority="high">
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:"Besley";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/besley-latin-var.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("assets/fonts/figtree-latin-var.woff2") format("woff2")}
+@font-face{font-family:"Besley Fallback";font-weight:400 900;src:local("Georgia");size-adjust:116.51%;ascent-override:107.29%;descent-override:36.48%;line-gap-override:0%}
+@font-face{font-family:"Figtree Fallback";font-weight:300 500;src:local("Arial");size-adjust:100.34%;ascent-override:94.68%;descent-override:24.91%;line-gap-override:0%}
+@font-face{font-family:"Figtree Fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:94.72%;ascent-override:100.3%;descent-override:26.39%;line-gap-override:0%}
+
+:root{
+  --pine:#2F5D3A;
+  --meadow:#7FB069;
+  --sun:#F4C430;
+  --cream:#FBF7EC;
+  --bark:#5A3E2B;
+  /* tints: each one is a palette color mixed into Cream */
+  --meadow-14:#EAEDDA;
+  --meadow-22:#E0E7CF;
+  --meadow-35:#D0DEBE;
+  --sun-25:#F9EABD;
+  --pine-80:#587C5E;
+
+  --head:"Besley","Besley Fallback",Georgia,serif;
+  --body:"Figtree","Figtree Fallback",Arial,sans-serif;
+
+  --t-body:1.0625rem;
+  --t-lead:clamp(1.125rem,1.05rem + .4vw,1.3125rem);
+  --t-h3:clamp(1.25rem,1.18rem + .3vw,1.4375rem);
+  --t-h2:clamp(1.875rem,1.4rem + 2vw,2.75rem);
+  --t-h1:clamp(2.75rem,1.6rem + 5.2vw,5rem);
+
+  --wrap:1160px;
+  --m:clamp(16px,5vw,40px);
+  --sec:clamp(72px,9vw,128px);
+  --hill:clamp(26px,4.6vw,64px);
+
+  --r-photo:clamp(18px,2.4vw,28px);
+  --r-card:clamp(16px,2vw,22px);
+  --r-chip:12px;
+
+  /* three depths, light from straight above */
+  --sh-low:0 1px 2px rgba(47,93,58,.10),0 2px 5px rgba(47,93,58,.08);
+  --sh-raised:0 2px 4px rgba(47,93,58,.08),0 10px 24px rgba(47,93,58,.13);
+  --sh-float:0 4px 8px rgba(47,93,58,.10),0 22px 46px rgba(47,93,58,.20);
+
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:16px;background:var(--cream)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--cream);color:var(--bark);font-family:var(--body);font-size:var(--t-body);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;caret-color:var(--pine);accent-color:var(--pine)}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+a{color:var(--pine);text-decoration-thickness:1.5px;text-underline-offset:.2em}
+::selection{background:var(--sun);color:var(--pine)}
+:focus-visible{outline:2px solid var(--pine);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--head);font-weight:500;color:var(--pine);letter-spacing:-.012em;line-height:1.08;text-wrap:balance}
+h1{font-size:var(--t-h1);line-height:1.02}
+h2{font-size:var(--t-h2)}
+h3{font-size:var(--t-h3);line-height:1.2}
+p{text-wrap:pretty}
+ul,ol{list-style:none;padding:0}
+.wrap{max-width:calc(var(--wrap) + var(--m)*2);margin-inline:auto;padding-inline:var(--m)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.nw{white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:60;background:var(--pine);color:var(--cream);padding:12px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+#main:focus{outline:none}
+.lead{font-size:var(--t-lead);line-height:1.55;max-width:34em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;border:0;border-radius:999px;font:600 1.0625rem/1.2 var(--body);text-decoration:none;cursor:pointer;box-shadow:var(--sh-low);transition:transform 160ms var(--ease),box-shadow 200ms ease,background-color 200ms ease;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn-sun{background:var(--sun);color:var(--pine)}
+.btn-pine{background:var(--pine);color:var(--cream)}
+.btn svg{width:14px;height:14px;flex:none}
+.btn[disabled]{cursor:not-allowed;box-shadow:none;background:var(--meadow-35);color:var(--pine)}
+@media (hover:hover) and (pointer:fine){
+  .btn:not([disabled]):hover{transform:translateY(-2px);box-shadow:var(--sh-raised)}
+  .btn:not([disabled]):active{transform:scale(.97)}
+  .nav a:hover,.foot-links a:hover,.txt-link:hover{text-decoration-color:currentColor}
+}
+.txt-link{font-weight:600;text-decoration-color:var(--meadow);padding-block:12px;transition:text-decoration-color 200ms ease}
+.sprite{position:absolute;width:0;height:0}
+
+/* top bar */
+.top{background:var(--cream);box-shadow:0 1px 0 rgba(47,93,58,.14);position:relative;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{font-family:var(--head);font-weight:500;font-size:clamp(1rem,4.6vw,1.25rem);letter-spacing:-.01em;color:var(--pine);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.nav{display:none}
+.nav ul{display:flex;align-items:center;gap:24px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--bark);font-weight:500;text-decoration-color:transparent;transition:text-decoration-color 200ms ease}
+.top-cta{display:flex;align-items:center;gap:12px}
+.top .btn{min-height:44px;padding:8px 16px;font-size:1rem;box-shadow:none}
+.top .btn-sun{display:none}
+@media (min-width:900px){
+  html{scroll-padding-top:96px}
+  .top{position:sticky;top:0;box-shadow:0 1px 0 rgba(47,93,58,.14),var(--sh-low)}
+  .top .btn-sun{display:inline-flex}
+  .top .btn{padding:8px 18px}
+}
+@media (min-width:1100px){.nav{display:block}}
+
+/* hero */
+.hero{padding-top:clamp(28px,5vw,72px);padding-bottom:calc(var(--sec) * .7 + var(--hill))}
+.hero-grid{display:grid;gap:clamp(36px,6vw,56px);align-items:center}
+.hero .lead{margin-top:clamp(16px,2.4vw,24px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,3vw,32px)}
+.cta .btn{flex:1 1 100%;white-space:nowrap}
+.book-how{margin-top:16px;max-width:34em;line-height:1.5}
+@media (min-width:420px){.cta .btn{flex:1 1 150px}}
+.hero-art{position:relative;padding:0 0 clamp(34px,7vw,56px) clamp(22px,5vw,44px)}
+.hero-art .sun{position:absolute;right:clamp(-34px,-3vw,-14px);top:clamp(-30px,-3vw,-16px);width:clamp(96px,22vw,168px);aspect-ratio:1;border-radius:50%;background:var(--sun)}
+.hero-art .tint{position:absolute;left:0;bottom:clamp(12px,2.6vw,22px);width:72%;height:62%;border-radius:var(--r-photo);background:var(--meadow)}
+.pic{position:relative;border-radius:var(--r-photo);overflow:hidden;background:var(--meadow-22);box-shadow:var(--sh-raised)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic-hero{aspect-ratio:5/4}
+.pic-hero img{object-position:20% 50%}
+.pic-inset{position:absolute;left:0;bottom:0;width:clamp(112px,34%,208px);aspect-ratio:4/5;border:5px solid var(--cream);box-shadow:var(--sh-float)}
+@media (min-width:960px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cta .btn{flex:0 0 auto}
+  .pic-hero{aspect-ratio:1/1.04}
+}
+
+/* bands with a rolling top edge */
+.band{position:relative}
+.hill{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:var(--hill);pointer-events:none;fill:currentColor}
+.hill.flip{transform:scaleX(-1)}
+.band-meadow{background:var(--meadow);color:var(--meadow)}
+.band-pine{background:var(--pine);color:var(--pine)}
+.band-tint{background:var(--meadow-22);color:var(--meadow-22)}
+.band>.wrap{color:var(--bark)}
+.sec{padding-block:var(--sec)}
+/* a band's rolling edge already adds color above its box, so the top padding gives half of the edge back */
+.band.sec{padding-top:calc(var(--sec) - var(--hill) / 2)}
+.sec.before-band{padding-bottom:calc(var(--sec) + var(--hill))}
+.head{max-width:40em}
+.head p{margin-top:16px}
+
+/* trust strip */
+.trust{padding-block:clamp(28px,4vw,44px) clamp(40px,5vw,60px)}
+.trust-card{background:var(--cream);border-radius:var(--r-card);box-shadow:var(--sh-raised);padding:clamp(22px,3.4vw,36px) clamp(20px,3.4vw,40px)}
+.trust-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+.trust-list li{display:flex;flex-direction:column;gap:4px;line-height:1.3;text-wrap:balance}
+/* the two word facts lead, each on its own row on phones, and the four numbers sit two by two under them */
+.trust-list li:nth-child(-n+2){grid-column:1/-1}
+.trust-list b{font-family:var(--head);font-weight:500;font-size:clamp(1.75rem,1.3rem + 2vw,2.5rem);line-height:1;color:var(--pine);letter-spacing:-.01em;font-variant-numeric:lining-nums}
+.trust-list li:nth-child(-n+2) b{font-size:clamp(1.375rem,1.1rem + 1.2vw,1.75rem);line-height:1.15}
+.trust-note{margin-top:20px}
+@media (min-width:760px){
+  /* two rows on four columns: the two word facts side by side on top, the four numbers below, and the thin dividers of both rows on the same column lines */
+  .trust-list{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:clamp(20px,2.4vw,28px) 0}
+  .trust-list li{padding-right:clamp(12px,1.4vw,18px)}
+  .trust-list li:nth-child(-n+2){grid-column:span 2;justify-content:center}
+  .trust-list li:nth-child(2),.trust-list li:nth-child(n+4){padding-left:clamp(12px,1.4vw,18px);border-left:1.5px solid var(--meadow-35)}
+  .trust-list li:nth-child(2),.trust-list li:last-child{padding-right:0}
+}
+
+/* services */
+.svc{display:grid;gap:clamp(40px,6vw,72px);margin-top:clamp(36px,5vw,56px)}
+.svc-pics{position:relative;padding:0 clamp(18px,5vw,40px) clamp(40px,8vw,64px) 0;max-width:520px}
+.svc-pics .tint{position:absolute;right:0;top:clamp(18px,4vw,36px);width:70%;height:66%;border-radius:var(--r-photo);background:var(--sun-25)}
+.pic-visit{aspect-ratio:4/3}
+.pic-visit img{object-position:71% 50%}
+.pic-walk{position:absolute;right:0;bottom:0;width:clamp(128px,42%,232px);aspect-ratio:1;border:5px solid var(--cream);box-shadow:var(--sh-float)}
+/* the dog is small in the frame, so the photo is drawn 1.5 times larger around it */
+.pic-walk img{position:absolute;left:-25.5%;top:-26%;width:150%;height:150%;max-width:none;object-position:65% 50%}
+.svc-list{display:grid;gap:clamp(26px,3.4vw,36px)}
+.svc-list li{display:grid;gap:8px}
+.svc-list p{max-width:36em}
+.said{margin-top:6px;padding:16px 18px;border-radius:var(--r-chip);background:var(--meadow-14);max-width:36em}
+.said q{quotes:"\201C" "\201D";color:var(--pine);font-weight:500}
+.said cite{display:block;margin-top:6px;font-style:normal}
+@media (min-width:900px){
+  .svc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+  .svc-pics{max-width:none}
+  .pic-visit{aspect-ratio:4/5}
+}
+@media (min-width:900px){.svc-pics{align-self:center}}
+
+/* how it works */
+.on-pine{color:var(--cream)}
+.band-pine>.wrap{color:var(--cream)}
+.on-pine h2,.on-pine h3{color:var(--cream)}
+.steps-grid{display:grid;gap:clamp(40px,6vw,72px);margin-top:clamp(36px,5vw,56px);align-items:center}
+.steps{display:grid;gap:clamp(28px,4vw,40px);counter-reset:step}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(16px,2.4vw,24px);row-gap:6px;counter-increment:step}
+.steps li::before{content:counter(step);grid-row:1/span 2;font-family:var(--head);font-weight:500;font-size:clamp(2.5rem,2rem + 2vw,3.5rem);line-height:.9;color:var(--sun);min-width:1.1ch;font-variant-numeric:lining-nums}
+.steps p{grid-column:2;max-width:32em}
+.steps-pic{position:relative;padding:clamp(16px,3vw,28px) 0 0 clamp(16px,3vw,28px);max-width:440px}
+.steps-pic .tint{position:absolute;left:0;top:0;width:64%;height:58%;border-radius:var(--r-photo);background:var(--meadow)}
+.pic-steps{aspect-ratio:4/5}
+.pic-steps img{object-position:86% 60%}
+/* from 900 px the heading joins the steps in one column and lines up with the top of the photo block */
+@media (min-width:900px){
+  .how-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:clamp(40px,6vw,72px)}
+  .how-grid .steps-grid{display:contents}
+  .how-grid h2{grid-area:1/1;align-self:start}
+  .how-grid .steps{grid-area:2/1;align-self:end;margin-top:clamp(36px,5vw,56px)}
+  .how-grid .steps-pic{grid-area:1/2/span 2/auto;align-self:start;max-width:none}
+}
+
+/* paw prints along the rolling edge of this band: decoration only, and every print shows unless the script at the end of the page arms the trail */
+.trail{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;color:var(--meadow);--s:18px;--d:19px}
+.paw{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--hill) * var(--y) + var(--d) + var(--o));width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2)}
+.paw svg{width:100%;height:100%;fill:currentColor;transform:rotate(var(--a))}
+.paw:nth-child(n+7){display:none}
+.paw:nth-child(1){--x:88;--y:-.738;--a:-90deg;--o:3px}.paw:nth-child(2){--x:78;--y:-.841;--a:-82deg;--o:-3px}.paw:nth-child(3){--x:68;--y:-.783;--a:-102deg;--o:3px}.paw:nth-child(4){--x:58;--y:-.592;--a:-91deg;--o:-3px}.paw:nth-child(5){--x:48;--y:-.409;--a:-103deg;--o:3px}.paw:nth-child(6){--x:38;--y:-.319;--a:-84deg;--o:-3px}
+@media (min-width:600px){
+  .trail{--s:20px;--d:22px}
+  .paw:nth-child(n+7){display:block}
+  .paw:nth-child(n+10){display:none}
+  .paw:nth-child(1){--x:92;--y:-.647;--a:-90deg;--o:3px}.paw:nth-child(2){--x:86;--y:-.772;--a:-79deg;--o:-3px}.paw:nth-child(3){--x:80;--y:-.834;--a:-96deg;--o:3px}.paw:nth-child(4){--x:74;--y:-.837;--a:-84deg;--o:-3px}.paw:nth-child(5){--x:68;--y:-.783;--a:-101deg;--o:3px}.paw:nth-child(6){--x:62;--y:-.677;--a:-89deg;--o:-3px}.paw:nth-child(7){--x:56;--y:-.552;--a:-102deg;--o:3px}.paw:nth-child(8){--x:50;--y:-.441;--a:-87deg;--o:-3px}.paw:nth-child(9){--x:44;--y:-.358;--a:-100deg;--o:3px}
+}
+@media (min-width:1024px){
+  .trail{--s:24px;--d:27px}
+  .paw:nth-child(n+10){display:block}
+  .paw:nth-child(1){--x:93;--y:-.620;--a:-90deg;--o:4px}.paw:nth-child(2){--x:89;--y:-.717;--a:-78deg;--o:-4px}.paw:nth-child(3){--x:85;--y:-.787;--a:-93deg;--o:4px}.paw:nth-child(4){--x:81;--y:-.828;--a:-81deg;--o:-4px}.paw:nth-child(5){--x:77;--y:-.843;--a:-97deg;--o:4px}.paw:nth-child(6){--x:73;--y:-.832;--a:-85deg;--o:-4px}.paw:nth-child(7){--x:69;--y:-.796;--a:-100deg;--o:4px}.paw:nth-child(8){--x:65;--y:-.736;--a:-88deg;--o:-4px}.paw:nth-child(9){--x:61;--y:-.655;--a:-103deg;--o:4px}.paw:nth-child(10){--x:57;--y:-.572;--a:-88deg;--o:-4px}.paw:nth-child(11){--x:53;--y:-.494;--a:-102deg;--o:4px}.paw:nth-child(12){--x:49;--y:-.424;--a:-87deg;--o:-4px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .trail.arm .paw{opacity:0;transform:scale(1.16)}
+  .trail.arm .paw.down{opacity:1;transform:none;transition:opacity 240ms ease-out,transform 260ms var(--ease)}
+  .trail.arm.now .paw.down{transition:none}
+}
+
+/* reviews */
+.rev-grid{display:grid;gap:clamp(32px,5vw,56px);margin-top:clamp(28px,4vw,40px)}
+.rev-side{display:grid;gap:24px;align-content:start}
+/* the rating chip sits over the bottom edge of the photo; the reading order in the page stays chip, photo, link */
+.rating{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-self:start;position:relative;z-index:1;order:2;margin:-40px 14px 0;background:var(--pine);color:var(--cream);border-radius:var(--r-card);padding:14px 20px;box-shadow:var(--sh-float);line-height:1.3}
+.pic-rev{order:1}
+.rev-side>p:last-child{order:3}
+@media (min-width:480px){.rating{margin:-46px 0 0}}
+@media (min-width:1000px){.rating{margin-left:-12px}}
+.rating b{font-family:var(--head);font-weight:500;font-size:2rem;line-height:1;font-variant-numeric:lining-nums}
+.stars{display:flex;gap:3px;color:var(--sun)}
+.stars svg{width:20px;height:20px}
+.pic-rev{aspect-ratio:4/3;max-width:440px}
+.pic-rev img{object-position:88% 50%}
+.rev-list,.rev-col{display:grid;gap:clamp(16px,2.4vw,24px);align-content:start}
+.rev{display:grid;gap:14px;background:var(--meadow-14);border-radius:var(--r-card);box-shadow:var(--sh-raised);padding:clamp(18px,3vw,26px) clamp(20px,3vw,28px)}
+.rev blockquote{color:var(--bark)}
+.rev-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rev-stars{display:inline-flex;align-items:center;gap:2px;min-height:28px;padding:0 9px;border-radius:999px;background:var(--pine);color:var(--sun)}
+.rev-stars svg{width:14px;height:14px}
+.svc-tag{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:999px;background:var(--meadow-35);color:var(--pine);font-weight:600;font-size:.875rem;line-height:1.2;white-space:nowrap}
+.rev figcaption{display:flex;align-items:center;gap:12px;margin-top:2px;line-height:1.3}
+.ini{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:700;font-size:.9375rem;line-height:1;letter-spacing:.02em}
+.ini-pine{background:var(--pine);color:var(--cream)}
+.ini-sun{background:var(--sun);color:var(--pine)}
+.ini-bark{background:var(--bark);color:var(--cream)}
+.who{display:grid;gap:1px;min-width:0}
+.who b{color:var(--pine);font-weight:600}
+.src{font-size:.875rem}
+@media (min-width:700px){.rev-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media (min-width:1000px){.rev-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:start}.pic-rev{aspect-ratio:1;max-width:none}}
+
+/* about */
+.about-grid{display:grid;gap:clamp(36px,5vw,64px)}
+.about-grid .lead{margin-top:16px}
+.words{display:grid;gap:18px;margin-top:clamp(24px,3vw,32px)}
+.word{display:grid;gap:12px;background:var(--cream);border-radius:var(--r-card);box-shadow:var(--sh-raised);padding:clamp(20px,3vw,28px)}
+.word q{quotes:"\201C" "\201D";display:block;font-family:var(--head);font-weight:500;font-size:clamp(1.125rem,1.05rem + .4vw,1.3125rem);line-height:1.45;color:var(--pine)}
+.word cite{display:block;font-style:normal}
+.follow{margin-top:clamp(22px,3vw,30px)}
+.farm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,40px) clamp(14px,2.4vw,22px);padding-bottom:40px}
+.farm li{position:relative}
+.farm li:nth-child(even){top:26px}
+.farm .pic{aspect-ratio:4/5}
+.farm .tag{position:absolute;left:10px;bottom:-14px;display:inline-flex;align-items:center;gap:6px;background:var(--cream);color:var(--pine);font-weight:600;line-height:1.2;padding:8px 14px;border-radius:999px;box-shadow:var(--sh-float)}
+.f-goat img{object-position:39% 40%}
+.f-horse img{object-position:16% 50%}
+/* the horse is small in the frame, so on small cards the photo is drawn 1.35 times larger around it */
+@media (max-width:599px),(min-width:1000px){.f-horse img{position:absolute;left:-16.45%;top:-21.7%;width:135%;height:135%;max-width:none}}
+.f-hens img{object-position:50% 50%}
+.f-dog img{object-position:83% 55%}
+@media (min-width:1000px){.about-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center}}
+
+/* service area */
+.area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,5vw,56px);align-items:center}
+.area-text{max-width:34em}
+.area-text .lead{margin-top:16px}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.towns li{background:var(--meadow-14);color:var(--pine);font-weight:600;padding:10px 16px;border-radius:999px;line-height:1.2}
+.area-text .after{margin-top:22px}
+.map-card{background:var(--cream);border-radius:var(--r-card);box-shadow:var(--sh-raised);overflow:hidden}
+.map-card figcaption{padding:14px 20px;font-weight:600;color:var(--pine);line-height:1.3}
+.map-card iframe{display:block;width:100%;height:250px;border:0;background:var(--meadow-22)}
+@media (min-width:900px){.map-card iframe{height:340px}}
+
+/* request form */
+.req-grid{display:grid;gap:clamp(28px,5vw,48px);align-items:start}
+.form-card{background:var(--cream);border-radius:var(--r-card);box-shadow:var(--sh-float);padding:clamp(22px,4vw,40px)}
+.form-card .lead{margin-top:12px}
+form{margin-top:clamp(22px,3vw,30px)}
+.fields{display:grid;gap:18px}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-weight:600;color:var(--pine);line-height:1.3;white-space:nowrap}
+.field label span{font-weight:400;color:var(--bark)}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--pine-80);border-radius:var(--r-chip);background:var(--cream);color:var(--bark);font:400 1rem/1.4 var(--body);-webkit-appearance:none;appearance:none}
+.field textarea{min-height:116px;resize:vertical}
+.field select{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%232F5D3A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--pine);outline-offset:2px;border-color:var(--pine);border-radius:var(--r-chip)}
+.field [aria-invalid="true"]{border-width:2px;border-color:var(--bark)}
+.err{display:flex;gap:8px;align-items:flex-start;color:var(--bark);font-weight:600;line-height:1.35}
+.err[hidden]{display:none}
+.err::before{content:"!";flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bark);color:var(--cream);font-size:.875rem;line-height:1;margin-top:1px}
+.quick{display:none}
+.js .quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+.quick span{line-height:1.3}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;background:var(--meadow-14);color:var(--pine);font:600 1rem/1.2 var(--body);cursor:pointer;transition:transform 160ms var(--ease),background-color 200ms ease;-webkit-tap-highlight-color:transparent}
+.chip:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.chip:hover{background:var(--meadow-35)}}
+.send{margin-top:24px;display:grid;gap:14px;justify-items:start}
+.send .btn{width:100%}
+.under{margin-top:20px}
+.thanks[hidden]{display:none}
+/* clear space under the button, so it does not land where the submit button was */
+.thanks{margin-top:clamp(22px,3vw,30px);padding-bottom:64px}
+.thanks:focus{outline:none}
+.thanks p{margin-top:12px;max-width:30em}
+.thanks .btn{margin-top:22px}
+.req-pic{position:relative;max-width:440px;padding:0 clamp(16px,3vw,28px) clamp(16px,3vw,28px) 0}
+.req-pic .tint{position:absolute;right:0;bottom:0;width:66%;height:60%;border-radius:var(--r-photo);background:var(--sun)}
+.pic-req{aspect-ratio:4/3}
+.pic-req img{object-position:50% 60%}
+@media (min-width:640px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.field.full{grid-column:1/-1}.send .btn{width:auto}}
+@media (min-width:1000px){.req-grid{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:center}.req-pic{max-width:none}.pic-req{aspect-ratio:4/5}}
+
+/* a photo block narrower than its column sits in the middle of it */
+@media (min-width:480px) and (max-width:899.98px){.svc-pics,.steps-pic{width:100%;margin-inline:auto}}
+@media (min-width:480px) and (max-width:999.98px){.pic-rev,.req-pic{width:100%;margin-inline:auto}}
+/* at the same widths, the rating line and the reviews link sit in the middle with the photo */
+@media (min-width:480px) and (max-width:999.98px){.rev-side>p{justify-self:center}}
+
+/* questions: one card per question, and each answer opens without scripts */
+.faq-grid{display:grid;gap:clamp(28px,4vw,40px)}
+.faq-head .lead{margin-top:16px}
+.faq-head .btn{margin-top:clamp(22px,3vw,30px)}
+.qs{display:grid;gap:12px}
+.q{background:var(--cream);border-radius:var(--r-card);box-shadow:var(--sh-raised)}
+.q summary{display:block;border-radius:var(--r-card);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.q summary::-webkit-details-marker{display:none}
+.q-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px clamp(18px,2.6vw,24px);font-family:var(--head);font-weight:500;font-size:var(--t-h3);line-height:1.25;letter-spacing:-.012em;color:var(--pine);text-wrap:balance}
+.q-t{min-width:0}
+.q summary:focus-visible{outline:2px solid var(--pine);outline-offset:2px;border-radius:var(--r-card)}
+.q-ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--meadow-14);color:var(--pine)}
+.q-ic svg{width:14px;height:9px}
+.q[open] .q-ic svg{transform:rotate(180deg)}
+.q-a{padding:0 clamp(18px,2.6vw,24px) 20px;max-width:40em}
+@media (hover:hover) and (pointer:fine){
+  .q-ic{transition:background-color 200ms ease}
+  .q summary:hover .q-ic{background:var(--meadow-35)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .q-ic svg{transition:transform 180ms var(--ease)}
+  .q.go[open] .q-a{animation:q-in 180ms var(--ease)}
+}
+@keyframes q-in{from{clip-path:inset(0 0 100% 0);transform:translateY(-4px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@media (min-width:900px){.faq-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,72px);align-items:start}}
+
+/* footer */
+.foot{padding-block:clamp(48px,7vw,80px) clamp(32px,5vw,48px)}
+.foot-grid{display:grid;gap:36px}
+.foot-name{font-family:var(--head);font-weight:500;font-size:clamp(1.5rem,1.3rem + 1vw,2rem);color:var(--pine);line-height:1.1;letter-spacing:-.01em}
+.foot-label{font-weight:600;color:var(--pine);margin-top:20px}
+.foot-call{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.foot-call .btn{flex:1 1 100%;white-space:nowrap}
+@media (min-width:480px){.foot-call .btn{flex:0 0 auto;min-width:12.5rem}}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 24px}
+.foot-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;text-decoration-color:var(--meadow);transition:text-decoration-color 200ms ease}
+.foot-links svg{width:12px;height:12px}
+.foot-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:36px;padding-top:28px;border-top:2px solid var(--meadow-22)}
+.gcd{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--bark);text-decoration:none}
+.gcd b{color:var(--pine);font-weight:600;text-decoration:underline;text-decoration-color:var(--meadow);text-decoration-thickness:1.5px;text-underline-offset:.2em}
+.gcd-mark{flex:none;width:80px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--pine)}
+.gcd-mark img{width:100%;height:100%;object-fit:cover}
+@media (min-width:860px){.foot-grid{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+
+/* one calm reveal per section; nothing is hidden without scripts or with reduced motion */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{transform:translateY(24px)}
+  .js .rv.in{transform:none;transition:transform .9s var(--ease)}
+  .js .rv-f{opacity:0;transform:translateY(24px)}
+  .js .rv-f.in{opacity:1;transform:none;transition:opacity .9s ease,transform .9s var(--ease)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="hill" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 64V40C150 12 330 0 540 20c230 22 380 34 580 12 130-14 240-16 320-4v36z"/></symbol>
+  <symbol id="out" viewBox="0 0 14 14"><path d="M4 2h8v8M12 2 2 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="star" viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" fill="currentColor"/></symbol>
+  <symbol id="down" viewBox="0 0 14 9"><path d="M1 1.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="paw" viewBox="0 0 24 24"><path d="M12 11.2c-3.4 0-6.4 3-6.4 6.1 0 2 1.5 3.2 3.4 3.2 1.1 0 1.9-.5 3-.5s1.9.5 3 .5c1.9 0 3.4-1.2 3.4-3.2 0-3.1-3-6.1-6.4-6.1z"/><ellipse cx="4.6" cy="10.4" rx="1.9" ry="2.5" transform="rotate(-24 4.6 10.4)"/><ellipse cx="9" cy="5.6" rx="2" ry="2.7" transform="rotate(-8 9 5.6)"/><ellipse cx="15" cy="5.6" rx="2" ry="2.7" transform="rotate(8 15 5.6)"/><ellipse cx="19.4" cy="10.4" rx="1.9" ry="2.5" transform="rotate(24 19.4 10.4)"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Dani the Pet Sitter</a>
+    <nav class="nav" aria-label="Sections">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#area">Service area</a></li>
+      </ul>
+    </nav>
+    <div class="top-cta">
+      <a class="btn btn-pine" href="tel:+16143273179">Call Dani</a>
+      <a class="btn btn-sun" href="#request">Request a Visit</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Dani the <span class="nw">Pet Sitter</span></h1>
+        <p class="lead">Drop-in visits, house sitting, dog walks and farm chores around Jonesville, NC, from a former registered <span class="nw">vet tech</span> who comes to <span class="nw">your home.</span></p>
+        <div class="cta">
+          <a class="btn btn-sun" href="#request">Request a Visit</a>
+          <a class="btn btn-pine" href="https://www.rover.com/members/danielle-s-experienced-pet-sitter-former-rvt/" target="_blank" rel="noopener">Book on Rover<svg aria-hidden="true" focusable="false"><use href="#out"/></svg><span class="vh"> (opens in a new tab)</span></a>
+        </div>
+        <p class="book-how">Dogs and cats book on Rover, and farm animals, lizards and other pets book with <span class="nw">Dani directly.</span></p>
+      </div>
+      <div class="hero-art">
+        <span class="sun" aria-hidden="true"></span>
+        <span class="tint" aria-hidden="true"></span>
+        <div class="pic pic-hero"><img src="assets/photos/hero.jpg" srcset="assets/photos/hero-800.jpg 800w, assets/photos/hero.jpg 1600w" sizes="(min-width: 960px) 800px, 96vw" width="1600" height="1067" alt="A golden retriever lying in a green field of yellow dandelions with its tongue out." fetchpriority="high"></div>
+        <div class="pic pic-inset"><img src="assets/photos/hero-cat-tall.jpg" srcset="assets/photos/hero-cat-tall-400.jpg 400w, assets/photos/hero-cat-tall.jpg 800w" sizes="(min-width: 960px) 190px, (min-width: 680px) 208px, 31vw" width="800" height="1000" alt="An orange cat sitting on a sunny lawn."></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-meadow trust" aria-label="Dani on Rover">
+    <svg class="hill" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#hill"/></svg>
+    <div class="wrap">
+      <div class="trust-card">
+        <ul class="trust-list" role="list">
+          <li><b>Rover Star Sitter</b></li>
+          <li><b>Former registered <span class="nw">vet tech</span></b></li>
+          <li><b>5.0</b> stars</li>
+          <li><b>73</b> reviews</li>
+          <li><b>13</b> repeat clients</li>
+          <li><b>10</b> years of pet care</li>
+        </ul>
+        <p class="trust-note">All six come from Dani’s Rover profile.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec before-band" id="services">
+    <div class="wrap">
+      <div class="head">
+        <h2>Care that comes to your home</h2>
+        <p class="lead">Dani looks after pets where they live. She does not offer boarding at her home at this time.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-pics rv-f">
+          <span class="tint" aria-hidden="true"></span>
+          <div class="pic pic-visit"><img src="assets/photos/visit-cat-1600.jpg" srcset="assets/photos/visit-cat-800.jpg 800w, assets/photos/visit-cat-1600.jpg 1600w" sizes="(min-width: 1440px) 850px, (min-width: 900px) 60vw, (min-width: 580px) 545px, 95vw" width="1600" height="1068" loading="lazy" alt="An orange and white cat sitting in long grass in a garden."></div>
+          <div class="pic pic-walk"><img src="assets/photos/walk-dog.jpg" srcset="assets/photos/walk-dog-800.jpg 800w, assets/photos/walk-dog.jpg 1200w" sizes="(min-width: 580px) 500px, 86vw" width="1200" height="801" loading="lazy" alt="A shaggy little dog running across a grassy field."></div>
+        </div>
+        <ul class="svc-list" role="list">
+          <li>
+            <h3>House sitting</h3>
+            <p>Dani house-sits in your home, so your pets stay put while you are away.</p>
+          </li>
+          <li>
+            <h3>Drop-in visits</h3>
+            <p>Dani stops by your home to check on your pets.</p>
+            <p class="said"><q>I am more than willing to check on your pets at your home for walks and/or play time.</q><cite>Dani, on her Rover profile</cite></p>
+          </li>
+          <li>
+            <h3>Dog walking</h3>
+            <p>Dani walks your dog in your own neighborhood.</p>
+          </li>
+          <li>
+            <h3>Medication care</h3>
+            <p>Dani gives oral and injected medication, and her Rover reviews include care for a diabetic cat on insulin.</p>
+            <p class="said"><q>As a former vet tech, I am able and willing to give all types of medications to your pet.</q><cite>Dani, on her Rover profile</cite></p>
+          </li>
+          <li>
+            <h3>Farm animals and chores</h3>
+            <p>Dani takes care of farm animals and the chores that come with them: chickens, goats, emu, cows and more.</p>
+          </li>
+          <li>
+            <h3>Cats, dogs and small pets</h3>
+            <p>Dani is experienced with cats, with dogs of all sizes and with a few other small animals. Her Rover profile also lists senior dog and special needs experience. Lizards and other small pets book with Dani directly.</p>
+          </li>
+          <li>
+            <h3>Nail trims, dog park and vet trips</h3>
+            <p>Dani also handles nail trims, trips to the dog park, rides to vet appointments and more.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-pine sec" id="how">
+    <svg class="hill flip" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#hill"/></svg>
+    <div class="trail" id="trail" aria-hidden="true">
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+      <span class="paw"><svg focusable="false"><use href="#paw"/></svg></span>
+    </div>
+    <div class="wrap on-pine how-grid">
+      <h2>How it works</h2>
+      <div class="steps-grid">
+        <ol class="steps rv" role="list">
+          <li>
+            <h3>Meet and greet first</h3>
+            <p>Rover clients write about meeting Dani before their trip. One called the meet and greet “a great way to start.” Ask for one in your request.</p>
+          </li>
+          <li>
+            <h3>The care visit</h3>
+            <p>Dani works from your instructions. Clients write that she did everything they asked, including detailed feeding instructions.</p>
+          </li>
+          <li>
+            <h3>Photo updates every visit</h3>
+            <p>Rover shows photo updates on 100% of her bookings, and her reviews mention pictures from each visit.</p>
+          </li>
+        </ol>
+        <div class="steps-pic">
+          <span class="tint" aria-hidden="true"></span>
+          <div class="pic pic-steps"><img src="assets/photos/steps-kitten-1600.jpg" srcset="assets/photos/steps-kitten-800.jpg 800w, assets/photos/steps-kitten-1600.jpg 1600w" sizes="(min-width: 1440px) 720px, (min-width: 900px) 50vw, (min-width: 490px) 795px, 163vw" width="1600" height="1067" loading="lazy" alt="A kitten stepping through grass under leafy plants."></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec before-band" id="reviews">
+    <div class="wrap">
+      <h2>Reviews from Rover clients</h2>
+      <div class="rev-grid">
+        <div class="rev-side">
+          <p class="rating" role="img" aria-label="5.0 out of 5 on Rover"><b>5.0</b> <span class="stars" aria-hidden="true"><svg focusable="false"><use href="#star"/></svg><svg focusable="false"><use href="#star"/></svg><svg focusable="false"><use href="#star"/></svg><svg focusable="false"><use href="#star"/></svg><svg focusable="false"><use href="#star"/></svg></span> <span>out of 5 on Rover</span></p>
+          <div class="pic pic-rev rv-f"><img src="assets/photos/reviews-cat.jpg" srcset="assets/photos/reviews-cat-800.jpg 800w, assets/photos/reviews-cat.jpg 1200w" sizes="(min-width: 1000px) 555px, (min-width: 490px) 495px, 102vw" width="1200" height="800" loading="lazy" alt="A black cat standing on a green lawn."></div>
+          <p><a class="txt-link" href="https://www.rover.com/members/danielle-s-experienced-pet-sitter-former-rvt/" target="_blank" rel="noopener">Read more reviews on Rover<span class="vh"> (opens in a new tab)</span></a></p>
+        </div>
+        <div class="rev-list">
+          <div class="rev-col">
+            <figure class="rev">
+              <p class="rev-meta"><span class="rev-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg></span> <span class="svc-tag">Drop-In Visits</span></p>
+              <blockquote><p>Danielle was great! I needed to find someone last minute and she was able to help me out and check in on my fur baby while I was away. Would definitely recommend and will be using next time I'm traveling.</p></blockquote>
+              <figcaption><span class="ini ini-pine" aria-hidden="true">WB</span><span class="who"><b>Wes B.</b> <span class="src">Rover review</span></span></figcaption>
+            </figure>
+            <figure class="rev">
+              <p class="rev-meta"><span class="rev-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg></span> <span class="svc-tag">Dog Walking</span></p>
+              <blockquote><p>Even though the rain canceled the walk, Dani still went over and let our dog out to stretch her legs and go to the bathroom. Thank you, Dani!</p></blockquote>
+              <figcaption><span class="ini ini-sun" aria-hidden="true">SH</span><span class="who"><b>Scarlet H.</b> <span class="src">Rover review</span></span></figcaption>
+            </figure>
+            <figure class="rev">
+              <p class="rev-meta"><span class="rev-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg></span> <span class="svc-tag">House Sitting</span></p>
+              <blockquote><p>Dani is wonderful. She took care of our girls and the house, despite some unexpected home renovations starting the same day we left town. Good communication and check ins.</p></blockquote>
+              <figcaption><span class="ini ini-bark" aria-hidden="true">JM</span><span class="who"><b>Justin M.</b> <span class="src">Rover review</span></span></figcaption>
+            </figure>
+          </div>
+          <div class="rev-col">
+            <figure class="rev">
+              <p class="rev-meta"><span class="rev-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg></span> <span class="svc-tag">Drop-In Visits</span></p>
+              <blockquote><p>Danielle took excellent care of my cat while I was away. My cat is diabetic and also has pancreatitis, so his care requires close monitoring and medication. Danielle was reliable, attentive, and clearly comfortable handling his medical needs. It gave me great peace of mind knowing he was in such capable and caring hands. I highly recommend her to anyone looking for a trustworthy pet sitter.</p></blockquote>
+              <figcaption><span class="ini ini-sun" aria-hidden="true">TM</span><span class="who"><b>Tracy M.</b> <span class="src">Rover review</span></span></figcaption>
+            </figure>
+            <figure class="rev">
+              <p class="rev-meta"><span class="rev-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><svg aria-hidden="true" focusable="false"><use href="#star"/></svg></span> <span class="svc-tag">Drop-In Visits</span></p>
+              <blockquote><p>Danielle is such a sweet person with a warm and gentle personality. She was very enthusiastic about meeting our pets and very gentle and patient with them. She excitedly showed me pictures of other animals she cares for regularly and I was impressed by the variety of animals she is taking care of! I will definitely be using her again to take care of our pets in the future!</p></blockquote>
+              <figcaption><span class="ini ini-pine" aria-hidden="true">JS</span><span class="who"><b>Jennifer S.</b> <span class="src">Rover review</span></span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-tint sec" id="about">
+    <svg class="hill" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#hill"/></svg>
+    <div class="wrap about-grid">
+      <div>
+        <h2>Meet Dani</h2>
+        <p class="lead">Dani is a former registered vet tech, and she looks after farm animals too.</p>
+        <div class="words">
+          <div class="word">
+            <p><q>Hi! My name is Danielle. I have a degree in veterinary technology. I was a vet tech for a few years. I have worked in clinics and kennels.</q></p>
+            <p><q>I work with farm animals as well, and we can discuss that. Chickens, goats, emu, cows, etc.</q></p>
+            <p><cite>Dani, on her Rover profile</cite></p>
+          </div>
+          <div class="word">
+            <p><q>pet sitting &amp; random adventures!</q></p>
+            <p><q>let's feed the animals!</q></p>
+            <p><cite>Dani, on TikTok</cite></p>
+          </div>
+        </div>
+        <p class="follow">Follow along on <a class="txt-link" href="https://www.tiktok.com/@danithepetsitter" target="_blank" rel="noopener">TikTok<span class="vh"> (opens in a new tab)</span></a> and <a class="txt-link" href="https://www.instagram.com/dani_thepetsitter/" target="_blank" rel="noopener">Instagram<span class="vh"> (opens in a new tab)</span></a>.</p>
+      </div>
+      <ul class="farm rv" role="list">
+        <li class="f-goat"><div class="pic"><img src="assets/photos/farm-goat.jpg" srcset="assets/photos/farm-goat-800.jpg 800w, assets/photos/farm-goat.jpg 1200w" sizes="(min-width: 1000px) 446px, 85vw" width="1200" height="800" loading="lazy" alt="A brown goat resting in green grass."></div><span class="tag"><span aria-hidden="true">🐐</span> Goats</span></li>
+        <li class="f-horse"><div class="pic"><img src="assets/photos/farm-horse.jpg" srcset="assets/photos/farm-horse-800.jpg 800w, assets/photos/farm-horse.jpg 1200w" sizes="(min-width: 1000px) 555px, (min-width: 600px) 78vw, 100vw" width="1200" height="868" loading="lazy" alt="A horse looking over a black board fence in a green pasture."></div><span class="tag"><span aria-hidden="true">🐴</span> Horses</span></li>
+        <li class="f-hens"><div class="pic"><img src="assets/photos/farm-hens.jpg" srcset="assets/photos/farm-hens-800.jpg 800w, assets/photos/farm-hens.jpg 1200w" sizes="(min-width: 1000px) 400px, 75vw" width="1200" height="900" loading="lazy" alt="Two fluffy tan and white hens on grass."></div><span class="tag"><span aria-hidden="true">🐔</span> Chickens</span></li>
+        <li class="f-dog"><div class="pic"><img src="assets/photos/farm-dog.jpg" srcset="assets/photos/farm-dog-800.jpg 800w, assets/photos/farm-dog.jpg 1200w" sizes="(min-width: 1000px) 446px, 85vw" width="1200" height="800" loading="lazy" alt="A tan dog running through tall weeds with a stick in its mouth."></div><span class="tag"><span aria-hidden="true">🐶</span> Dogs</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec before-band" id="area">
+    <div class="wrap">
+      <div class="area-grid">
+        <div class="area-text">
+          <h2>Where Dani works</h2>
+          <p class="lead">Dani is based in Jonesville, NC, and comes to homes in these places.</p>
+          <ul class="towns" role="list">
+            <li>Elkin</li>
+            <li>Jonesville</li>
+            <li>Wilkes County</li>
+            <li>Hamptonville</li>
+            <li>Union Grove</li>
+          </ul>
+          <p class="after">Not sure you are in range? Add your town to the notes on your request.</p>
+        </div>
+        <!-- Service area map -->
+        <figure class="map-card rv">
+          <figcaption>Service area</figcaption>
+          <iframe src="https://maps.google.com/maps?q=Jonesville%2C%20NC&amp;z=10&amp;output=embed" title="Map of the area around Jonesville, NC" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </figure>
+        <!-- End of service area map -->
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-meadow sec before-band" id="request">
+    <svg class="hill flip" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#hill"/></svg>
+    <div class="wrap req-grid">
+      <div class="form-card">
+        <h2>Request a Visit</h2>
+        <div id="form-wrap">
+          <p class="lead">For farm animals, lizards and other pets, book with Dani directly. Tell Dani about your pets and your dates, or reach her by text or call at <span class="nw">614-327-3179</span>.</p>
+          <form id="visit-form" method="post" novalidate>
+            <div class="fields">
+              <div class="field">
+                <label for="f-name">Name <span>(required)</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required>
+                <p class="err" id="e-name" hidden>Add your name so Dani knows who is asking.</p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone <span>(required)</span></label>
+                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+                <p class="err" id="e-phone" hidden>Add a phone number with the area code.</p>
+              </div>
+              <div class="field full">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">
+              </div>
+              <div class="field full">
+                <label for="f-pets">Pets <span>(kind and how many)</span></label>
+                <input id="f-pets" name="pets" type="text" autocomplete="off">
+                <div class="quick" id="quick" role="group" aria-labelledby="quick-label">
+                  <span id="quick-label">Tap to add:</span>
+                  <button class="chip" type="button" data-pet="dog"><span aria-hidden="true">🐶</span> Dog</button>
+                  <button class="chip" type="button" data-pet="cat"><span aria-hidden="true">🐱</span> Cat</button>
+                  <button class="chip" type="button" data-pet="farm"><span aria-hidden="true">🐐</span> Farm animals</button>
+                  <button class="chip" type="button" data-pet="lizard"><span aria-hidden="true">🦎</span> Lizard or other</button>
+                </div>
+                <p class="vh" id="quick-status" role="status"></p>
+              </div>
+              <div class="field">
+                <label for="f-service">Service</label>
+                <select id="f-service" name="service">
+                  <option>Drop-in visits</option>
+                  <option>House sitting</option>
+                  <option>Dog walking</option>
+                  <option>Farm chores</option>
+                  <option>Nail trim</option>
+                  <option>Vet appointment ride</option>
+                  <option>Dog park trip</option>
+                  <option>Medication</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-dates">Dates</label>
+                <input id="f-dates" name="dates" type="text" autocomplete="off">
+              </div>
+              <div class="field full">
+                <label for="f-notes">Notes</label>
+                <textarea id="f-notes" name="notes" rows="4"></textarea>
+              </div>
+            </div>
+            <div class="send">
+              <button class="btn btn-sun" id="send" type="submit" disabled>Request a Visit</button>
+              <noscript><p>This preview form needs scripts turned on. Text or call Dani at <span class="nw">614-327-3179</span>.</p></noscript>
+            </div>
+          </form>
+        </div>
+        <div class="thanks" id="thanks" tabindex="-1" role="status" hidden>
+          <h3 id="thanks-title">Thank you.</h3>
+          <p>This is a preview page, so your request was not sent.</p>
+          <p>For now, text or call Dani at <span class="nw">614-327-3179</span>.</p>
+          <button class="btn btn-pine" id="again" type="button">Back to the form</button>
+        </div>
+        <p class="under">Dogs and cats: <a class="txt-link" href="https://www.rover.com/members/danielle-s-experienced-pet-sitter-former-rvt/" target="_blank" rel="noopener">book on Rover<span class="vh"> (opens in a new tab)</span></a></p>
+      </div>
+      <div class="req-pic rv-f">
+        <span class="tint" aria-hidden="true"></span>
+        <div class="pic pic-req"><img src="assets/photos/request-dog.jpg" srcset="assets/photos/request-dog-800.jpg 800w, assets/photos/request-dog.jpg 1200w" sizes="(min-width: 1000px) 660px, (min-width: 500px) 445px, 91vw" width="1200" height="857" loading="lazy" alt="A fluffy white dog running toward the camera across a clover lawn."></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-tint sec" id="questions">
+    <svg class="hill" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#hill"/></svg>
+    <div class="wrap faq-grid">
+      <div class="faq-head">
+        <h2>Good to know before a visit</h2>
+        <p class="lead">Short answers, from Dani’s Rover profile, her reviews and Dani herself.</p>
+        <a class="btn btn-sun" href="#request">Request a Visit</a>
+      </div>
+      <div class="qs rv" id="qs">
+        <details class="q" name="questions" open>
+          <summary><span class="q-row"><span class="q-t">How do I book?</span><span class="q-ic" aria-hidden="true"><svg focusable="false"><use href="#down"/></svg></span></span></summary>
+          <p class="q-a">Dogs and cats book through Rover, on Dani’s profile. For farm animals, lizards and other pets, send a request with the form on this page, or text or call <span class="nw">614-327-3179</span>.</p>
+        </details>
+        <details class="q" name="questions">
+          <summary><span class="q-row"><span class="q-t">Can Dani give my pet medication?</span><span class="q-ic" aria-hidden="true"><svg focusable="false"><use href="#down"/></svg></span></span></summary>
+          <p class="q-a">Yes. Her Rover profile lists oral and injected medication, and she writes about mobility help too: “If they need mobility assistance, I can handle that as well.”</p>
+        </details>
+        <details class="q" name="questions">
+          <summary><span class="q-row"><span class="q-t">Can I meet Dani before the first visit?</span><span class="q-ic" aria-hidden="true"><svg focusable="false"><use href="#down"/></svg></span></span></summary>
+          <p class="q-a">Ask for a meet and greet in the notes on your request. Her Rover reviews mention meeting Dani before a trip.</p>
+        </details>
+        <details class="q" name="questions">
+          <summary><span class="q-row"><span class="q-t">What is the difference between a drop-in visit and house sitting?</span><span class="q-ic" aria-hidden="true"><svg focusable="false"><use href="#down"/></svg></span></span></summary>
+          <p class="q-a">A drop-in visit is a stop at your home to check on your pets, for walks or play time. With house sitting, Dani looks after your pets and your home while you are away. Not sure which fits? Choose “Not sure yet” on the request form.</p>
+        </details>
+        <details class="q" name="questions">
+          <summary><span class="q-row"><span class="q-t">Can my pet stay at Dani’s home?</span><span class="q-ic" aria-hidden="true"><svg focusable="false"><use href="#down"/></svg></span></span></summary>
+          <p class="q-a">No. Dani comes to you. In her words: “I do not offer pet services at my home at this time.”</p>
+        </details>
+        <details class="q" name="questions">
+          <summary><span class="q-row"><span class="q-t">Can Dani help at the last minute?</span><span class="q-ic" aria-hidden="true"><svg focusable="false"><use href="#down"/></svg></span></span></summary>
+          <p class="q-a">Ask. One Rover client wrote that they needed someone last minute and Dani was able to help. For short notice, text or call <span class="nw">614-327-3179</span>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-name">Dani the Pet Sitter</p>
+        <p class="foot-label">Text or call</p>
+        <div class="foot-call">
+          <a class="btn btn-pine" href="sms:+16143273179">Text 614-327-3179</a>
+          <a class="btn btn-pine" href="tel:+16143273179">Call 614-327-3179</a>
+        </div>
+      </div>
+      <ul class="foot-links" role="list">
+        <li><a href="https://www.tiktok.com/@danithepetsitter" target="_blank" rel="noopener">TikTok<svg aria-hidden="true" focusable="false"><use href="#out"/></svg><span class="vh"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.instagram.com/dani_thepetsitter/" target="_blank" rel="noopener">Instagram<svg aria-hidden="true" focusable="false"><use href="#out"/></svg><span class="vh"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.rover.com/members/danielle-s-experienced-pet-sitter-former-rvt/" target="_blank" rel="noopener">Rover<svg aria-hidden="true" focusable="false"><use href="#out"/></svg><span class="vh"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+    <div class="foot-end">
+      <p>Photos are examples.</p>
+      <a class="gcd" href="https://granitecitydigital.me/" target="_blank" rel="noopener">
+        <span class="gcd-mark"><picture><source srcset="assets/mark/gcd-mark-still.webp" type="image/webp"><img src="assets/mark/gcd-mark-still.png" width="480" height="270" alt="" loading="lazy"></picture></span>
+        <span>Website by <b>Granite City Digital</b><span class="vh"> (opens in a new tab)</span></span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document;
+
+  /* reveal: once per block, never when reduced motion is on */
+  var blocks=[].slice.call(d.querySelectorAll('.rv,.rv-f'));
+  function showAll(){blocks.forEach(function(b){b.classList.add('in')})}
+  try{
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(calm||!('IntersectionObserver' in window)){showAll()}
+    else{
+      var io=new IntersectionObserver(function(list){
+        list.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+      },{rootMargin:'0px 0px -6% 0px',threshold:0.06});
+      blocks.forEach(function(b){io.observe(b)});
+    }
+  }catch(err){showAll()}
+
+  /* paw prints: every print shows by default. The trail is armed only when it is still below the screen and motion is allowed. After that each print is set down once, in walking order, as the edge comes up the screen. */
+  var trail=d.getElementById('trail');
+  (function(){
+    if(!trail){return}
+    var still=true;
+    try{still=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(err){}
+    if(still){return}
+    function high(){return window.innerHeight||d.documentElement.clientHeight}
+    function edge(){return trail.getBoundingClientRect().top}
+    var last=edge(),busy=false,over=false;
+    if(!(last>high())){return}
+    function stop(){over=true;window.removeEventListener('scroll',ask);window.removeEventListener('resize',ask)}
+    function step(){
+      busy=false;
+      if(over){return}
+      try{
+        var vh=high(),top=edge(),jump=Math.abs(top-last)>vh*0.6;
+        last=top;
+        var all=[].slice.call(trail.children);
+        var paws=all.filter(function(p){return p.offsetWidth>0});
+        var reach=Math.floor((vh*0.94-top)/(vh*0.4)*paws.length),wait=0;
+        /* a jump that lands with the trail on the screen or above it (a link to this band, a reload part way down) shows every print at once */
+        if(jump&&top<vh){reach=paws.length}
+        if(jump){trail.classList.add('now')}else{trail.classList.remove('now')}
+        paws.forEach(function(p,i){
+          if(i<reach&&!p.classList.contains('down')){
+            p.style.transitionDelay=wait+'ms';wait+=70;
+            p.classList.add('down');
+          }
+        });
+        if(reach>=paws.length){
+          all.forEach(function(p){p.classList.add('down')});
+          stop();
+        }
+      }catch(err){trail.className='trail';stop()}
+    }
+    function ask(){
+      if(busy||over){return}
+      busy=true;
+      if(window.requestAnimationFrame){window.requestAnimationFrame(step)}else{setTimeout(step,16)}
+    }
+    trail.classList.add('arm');
+    window.addEventListener('scroll',ask,{passive:true});
+    window.addEventListener('resize',ask);
+  })();
+
+  /* questions: one answer open at a time, and a click on the open one closes it. Browsers that know the name attribute on details do this themselves; the rest get the same from the lines below. */
+  var qs=d.getElementById('qs');
+  if(qs){
+    var cards=[].slice.call(qs.querySelectorAll('details'));
+    /* the short opening motion belongs only to a card the visitor opens; the card that starts open stays still */
+    qs.addEventListener('click',function(ev){
+      var s=ev.target&&ev.target.closest?ev.target.closest('summary'):null;
+      if(s&&s.parentNode&&!s.parentNode.open){s.parentNode.classList.add('go')}
+    });
+    if(!('name' in d.createElement('details'))){
+      cards.forEach(function(q){
+        q.addEventListener('toggle',function(){
+          if(q.open){cards.forEach(function(o){if(o!==q){o.open=false}})}
+        });
+      });
+    }
+  }
+
+  /* pets quick add: dogs and cats are counted, the other chips add their words once */
+  var once={farm:'farm animals',lizard:'lizard or other pet'};
+  function addPet(text,kind){
+    var t=(text||'').replace(/\s+$/,'');
+    if(once.hasOwnProperty(kind)){
+      var w=once[kind];
+      if(t.toLowerCase().indexOf(w)>-1){return t}
+      return t?t+', '+w:w;
+    }
+    var re=new RegExp('(\\d+)\\s+'+kind+'s?\\b','i');
+    var m=t.match(re);
+    if(m){var n=parseInt(m[1],10)+1;return t.replace(re,n+' '+kind+'s')}
+    return t?t+', 1 '+kind:'1 '+kind;
+  }
+  var pets=d.getElementById('f-pets'),status=d.getElementById('quick-status');
+  [].slice.call(d.querySelectorAll('.chip')).forEach(function(c){
+    c.addEventListener('click',function(){
+      pets.value=addPet(pets.value,c.getAttribute('data-pet'));
+      status.textContent='Pets: '+pets.value;
+    });
+  });
+
+  /* the form: checks name and phone, then shows the thank you. It sends nothing. */
+  var form=d.getElementById('visit-form'),wrap=d.getElementById('form-wrap'),thanks=d.getElementById('thanks'),send=d.getElementById('send');
+  var nameF=d.getElementById('f-name'),phoneF=d.getElementById('f-phone');
+  function mark(field,errId,bad){
+    var e=d.getElementById(errId);
+    if(bad){field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby',errId);e.hidden=false}
+    else{field.removeAttribute('aria-invalid');field.removeAttribute('aria-describedby');e.hidden=true}
+    return bad;
+  }
+  function nameBad(){return nameF.value.replace(/\s+/g,'')===''}
+  function phoneBad(){var n=phoneF.value.replace(/\D/g,'');return !(n.length===10||(n.length===11&&n.charAt(0)==='1'))}
+  nameF.addEventListener('input',function(){if(nameF.hasAttribute('aria-invalid')){mark(nameF,'e-name',nameBad())}});
+  phoneF.addEventListener('input',function(){if(phoneF.hasAttribute('aria-invalid')){mark(phoneF,'e-phone',phoneBad())}});
+  /* a fast second click right after the thank you shows, or right after the form comes back, does nothing */
+  var hold=false;
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(hold||!thanks.hidden){return}
+    var b1=mark(nameF,'e-name',nameBad()),b2=mark(phoneF,'e-phone',phoneBad());
+    if(b1){nameF.focus();return}
+    if(b2){phoneF.focus();return}
+    var who=nameF.value.replace(/\s+/g,' ').replace(/^ | $/g,'').slice(0,40);
+    d.getElementById('thanks-title').textContent='Thank you, '+who+'.';
+    wrap.hidden=true;thanks.hidden=false;thanks.focus();
+    hold=true;setTimeout(function(){hold=false},600);
+  });
+  d.getElementById('again').addEventListener('click',function(){
+    if(hold){return}
+    form.reset();status.textContent='';
+    thanks.hidden=true;wrap.hidden=false;nameF.focus();
+    hold=true;setTimeout(function(){hold=false},600);
+  });
+  send.disabled=false;
+})();
+</script>
+</body>
+</html>

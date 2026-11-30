@@ -1,0 +1,13 @@
+Fonts in this folder
+
+besley-latin-var.woff2
+  Besley, variable weight 400 to 900, Latin subset.
+  Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley)
+  SIL Open Font License, Version 1.1. Full text: OFL-Besley.txt
+
+figtree-latin-var.woff2
+  Figtree, variable weight 300 to 900, Latin subset.
+  Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+  SIL Open Font License, Version 1.1. Full text: OFL-Figtree.txt
+
+Both licenses allow use and self hosting on a website. The files are served from this site.
