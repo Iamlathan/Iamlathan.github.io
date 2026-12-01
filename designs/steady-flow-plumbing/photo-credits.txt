@@ -1,5 +1,6 @@
 Photo credits for designs/steady-flow-plumbing (a sample design; the business name is made up)
-All photos: Pexels License, https://www.pexels.com/license/
+Pexels License (every photo below unless its entry names Unsplash): https://www.pexels.com/license/
+Unsplash License: https://unsplash.com/license
 These photos show plumbing in general. They are not this business's work, and nobody in them works for it.
 Fonts: Bitter and Nunito Sans from Google Fonts (SIL Open Font License).
 
@@ -26,9 +27,10 @@ pipe-join-800.webp
   Shows: gloved hands joining water pipe outdoors
 
 yard-leak-800.webp, yard-leak-1600.webp
-  Photographer: Pexels @aamir-18274115
-  Source: https://www.pexels.com/photo/18274115/
-  Shows: water spraying from a leaking outdoor pipe
+  Photographer: Amritanshu Sikdar (Unsplash @da_sikka_x)
+  Source: https://unsplash.com/photos/LoGnr-w1D8E
+  License: Unsplash License
+  Shows: water splashing into a teal bucket filled to the brim
 
 faucet-run-800.webp
   Photographer: Pexels @zulfugarkarimov
@@ -45,19 +47,18 @@ rusty-tap-800.webp
   Source: https://www.pexels.com/photo/34158878/
   Shows: a rusty outdoor tap with a drop falling
 
-shutoffs-800.webp, valves-1400.webp (same photo)
-  Photographer: La Miko
-  Source: https://www.pexels.com/photo/3616761/
-  Shows: two shutoff valves with red handles on a white wall
+shutoffs-800.webp, valves-1400.webp (same photo, cropped)
+  Photographer: Dave Phillips (Unsplash @teracomp)
+  Source: https://unsplash.com/photos/efbJPjGM2eI
+  License: Unsplash License
+  Shows: a row of brass taps with red wheel handles on a pale gray wall
 
-brass-taps-800.webp
-  Photographer: Pexels @biravencrow
-  Source: https://www.pexels.com/photo/38336727/
-  Shows: a row of old brass taps over a deep sink
+brass-taps-800.webp (cropped)
+  Photographer: Svetlana Tumina (Pexels @svetlana-tumina-86423623)
+  Source: https://www.pexels.com/photo/11676143/
+  Shows: an old brass tap with a carved spout on a pipe over a tiled basin
 
 Older files still in the folder (no longer on the page)
-valves-800.webp: La Miko, https://www.pexels.com/photo/3616761/
-faucet-700.webp, faucet-1100.webp: Andrea Davis, https://www.pexels.com/photo/6253786/
 fit-700.webp, fit-1200.webp: Sergei Starostin, https://www.pexels.com/photo/professional-plumber-installing-a-radiator-pipe-29226620/
 
 old-sink-800.webp
@@ -69,11 +70,6 @@ tap-hand-800.webp (cropped)
   Photographer: Diva Plavalaguna (Pexels @diva-plavalaguna)
   Source: https://www.pexels.com/photo/person-holding-stainless-steel-faucet-5710334/
   Shows: a hand on the lever of a chrome bathroom faucet, water running
-
-black-faucet-800.webp (same photo as faucet-*.webp)
-  Photographer: Andrea Davis
-  Source: https://www.pexels.com/photo/6253786/
-  Shows: a black pull down faucet over a steel sink
 
 tub-filler-800.webp (cropped)
   Photographer: Pexels @introspectivedsgn

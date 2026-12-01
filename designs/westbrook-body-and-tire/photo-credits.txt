@@ -1,5 +1,6 @@
 Photo credits for designs/westbrook-body-and-tire (a sample design; the business name is made up)
-All photos: Pexels License, https://www.pexels.com/license/
+Pexels License (every photo below unless its entry names Unsplash): https://www.pexels.com/license/
+Unsplash License: https://unsplash.com/license
 All are generic stock photos shown as examples. Nobody in them works for this business.
 
 Photos on the page
@@ -10,9 +11,10 @@ hood-polish-800.webp
   Shows: a gloved hand polishing a dark hood
 
 tread-close-800.webp
-  Photographer: cottonbro studio
-  Source: https://www.pexels.com/photo/7019611/
-  Shows: tire tread blocks close up
+  Photographer: maks_d (Unsplash @maks_d)
+  Source: https://unsplash.com/photos/23JuJhJeKD8
+  License: Unsplash License
+  Shows: dark tire tread blocks close up
 
 tire-check-800.webp (cropped to the coveralls, hands and tire)
   Photographer: Pexels @gustavo-fring
@@ -39,15 +41,16 @@ tire-roll-800.webp (cropped to the hands, legs and tire)
   Source: https://www.pexels.com/photo/6870316/
   Shows: a mechanic rolling a tire across a shop floor
 
-cracked-bumper-800.webp
-  Photographer: Pexels @jorgeromeroortiz
-  Source: https://www.pexels.com/photo/33749906/
-  Shows: a cracked yellow front bumper by a headlight
+cracked-bumper-800.webp (cropped)
+  Photographer: Uiliam Nörnberg (Pexels @uiliamnornberg)
+  Source: https://www.pexels.com/photo/24960483/
+  Shows: deep scrapes through the paint of a dark front fender and bumper beside a broken turn signal housing
 
-dent-tools-800.webp
-  Photographer: Pexels @papaz
-  Source: https://www.pexels.com/photo/35149611/
-  Shows: dent repair on a white door panel under a light
+dent-tools-800.webp (cropped)
+  Photographer: David Trinks (Unsplash @dtrinksrph)
+  Source: https://unsplash.com/photos/MokopTYjWyk
+  License: Unsplash License
+  Shows: a dark car parked on wet pavement covered in hailstones after a storm
 
 tire-shop-800.webp, tire-shop-1300.webp (cropped to the wheel and the shop floor)
   Photographer: Artem Podrez (Pexels @artempodrez)

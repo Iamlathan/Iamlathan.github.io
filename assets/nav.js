@@ -233,7 +233,8 @@
      as it always has. Keyboard focus inside the bar keeps it where it is. The X is separate: .dismissed, above.
      Each check is one pass of reads and at most one class change, never more than one a frame. */
   if(fb && fpanel){
-    var CTRL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,form,[role=button],[tabindex]:not([tabindex="-1"])';
+    /* the tag rows on the /work/ cards (the shop's trade and town) count too, so the bar never sits on a card's tags */
+    var CTRL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,form,[role=button],[tabindex]:not([tabindex="-1"]),.work-section .tag-row';
     var GAP = 8, RISE = 24, CLEAR_MS = 400, STILL_MS = 250;
     var docEl = document.documentElement;
     var ready = false, away = false, clearAt = 0, scrollAt = 0, backT = 0, tick = 0, tries = 0;
@@ -375,27 +376,69 @@
 
 
   /* ---------- /get-started/ sample strip: a card that takes keyboard focus comes into view ----------
-     The moving strip is paused while focused, so it is slid until the card sits in the middle;
-     the still strip (reduced motion) scrolls the card into view instead. */
+     The moving strip is paused while focused, so it glides once (280 ms) until the card sits in the middle.
+     The first card cannot be centered without an empty gap on its left, so it glides only until it is clear of the
+     left fade; that small extra offset sits on the strip's translate and glides back when keyboard focus leaves
+     the strip or a pointer presses it.
+     The still strip (reduced motion) scrolls the card into view at once instead. */
   var sw = document.querySelector('.strip-wrap'), st = sw && sw.querySelector('.strip');
   if(st){
+    var held = 0, GLIDE = 'translate 280ms var(--ease-out)';
+    var loop = function(){
+      var list = st.getAnimations ? st.getAnimations() : [];
+      for(var i = 0; i < list.length; i++) if(list[i].animationName === 'gcd-strip') return list[i];
+      return null;
+    };
+    var release = function(){
+      if(!held) return;
+      held = 0; st.style.transition = GLIDE; st.style.translate = '';
+    };
     /* a mouse press on a card in the copy set (aria-hidden) must not focus it, or screen readers hear the 9 links twice */
     sw.addEventListener('mousedown', function(e){
       if(e.target.closest && e.target.closest('.strip-set[aria-hidden="true"] a')) e.preventDefault();
     }, true);
+    sw.addEventListener('pointerdown', release);
+    /* the moving strip is clipped and never scrolls; Safari scrolls it a moment after focus to reveal the card,
+       so that scroll is undone (the still strip under reduced motion has no loop and scrolls freely) */
+    sw.addEventListener('scroll', function(){ if(sw.scrollLeft && loop()) sw.scrollLeft = 0; });
+    sw.addEventListener('focusout', function(e){
+      if(!(e.relatedTarget && sw.contains(e.relatedTarget))) release();
+    });
     sw.addEventListener('focusin', function(e){
       var card = (e.target.closest && e.target.closest('a')) || e.target;
       /* keyboard focus only: a mouse press also focuses the card, and sliding it then makes the click miss */
       if(!(card.matches && card.matches(':focus-visible'))) return;
+      var a = loop();
+      if(a && a.effect) sw.scrollLeft = 0; /* focus can scroll the clipped strip; the slide below does that job */
       requestAnimationFrame(function(){
-        var a = st.getAnimations ? st.getAnimations()[0] : null;
+        a = loop();
         if(a && a.effect){
           sw.scrollLeft = 0;
-          var half = st.scrollWidth / 2, dur = Number(a.effect.getTiming().duration) || 0;
-          var tx = new DOMMatrix(getComputedStyle(st).transform).m41;
-          var r = card.getBoundingClientRect(), w = sw.getBoundingClientRect();
-          var want = tx + (w.left + w.width / 2) - (r.left + r.width / 2);
-          if(half > 0 && dur > 0) a.currentTime = Math.min(Math.max(-want / half, 0), 0.999) * dur;
+          var sets = st.querySelectorAll('.strip-set'), dur = Number(a.effect.getTiming().duration) || 0;
+          var period = sets.length > 1 ? sets[1].getBoundingClientRect().left - sets[0].getBoundingClientRect().left : 0;
+          if(!(period > 0 && dur > 0)) return;
+          var tx = new DOMMatrix(getComputedStyle(st).transform).m41, before = tx + held;
+          var r = card.getBoundingClientRect(), w = sw.getBoundingClientRect(), left = r.left - w.left;
+          var center = before + (w.width - r.width) / 2 - left; /* strip offset that centers the card */
+          var want = center, shift = 0;
+          if(center > 0){
+            /* a card near the start that the loop cannot center stays at the loop start, as before;
+               only when that leaves it under the left fade (the first card) does it glide just clear of the fade */
+            want = 0;
+            var at0 = left - before;
+            var fade = parseFloat(getComputedStyle(sw, '::before').width) || 0;
+            var clear = fade + Math.min(12, Math.max(0, (w.width - 2 * fade - r.width) / 2));
+            if(at0 < clear) shift = Math.min(center, clear - at0);
+          }
+          want = Math.max(want, -period * 0.999);
+          a.currentTime = (-want / period) * dur;
+          /* glide: start from where the strip is now, then ease to the new spot */
+          st.style.transition = 'none';
+          st.style.translate = (before - want) + 'px 0';
+          st.getBoundingClientRect();
+          st.style.transition = GLIDE;
+          st.style.translate = shift ? shift + 'px 0' : '0px 0';
+          held = shift;
         } else {
           card.scrollIntoView({ block: 'nearest', inline: 'center' });
         }

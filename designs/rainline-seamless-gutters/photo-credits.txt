@@ -36,10 +36,10 @@ siding-house-800.webp (house number and mailbox blurred)
   Shows: a two story house with pale blue vinyl siding
 
 copper-run-800.webp, copper-run-1600.webp
-  Photographer: Taylor Hammersla (Unsplash)
-  Source: https://unsplash.com/photos/a-gutter-gutter-attached-to-the-side-of-a-building-6QYiR0utkvA
+  Photographer: Jenson Moon (Unsplash @jenson_moon)
+  Source: https://unsplash.com/photos/pkFJw1uU5bg
   License: Unsplash License
-  Shows: a gutter and downspout turning a building corner
+  Shows: a dark metal roof edge turning a corner above green siding, two downspouts below, blue sky
 
 metal-gutter-800.webp
   Photographer: Ian Talmacs (Unsplash)
@@ -48,10 +48,10 @@ metal-gutter-800.webp
   Shows: a metal gutter close up from below
 
 dirty-gutter-800.webp
-  Photographer: Aleksi Partanen (Unsplash)
-  Source: https://unsplash.com/photos/dirty-gutters-and-roof-against-a-blue-sky-kBc9SXXjezA
+  Photographer: Azmar Aso (Unsplash @azmar_aso)
+  Source: https://unsplash.com/photos/rRA1TQA5X-s
   License: Unsplash License
-  Shows: a dirty gutter on a roof edge against blue sky
+  Shows: a weathered gray gutter and downspout under a mossy tile roof, autumn trees behind
 
 gutter-gray-800.webp
   Photographer: Miles Smith (Unsplash)

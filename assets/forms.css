@@ -36,7 +36,8 @@ main:has(> .gs-hero) #process{padding:112px 0}
 .strip-wrap::before,.strip-wrap::after{content:"";position:absolute;top:0;bottom:0;width:min(120px,10vw);z-index:2;pointer-events:none}
 .strip-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
 .strip-wrap::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
-@keyframes gcd-strip{to{transform:translateX(-50%)}}
+/* one loop moves one full set plus the 24 px gap between the two sets (half the strip plus half that gap), so the restart lands exactly where the copy was */
+@keyframes gcd-strip{to{transform:translateX(calc(-50% - 12px))}}
 .shot{display:grid;gap:12px;flex:none;width:min-content;color:var(--text);transition:translate 300ms var(--ease-lift),scale 160ms var(--ease-out)}
 .shot:active{scale:.99}
 .shot-frame{display:block;height:440px;overflow:hidden;border-radius:24px;background:var(--bg-3);border:1px solid var(--line-2);box-shadow:var(--shadow-elevated);transition:border-color 300ms ease,box-shadow 300ms ease}

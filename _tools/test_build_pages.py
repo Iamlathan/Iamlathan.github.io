@@ -32,6 +32,15 @@ DESIGN = ('<!doctype html><html><head><title>Bluebird Roofing | Roofing in Testv
 def with_ld(ld_text):
     """The design page with one more JSON-LD block in its head."""
     return DESIGN.replace("</head>", '<script type="application/ld+json">%s</script></head>' % ld_text)
+# The 24 addresses of the live sitemap.xml, in its order (Nov 30 2026). The hub pages /services/ and
+# /websites-for/ are indexed and come last; /client-portal/ is noindex and /es/ is not in the live file.
+LIVE_SITEMAP_PAGES = [
+    "/", "/services/website-design/", "/services/website-rebuild/", "/services/care-plan/",
+    "/services/free-website-check/", "/services/google-business-profile/", "/services/local-seo/",
+    "/services/logo-and-brand-kit/", "/websites-for/home-services/", "/websites-for/auto-shops/",
+    "/websites-for/food-and-coffee/", "/websites-for/beauty-and-wellness/", "/work/", "/sample/", "/about/",
+    "/contact/", "/faq/", "/service-area/", "/get-started/", "/free-check/", "/privacy/", "/terms/",
+    "/services/", "/websites-for/"]
 ENTRY = {"real": "acme-roof-pros", "slug": "bluebird-roofing", "name": "Bluebird Roofing",
          "trade": "Roofing", "town": "Testville", "state": "NC"}
 
@@ -691,12 +700,27 @@ class Site(SiteBase):
         self.assertEqual(self.run_main("--check")[0], 0)
 
     def test_sitemap_page_list_and_order(self):
-        self.assertEqual(bp.SITEMAP_PAGES, [
-            "/", "/services/website-design/", "/services/website-rebuild/", "/services/care-plan/",
-            "/services/free-website-check/", "/services/google-business-profile/", "/services/local-seo/",
-            "/services/logo-and-brand-kit/", "/websites-for/home-services/", "/websites-for/auto-shops/",
-            "/websites-for/food-and-coffee/", "/websites-for/beauty-and-wellness/", "/work/", "/sample/", "/about/",
-            "/contact/", "/faq/", "/service-area/", "/get-started/", "/free-check/", "/privacy/", "/terms/"])
+        self.assertEqual(bp.SITEMAP_PAGES, LIVE_SITEMAP_PAGES)
+
+    def test_sitemap_build_matches_live_list_with_hub_pages_last(self):
+        # Every page of the live sitemap.xml on disk, and a sitemap.xml in the live form with an older date.
+        # The build must list the same 24 addresses in the same order (only the date changes), and --check must
+        # not report a difference. The old 22 page list dropped /services/ and /websites-for/.
+        base = "https://granitecitydigital.me"
+        for p in LIVE_SITEMAP_PAGES:
+            put(self.root, (p.strip("/") + "/index.html") if p != "/" else "index.html", "x")
+        live = bp.sitemap_xml(LIVE_SITEMAP_PAGES, "2026-01-01")
+        put(self.root, "sitemap.xml", live)
+        _, out = self.run_main("--check")
+        self.assertNotIn("sitemap.xml differs from what the build would write", out)
+        self.assertEqual(self.run_main("--sitemap")[0], 0)
+        built = self.read("sitemap.xml")
+        locs = [ln.split("<loc>")[1].split("</loc>")[0] for ln in built.splitlines() if "<loc>" in ln]
+        self.assertEqual(len(locs), 24)
+        self.assertEqual(locs, [base + p for p in LIVE_SITEMAP_PAGES])
+        self.assertEqual(locs[-2:], [base + "/services/", base + "/websites-for/"])
+        no_date = re.compile(r"<lastmod>[^<]*</lastmod>")
+        self.assertEqual(no_date.sub("", built), no_date.sub("", live))
 
     def test_sitemap_lists_get_started_but_not_client_portal(self):
         for p in ("/get-started/", "/client-portal/"):
