@@ -86,3 +86,75 @@
   .svc-hero .page-hero-inner > *{animation:none}
   .svc-args .arg:hover,.svc-included .included-item:hover{transform:none}
 }
+
+/* ---------- Prices page: three price cards; in each, a glow box with the struck standard price over the founding price ----------
+   Phones: one card per row. 768 to 1179 px: one wide card per row, prices and button on the left, the list on the right.
+   1180 px and up: three in a row; the title, list and button rows line up across the cards. Existing tokens only. */
+.price-head{margin-bottom:40px}
+.price-founding{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+.price-founding::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+.price-spots{margin-top:6px;padding-left:16px;font-size:13px;line-height:1.5;color:var(--text-3)}
+.price-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.price-card{display:flex;flex-direction:column;gap:28px;padding:32px;transition:border-color 300ms ease,translate 300ms var(--ease-lift)}
+.price-card h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+/* each price pair is a solid dark box with the homepage Email card's thin yellow edge and soft yellow glow (touches.css
+   reach row values). The glow (::before) sits behind the box face (::after) and shows only around its lower edge, so no
+   text sits on it. It stays still: no breathing, nothing to stop for reduced motion. */
+.price-row{position:relative;isolation:isolate;display:grid;gap:14px;margin:20px 0 8px;padding:22px 24px;border-radius:var(--r-input)}
+.price-row::before{content:"";position:absolute;inset:26% 7% -12px;z-index:-1;border-radius:50%;background:rgba(243,195,0,.7);filter:blur(30px);opacity:.6;pointer-events:none}
+.price-row::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 55%),var(--surface);border:1px solid rgba(243,195,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);pointer-events:none}
+/* small top line: the Standard label with the struck price beside it (the price drops under the label where a box is too narrow) */
+.price-std{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.price-fc{display:grid;gap:6px}
+.price-tag{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.price-fc .price-tag{color:var(--yellow)}
+.price-was{font-size:18px;font-weight:500;line-height:24px;letter-spacing:-.01em;color:var(--text-3);text-decoration-thickness:1.5px;font-variant-numeric:lining-nums proportional-nums}
+/* founding price: Manrope 500 (words are not chunky), lining proportional figures (Manrope's tabular 1 is wide and opened a gap
+   in $1,500), a half size $ whose top sits on the
+   figures' cap line (.62em of its own size = cap .72 minus the $ top .82 at half size), and a small "from" on the same line */
+.price-now{font-size:52px;font-weight:500;line-height:1;letter-spacing:-.02em;color:var(--text);font-variant-numeric:lining-nums proportional-nums}
+.price-cur{position:relative;top:-.62em;margin-right:.08em;font-size:.5em;letter-spacing:0}
+.price-from{margin-right:.1em;font-size:16px;font-weight:500;letter-spacing:0;color:var(--text-2)}
+.price-plus{margin-bottom:14px;font-size:15px;font-weight:600;color:var(--text)}
+.price-list{display:grid;gap:12px}
+.price-list li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.5;color:var(--text-2)}
+.price-list svg{width:18px;height:18px;flex:none;margin-top:2px;padding:3px;border-radius:50%;background:rgba(243,195,0,.14);color:var(--yellow)}
+.price-list a{color:var(--yellow);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color 200ms ease,opacity 160ms var(--ease-out)}
+.price-list a:active,.price-note a:active{opacity:.75}
+.price-card > .btn{align-self:flex-start;margin-top:auto}
+.price-note{max-width:768px;margin-top:40px;font-size:15px;line-height:1.7;color:var(--text-2)}
+.price-note a{color:var(--yellow);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color 200ms ease,opacity 160ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .price-card:hover{border-color:rgba(243,195,0,.22);translate:0 -4px}
+  .price-list a:hover,.price-note a:hover{color:var(--yellow-light)}
+}
+@media (min-width:768px) and (max-width:1179px){
+  .price-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"top body" "btn body";gap:28px 40px;padding:36px}
+  .price-top{grid-area:top}
+  .price-body{grid-area:body}
+  .price-card > .btn{grid-area:btn;align-self:end;justify-self:start}
+}
+@media (min-width:1180px){
+  .price-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .price-card{padding:30px}
+  @supports (grid-template-rows:subgrid){
+    /* four lined-up rows: title, price box, list, button (the price box rows stay level even if a title wraps) */
+    .price-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+    .price-top{display:contents}
+    .price-row{margin:20px 0 36px}
+    .price-card > .btn{align-self:end;justify-self:start;margin-top:28px}
+  }
+}
+@media (max-width:767px){
+  .price-card{padding:28px 24px}
+  .price-row{padding:20px}
+  .price-now{font-size:44px}
+  .price-card > .btn{align-self:stretch}
+  .price-head{margin-bottom:32px}
+}
+@media (prefers-reduced-motion:reduce){.price-card:hover{translate:none}}
+/* the price band is the last section on the page: the footer starts right under it, and the footer's own top line is the
+   one edge between them (no second line and no empty strip; other pages keep their closing card and the 128 px gap) */
+main:has(> .prices:last-child) + .site-footer{margin-top:0}
+.section-band.prices{border-bottom:0}
+.section-band.prices::after{border-bottom:0}

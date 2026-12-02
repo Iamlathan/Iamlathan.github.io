@@ -191,6 +191,8 @@ html{scrollbar-color:#2a2a2e var(--bg)}
 @media (hover:hover) and (pointer:fine){:is(.faq-item p a,.check a,.form-error a,.noscript-note a,.fc-err a,.sent p a,.included-item p a):hover{color:var(--yellow-light)}}
 /* a link inside card copy looks like every other link in running text: yellow, thin underline */
 .included-item p a{color:var(--yellow);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* links in question answers, on every page (the same look forms.css and pages.css give them) */
+.faq-item p a{color:var(--yellow);text-decoration:underline;text-underline-offset:3px}
 /* the logo link presses like a button; the name is already full white and the bird mark and its glow stay exactly as they are */
 .brand{transition:transform 160ms var(--ease-out)}
 .brand:active{transform:scale(.97)}
@@ -225,6 +227,13 @@ html{scrollbar-color:#2a2a2e var(--bg)}
 .nav > a[aria-current="page"],.nav-dd-btn.is-current{color:var(--text)}
 .nav > a:active,.nav-dd-btn:active{background:rgba(255,255,255,.08)}
 @media (hover:hover) and (pointer:fine){.nav > a:hover,.nav-dd-btn:hover{color:var(--text);background:rgba(255,255,255,.05)}.nav > a:hover:active,.nav-dd-btn:hover:active{background:rgba(255,255,255,.08)}}
+/* small laptops: six links share the top bar, so from 961 to 1100 px its gaps and link padding tighten a touch */
+@media (min-width:961px) and (max-width:1100px){
+  .site-header .bar{gap:12px}
+  .nav{gap:2px}
+  .nav > a{padding:0 10px}
+  .nav-dd-btn{padding:0 8px 0 10px}
+}
 
 /* ---------- Services dropdown (top bar) ---------- */
 .nav-dd{position:static}

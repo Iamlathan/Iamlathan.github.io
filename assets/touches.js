@@ -310,3 +310,63 @@
   if('ResizeObserver' in window) new ResizeObserver(soon).observe(document.body);
   check();
 })();
+
+/* ---------- copy the email address ----------
+   Every [data-copy] button copies its address. It tries the clipboard first, then a hidden text box with the copy
+   command, and if both fail it selects the address on the card so the visitor can copy it by hand. Its note
+   (role="status") says what happened and clears after 2 seconds (8 when the visitor still has to copy). The buttons
+   are hidden in the HTML and shown here, so with scripts off there is no button that does nothing. */
+(function(){
+  if(!document.querySelectorAll) return;
+  var btns = document.querySelectorAll('[data-copy]');
+  if(!btns.length) return;
+  Array.prototype.forEach.call(btns, function(b){
+    var box = b.closest ? b.closest('[data-copy-box]') : null;
+    var note = box ? box.querySelector('.copy-note') : null;
+    var addr = b.getAttribute('data-copy');
+    var t = 0;
+    if(!addr) return;
+    function say(msg, ms){
+      if(!note) return;
+      clearTimeout(t);
+      note.textContent = '';
+      /* a fresh text node each time, so a second click is announced again */
+      setTimeout(function(){ note.textContent = msg; }, 30);
+      t = setTimeout(function(){ note.textContent = ''; }, ms + 30);
+    }
+    function done(){ say(b.getAttribute('data-copied') || 'Copied', 2000); }
+    function pick(){
+      var el = document.getElementById(b.getAttribute('data-copy-for') || '');
+      if(el && window.getSelection && document.createRange){
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      }
+      say(b.getAttribute('data-copy-fail') || 'Selected. Copy it now.', 8000);
+    }
+    function old(){
+      var ok = false, ta;
+      try {
+        ta = document.createElement('textarea');
+        ta.value = addr;
+        ta.setAttribute('readonly', '');
+        ta.setAttribute('aria-hidden', 'true');
+        ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, addr.length);
+        ok = document.execCommand('copy');
+      } catch(e){ ok = false; }
+      if(ta && ta.parentNode) ta.parentNode.removeChild(ta);
+      /* the text box took the focus: give it back to the button */
+      try { b.focus({ preventScroll: true }); } catch(e){ b.focus(); }
+      if(ok) done(); else pick();
+    }
+    b.addEventListener('click', function(){
+      if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+        navigator.clipboard.writeText(addr).then(done, old);
+      } else old();
+    });
+    if(box && box.hidden) box.hidden = false;
+    b.hidden = false;
+  });
+})();

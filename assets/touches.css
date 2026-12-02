@@ -54,6 +54,23 @@ a.lang-opt:focus-visible::before{outline:2px solid var(--yellow);outline-offset:
   html[lang="es"] .bar-actions{gap:6px}
   html[lang="es"] .bar-actions .btn-sm{padding-inline:14px}
 }
+/* English pages with the language button (home and contact): six links plus the language button share the top bar, so
+   from 961 to 1100 px it tightens like the Spanish homepage, and from 1101 to 1240 px a little less */
+@media (min-width:961px) and (max-width:1100px){
+  html[lang="en"] .site-header .bar{gap:6px;padding:0 10px 0 14px}
+  html[lang="en"] .brand{gap:9px}
+  html[lang="en"] .nav{gap:2px}
+  html[lang="en"] .nav > a{padding:0 8px}
+  html[lang="en"] .nav-dd-btn{padding:0 6px 0 8px}
+  html[lang="en"] .bar-actions{gap:6px}
+  html[lang="en"] .bar-actions .btn-sm{padding-inline:14px}
+}
+@media (min-width:1101px) and (max-width:1240px){
+  html[lang="en"] .site-header .bar{gap:12px}
+  html[lang="en"] .nav{gap:2px}
+  html[lang="en"] .nav > a{padding:0 10px}
+  html[lang="en"] .nav-dd-btn{padding:0 8px 0 10px}
+}
 @media (max-width:960px){
   .site-header .bar .lang-bar{margin-left:auto}
   .site-header .bar .lang-bar ~ .menu-btn{margin-left:0}
@@ -305,3 +322,16 @@ a.reach-card:active{scale:.99}
 /* Nov 26: the Call or text card glows green instead of yellow */
 .reach-row li:has(.reach-acts){--glow:rgba(37,211,102,.85);--edge:rgba(37,211,102,.42)}
 .reach-row li:has(.reach-acts) .reach-icon{background:rgba(37,211,102,.1);border-color:rgba(37,211,102,.32);color:#25d366}
+/* Dec 1: the Email card has the Call or text card's shape (an Email chip and a Copy chip) and keeps its own yellow glow */
+.reach-row li.reach-li-mail{--glow:rgba(243,195,0,.7);--edge:rgba(243,195,0,.28)}
+.reach-row li.reach-li-mail .reach-icon{background:rgba(243,195,0,.08);border-color:rgba(243,195,0,.22);color:var(--yellow)}
+/* where a card is narrow the Copy chip goes under the Email chip instead of running out of the card */
+.reach-li-mail .reach-acts{position:relative;flex-wrap:wrap;justify-content:flex-end}
+button.chip{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* the Copy chips are shown by touches.js, so with scripts off nobody sees a button that does nothing (the address shows anyway) */
+[data-copy][hidden],.copy-row[hidden]{display:none}
+/* "Copied": a small note above the chips for 2 seconds; absolute, so nothing in the card moves */
+.copy-note{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.01em;color:var(--text);white-space:nowrap;pointer-events:none}
+.reach-acts .copy-note{position:absolute;right:0;bottom:100%;margin-bottom:3px}
+/* /contact/ side list: the copy chip sits right under the Email us card, its note beside it */
+.copy-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:-6px}

@@ -32,15 +32,15 @@ DESIGN = ('<!doctype html><html><head><title>Bluebird Roofing | Roofing in Testv
 def with_ld(ld_text):
     """The design page with one more JSON-LD block in its head."""
     return DESIGN.replace("</head>", '<script type="application/ld+json">%s</script></head>' % ld_text)
-# The 24 addresses of the live sitemap.xml, in its order (Nov 30 2026). The hub pages /services/ and
-# /websites-for/ are indexed and come last; /client-portal/ is noindex and /es/ is not in the live file.
+# The 25 addresses of the sitemap.xml, in its order. The hub pages /services/ and /websites-for/ (Nov 30 2026),
+# then /prices/ (Dec 1 2026), are indexed and come last; /client-portal/ is noindex and /es/ is not in the file.
 LIVE_SITEMAP_PAGES = [
     "/", "/services/website-design/", "/services/website-rebuild/", "/services/care-plan/",
     "/services/free-website-check/", "/services/google-business-profile/", "/services/local-seo/",
     "/services/logo-and-brand-kit/", "/websites-for/home-services/", "/websites-for/auto-shops/",
     "/websites-for/food-and-coffee/", "/websites-for/beauty-and-wellness/", "/work/", "/sample/", "/about/",
     "/contact/", "/faq/", "/service-area/", "/get-started/", "/free-check/", "/privacy/", "/terms/",
-    "/services/", "/websites-for/"]
+    "/services/", "/websites-for/", "/prices/"]
 ENTRY = {"real": "acme-roof-pros", "slug": "bluebird-roofing", "name": "Bluebird Roofing",
          "trade": "Roofing", "town": "Testville", "state": "NC"}
 
@@ -702,10 +702,11 @@ class Site(SiteBase):
     def test_sitemap_page_list_and_order(self):
         self.assertEqual(bp.SITEMAP_PAGES, LIVE_SITEMAP_PAGES)
 
-    def test_sitemap_build_matches_live_list_with_hub_pages_last(self):
-        # Every page of the live sitemap.xml on disk, and a sitemap.xml in the live form with an older date.
-        # The build must list the same 24 addresses in the same order (only the date changes), and --check must
-        # not report a difference. The old 22 page list dropped /services/ and /websites-for/.
+    def test_sitemap_build_matches_live_list_with_prices_last(self):
+        # Every page of the sitemap.xml on disk, and a sitemap.xml in the same form with an older date.
+        # The build must list the same 25 addresses in the same order (only the date changes), and --check must
+        # not report a difference. /prices/ is last, with the hub pages /services/ and /websites-for/ right
+        # before it. The old 22 page list dropped the hub pages; the 24 page list had no /prices/.
         base = "https://granitecitydigital.me"
         for p in LIVE_SITEMAP_PAGES:
             put(self.root, (p.strip("/") + "/index.html") if p != "/" else "index.html", "x")
@@ -716,9 +717,9 @@ class Site(SiteBase):
         self.assertEqual(self.run_main("--sitemap")[0], 0)
         built = self.read("sitemap.xml")
         locs = [ln.split("<loc>")[1].split("</loc>")[0] for ln in built.splitlines() if "<loc>" in ln]
-        self.assertEqual(len(locs), 24)
+        self.assertEqual(len(locs), 25)
         self.assertEqual(locs, [base + p for p in LIVE_SITEMAP_PAGES])
-        self.assertEqual(locs[-2:], [base + "/services/", base + "/websites-for/"])
+        self.assertEqual(locs[-3:], [base + "/services/", base + "/websites-for/", base + "/prices/"])
         no_date = re.compile(r"<lastmod>[^<]*</lastmod>")
         self.assertEqual(no_date.sub("", built), no_date.sub("", live))
 
@@ -786,6 +787,19 @@ class Site(SiteBase):
                     self.assertEqual(code, 1, out)
                     self.assertIn(folder + "/index.html: ", out)
                     self.assertIn(want, out)
+
+    def test_real_name_or_phone_in_prices_page_fails(self):
+        # The /prices/ page folder (Dec 1 2026) is scanned like the other main page folders.
+        self.assertIn("prices", bp.PRIVATE_SCAN_DIRS)
+        for text, want in (("<p>Formerly Acme Roof Pros.</p>", "acme roof pros"),
+                           ("Call 555.404.0123", "phone number ending 0123")):
+            with self.subTest(text=text):
+                put(self.root, "prices/index.html", text)
+                code, out = self.run_main("--check")
+                os.remove(os.path.join(self.root, "prices", "index.html"))
+                self.assertEqual(code, 1, out)
+                self.assertIn("prices/index.html: ", out)
+                self.assertIn(want, out)
 
     def test_real_name_or_phone_in_root_pages_fails(self):
         for name in ("index.html", "404.html"):

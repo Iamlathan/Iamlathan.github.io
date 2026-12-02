@@ -44,17 +44,17 @@ SHOW_SAMPLE_TOWN = True
 # Public pages for the sitemap, in order. Pages not on disk yet are left out until they exist.
 # The designs/<slug>/ pages are noindex, so they are never listed; /work/ (indexed) links them.
 # /client-portal/ is noindex too, so it is never listed.
-# Same 24 addresses and order as the live sitemap.xml (Nov 30 2026): the hub pages /services/ and /websites-for/
-# come last. /es/ is not in the live file, so it is not listed here either.
+# Same 25 addresses and order as the sitemap.xml: the hub pages /services/ and /websites-for/ (Nov 30 2026),
+# then /prices/ (Dec 1 2026), come last. /es/ is not in that file, so it is not listed here either.
 SITEMAP_PAGES = ["/", "/services/website-design/", "/services/website-rebuild/", "/services/care-plan/",
                  "/services/free-website-check/", "/services/google-business-profile/", "/services/local-seo/",
                  "/services/logo-and-brand-kit/", "/websites-for/home-services/", "/websites-for/auto-shops/",
                  "/websites-for/food-and-coffee/", "/websites-for/beauty-and-wellness/", "/work/", "/sample/", "/about/",
                  "/contact/", "/faq/", "/service-area/", "/get-started/", "/free-check/", "/privacy/", "/terms/",
-                 "/services/", "/websites-for/"]
+                 "/services/", "/websites-for/", "/prices/"]
 # Site folders the private name and phone check scans, besides work/, designs/ and sitemap.xml.
 PRIVATE_SCAN_DIRS = ("services", "websites-for", "get-started", "client-portal", "about", "contact", "faq",
-                     "free-check", "privacy", "terms", "service-area")
+                     "free-check", "privacy", "terms", "service-area", "prices")
 # Single files in the site root the same check scans. Only these two: the root also holds samples/ (lead pages that
 # carry their own names) and tool folders, so it is never walked as a whole.
 PRIVATE_SCAN_FILES = ("index.html", "404.html")

@@ -134,7 +134,7 @@
       <li class="show-item"><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span><div><h3>A clear way to reach you</h3><p>Call and text buttons customers can find without hunting.</p></div></li>
       <li class="show-item"><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span><div><h3>A look made for you</h3><p>Its own design and colors, built around your business.</p></div></li>
       <li class="show-item"><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span><div><h3>A real page you can open</h3><p>Scroll it, click through it and show it to anyone you like.</p></div></li>
-      <li class="show-item"><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span><div><h3>Your price</h3><p>Every business is different. You get your price with your free preview.</p></div></li>
+      <li class="show-item"><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span><div><h3>Your price</h3><p>A one page site is $399 and a full website of up to 5 pages is $799 at our founding client price. Every price is on our <a href="/prices/">Prices page</a>.</p></div></li>
     </ul>
     <div class="center-cta"><a class="btn btn-primary" href="#start">Get my free preview <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
@@ -198,6 +198,10 @@
             <span class="field-note" id="f-phone-note">We call or text you about your preview.</span>
             <span class="field-error" id="f-phone-err" hidden></span>
           </label>
+          <label class="field" for="f-email"><span class="field-label">Email <span class="opt">(optional)</span></span>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourbusiness.com" aria-describedby="f-email-err">
+            <span class="field-error" id="f-email-err" hidden></span>
+          </label>
           <label class="field" for="f-biz"><span class="field-label">Business name&nbsp;<span class="req" aria-hidden="true">*</span></span>
             <input id="f-biz" name="business" type="text" autocomplete="organization" required aria-describedby="f-biz-err">
             <span class="field-error" id="f-biz-err" hidden></span>
@@ -244,6 +248,15 @@
         <div class="form-step" data-step="3" hidden>
           <h3 tabindex="-1">Fit</h3>
           <p class="step-help">Pick the closest answer. There are no wrong ones.</p>
+          <fieldset class="choice-set" id="f-plan">
+            <legend class="label-wrap">Which website?</legend>
+            <div class="chips-pick">
+              <label class="choice"><input type="radio" name="plan" value="One page website"><span class="tick" aria-hidden="true"></span>One page website</label>
+              <label class="choice"><input type="radio" name="plan" value="Full website up to 5 pages"><span class="tick" aria-hidden="true"></span>Full website up to 5 pages</label>
+              <label class="choice"><input type="radio" name="plan" value="3D website"><span class="tick" aria-hidden="true"></span>3D website</label>
+              <label class="choice"><input type="radio" name="plan" value="Not sure yet" checked><span class="tick" aria-hidden="true"></span>Not sure yet</label>
+            </div>
+          </fieldset>
           <fieldset class="choice-set" id="f-problem" aria-describedby="f-problem-err">
             <legend class="label-wrap">What's the main problem right now?&nbsp;<span class="req" aria-hidden="true">*</span></legend>
             <div class="chips-pick">
@@ -303,7 +316,7 @@
     <div class="faq center">
       <details class="faq-item"><summary>I already have a website. Why rebuild it?</summary><p>Because customers who can't find what they need, or find the site hard to use, go somewhere else. Our free website check shows you what a customer runs into.</p></details>
       <details class="faq-item"><summary>Will this get me more customers?</summary><p>We build every site to put your services up front and make you easy to call, so look through our <a href="/work/">sample designs</a> and then judge your own preview.</p></details>
-      <details class="faq-item"><summary>How much does it cost?</summary><p>Every business is different. You get your price with your free preview.</p></details>
+      <details class="faq-item"><summary>How much does it cost?</summary><p>A one page site is $399 and a full website of up to 5 pages is $799, at the founding client price for our first 5 clients. 3D websites start at $1,500 for founding clients. Every price and what's included is on our <a href="/prices/">Prices page</a>, and you see your website before paying anything.</p></details>
       <details class="faq-item"><summary>Do I have to commit long term?</summary><p>No. The preview is free, and care is month to month with 30 days notice to cancel.</p></details>
       <details class="faq-item"><summary>What if a web designer let me down before?</summary><p>That's why you see your website first, with nothing to pay until you've decided.</p></details>
       <details class="faq-item"><summary>How long does a website take?</summary><p>Your free preview is ready in 3 days. Once you say go, we finish the site and put it live.</p></details>
@@ -339,6 +352,7 @@
         <nav class="footer-col" aria-label="Studio">
           <p class="footer-h">Studio</p>
           <ul>
+            <li><a href="/prices/">Prices</a></li>
             <li><a href="/work/">Work</a></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/faq/">FAQ</a></li>
@@ -392,6 +406,14 @@
   var thanks = document.getElementById("preview-thanks");
   var NAMES = ["Your info", "Business info", "Fit"];
   var cur = 1, busy = false;
+  var PLANS = {"one-page": "One page website", "full": "Full website up to 5 pages", "3d": "3D website"};
+  try {
+    var plan = new URLSearchParams(location.search).get("plan");
+    if(plan && Object.prototype.hasOwnProperty.call(PLANS, plan)){
+      var pr = form.querySelector('input[name="plan"][value="' + PLANS[plan] + '"]');
+      if(pr) pr.checked = true;
+    }
+  } catch(_){}
 
   function el(n){ return form.elements[n]; }
   function val(n){ var e = el(n); return e && e.value ? e.value.trim() : ""; }
@@ -405,6 +427,7 @@
   }
   function phoneOk(p){ var d = p.replace(/\D/g, ""); if(d.length === 11 && d.charAt(0) === "1") d = d.slice(1); return d.length === 10; }
   function siteOk(s){ return /^(https?:\/\/)?[^\s\/]+\.[a-z]{2,}(\/\S*)?$/i.test(s); }
+  function emailOk(m){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m); }
 
   function check(step){
     var ok = [], first = null;
@@ -413,6 +436,8 @@
       need(!!val("name"), el("name"), "f-name-err", "Type your name.");
       var p = val("phone");
       need(!!p && phoneOk(p), el("phone"), "f-phone-err", p ? "That number looks short or long. Check it, area code first." : "Type a phone number we can call or text.");
+      var m = val("email");
+      need(!m || emailOk(m), el("email"), "f-email-err", "That email address doesn't look right. Check it.");
       need(!!val("business"), el("business"), "f-biz-err", "Type your business name.");
     }
     if(step === 2){
@@ -520,12 +545,14 @@
       "Request": "Free preview (get started page)",
       "Name": val("name"),
       "Phone": val("phone"),
+      "Email": val("email") || "Not given",
       "Business name": val("business"),
       "Kind of business": val("trade"),
       "City and state": val("town"),
       "Has a website now": hs,
       "Website address": hs === "Yes" ? val("site") : "None",
       "What they do best": val("best") || "Not given",
+      "Which website": picked("plan") || "Not sure yet",
       "Main problem": picked("problem"),
       "When they want it": picked("when"),
       "Anything else": val("more") || "Not given",

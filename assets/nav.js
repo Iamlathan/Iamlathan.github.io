@@ -234,7 +234,7 @@
      Each check is one pass of reads and at most one class change, never more than one a frame. */
   if(fb && fpanel){
     /* the tag rows on the /work/ cards (the shop's trade and town) count too, so the bar never sits on a card's tags */
-    var CTRL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,form,[role=button],[tabindex]:not([tabindex="-1"]),.work-section .tag-row';
+    var CTRL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,form,[role=button],[tabindex]:not([tabindex="-1"]),.work-section .tag-row,.price-head,.price-row';
     var GAP = 8, RISE = 24, CLEAR_MS = 400, STILL_MS = 250;
     var docEl = document.documentElement;
     var ready = false, away = false, clearAt = 0, scrollAt = 0, backT = 0, tick = 0, tries = 0;
