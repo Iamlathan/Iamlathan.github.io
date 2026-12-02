@@ -233,8 +233,9 @@
      as it always has. Keyboard focus inside the bar keeps it where it is. The X is separate: .dismissed, above.
      Each check is one pass of reads and at most one class change, never more than one a frame. */
   if(fb && fpanel){
-    /* the tag rows on the /work/ cards (the shop's trade and town) count too, so the bar never sits on a card's tags */
-    var CTRL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,form,[role=button],[tabindex]:not([tabindex="-1"]),.work-section .tag-row,.price-head,.price-row';
+    /* the tag rows on the /work/ cards (the shop's trade and town) count too, so the bar never sits on a card's tags, and so
+       does the email list's whole panel while it is open (closed, it is hidden and does not count) */
+    var CTRL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,form,[role=button],[tabindex]:not([tabindex="-1"]),.work-section .tag-row,.price-head,.price-row,.mail-menu';
     var GAP = 8, RISE = 24, CLEAR_MS = 400, STILL_MS = 250;
     var docEl = document.documentElement;
     var ready = false, away = false, clearAt = 0, scrollAt = 0, backT = 0, tick = 0, tries = 0;
@@ -249,7 +250,8 @@
       return { l: r.left - dx, r: r.right - dx, t: r.top - dy - GAP, b: r.bottom - dy + RISE };
     }
     /* is a part of this control that a visitor can see inside the spot? Its box is cut by every clipping parent, so a card
-       scrolled out of a strip or a link in a closed question row does not count. When unsure it counts: a wrong yes only
+       scrolled out of a strip or a link in a closed question row does not count. A parent cuts only the way it clips: main
+       clips sideways only, so the email list hanging below its end still counts. When unsure it counts: a wrong yes only
        hides the bar, a wrong no would cover a button. */
     function inSpot(c, s){
       var r = c.getBoundingClientRect();
@@ -259,10 +261,11 @@
       if(c.checkVisibility && !c.checkVisibility()) return false;
       if(getComputedStyle(c).visibility !== 'visible') return false;
       for(var a = c.parentElement; a && a !== docEl; a = a.parentElement){
-        var cs = getComputedStyle(a);
-        if(cs.overflowX !== 'visible' || cs.overflowY !== 'visible'){
+        var cs = getComputedStyle(a), cx = cs.overflowX !== 'visible', cy = cs.overflowY !== 'visible';
+        if(cx || cy){
           var q = a.getBoundingClientRect();
-          x1 = Math.max(x1, q.left); y1 = Math.max(y1, q.top); x2 = Math.min(x2, q.right); y2 = Math.min(y2, q.bottom);
+          if(cx){ x1 = Math.max(x1, q.left); x2 = Math.min(x2, q.right); }
+          if(cy){ y1 = Math.max(y1, q.top); y2 = Math.min(y2, q.bottom); }
           if(x2 <= x1 || y2 <= y1) return false;
         }
         if(cs.position === 'fixed') break;

@@ -1,0 +1,44 @@
+/*
+  Granite City Digital: the email menu (built by mail-menu.js, which touches.js fetches with this file once a visitor
+  heads for an Email link; with scripts off the Email links stay plain mailto links).
+  A small solid panel hung 8 px under the Email chip (or the Email us card), at the floating level: the card's own
+  surface, the panel corners and the floating shadow. It settles in 180 ms from 4 px away and closes in 120 ms; with
+  reduce motion it only fades. Rows are 44 px tall with the 2 px yellow focus ring inside them. .is-up opens it above
+  when there is no room below. The open reach card is lifted over its neighbours.
+*/
+.mail-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:5;width:224px;max-width:calc(100vw - 32px);padding:8px;border-radius:var(--r-panel);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 55%),var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow-float),inset 0 1px 0 rgba(255,255,255,.06);text-align:left;visibility:hidden;opacity:0;transform:translateY(-4px) scale(.98);transition:opacity 120ms ease,transform 120ms var(--ease-out),visibility 0s linear 120ms}
+.mail-menu.is-up{top:auto;bottom:calc(100% + 8px);transform:translateY(4px) scale(.98)}
+.mail-menu.is-open{visibility:visible;opacity:1;transform:none;transition:opacity 180ms ease,transform 180ms var(--ease-out),visibility 0s}
+.mail-list{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+/* the list sits inside the reach row, whose card rules (.reach-row li: the glow, flex, isolation) must not reach its rows */
+.reach-row .mail-list li{position:static;isolation:auto;display:block}
+.reach-row .mail-list li::before{content:none;animation:none}
+/* the mail app and Copy address are set apart from the three web mail rows */
+.mail-list .mail-sep{margin-top:5px;padding-top:6px;border-top:1px solid var(--line)}
+.mail-opt{display:flex;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:0;border-radius:16px;background:transparent;font-family:inherit;font-size:15px;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--text);text-align:left;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color 200ms ease}
+.mail-opt:active{background:rgba(255,255,255,.08)}
+.mail-opt:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px;border-radius:16px}
+@media (hover:hover) and (pointer:fine){.mail-opt:hover{background:rgba(255,255,255,.05)}.mail-opt:hover:active{background:rgba(255,255,255,.08)}}
+/* "Copied" shows as a line at the foot of the list, which stays open while it shows */
+.mail-menu .copy-note{position:static;display:block;margin:0;padding:4px 14px 6px;white-space:normal}
+.mail-menu .copy-note:empty{padding:0}
+.reach-row li.is-menu-open{z-index:3}
+.reach-acts .chip[aria-expanded="true"]{border-color:rgba(243,195,0,.35);background:rgba(243,195,0,.06)}
+/* /contact/: the Email us card is a button here, with the same look and lift as the cards beside it. Its holder is not
+   positioned (a positioned holder would paint the card and its shadow in a later layer than live), so the list keeps
+   its natural spot right under the card, left edges lined up; upward, it is lifted by its own height plus the card's
+   height and 8 px (--mail-lift, set by mail-menu.js) */
+.mail-pop .mail-menu{top:auto;right:auto;margin-top:8px}
+.mail-pop .mail-menu.is-up{bottom:auto;margin-top:0;translate:0 calc(-100% - var(--mail-lift,0px))}
+button.contact-way{width:100%;margin:0;font:inherit;text-align:left;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.contact-way:active{scale:.99}
+button.contact-way[aria-expanded="true"]{border-color:rgba(243,195,0,.3)}
+@media (hover:hover) and (pointer:fine){
+  button.contact-way:hover{border-color:rgba(243,195,0,.3);background:rgba(243,195,0,.05);translate:0 -4px}
+  button.contact-way:hover .go{color:var(--yellow);transform:translateX(3px)}
+  .contact-side button.contact-way:hover{background:color-mix(in srgb,var(--surface) 95%,var(--yellow))}
+}
+@media (prefers-reduced-motion:reduce){
+  .mail-menu,.mail-menu.is-up{transform:none}
+  button.contact-way:hover{translate:none}
+}

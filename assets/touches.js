@@ -187,7 +187,8 @@
   var fab = document.querySelector('.fab-msg');
   if(!fab || !fab.getBoundingClientRect || !window.requestAnimationFrame) return;
   var fb = document.querySelector('.fbar'), fpanel = fb && fb.querySelector('.fbar-panel');
-  var CTRL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,form,[role=button],[tabindex]:not([tabindex="-1"]),.service-card,.mq';
+  /* .mail-menu: the open email list */
+  var CTRL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,form,[role=button],[tabindex]:not([tabindex="-1"]),.service-card,.mq,.mail-menu';
   var GAP = 8, RISE = 24, BAR_GAP = 16, CLEAR_MS = 400, STILL_MS = 250;
   var docEl = document.documentElement;
   var small = window.matchMedia ? window.matchMedia('(max-width:767px), (pointer:coarse)') : { matches: false };
@@ -210,11 +211,13 @@
     if(c.closest && c.closest('.site-header')) return false;
     if(c.checkVisibility && !c.checkVisibility()) return false;
     if(getComputedStyle(c).visibility !== 'visible') return false;
+    /* a parent cuts only the way it clips (main: sideways only) */
     for(var a = c.parentElement; a && a !== docEl; a = a.parentElement){
-      var cs = getComputedStyle(a);
-      if(cs.overflowX !== 'visible' || cs.overflowY !== 'visible'){
+      var cs = getComputedStyle(a), cx = cs.overflowX !== 'visible', cy = cs.overflowY !== 'visible';
+      if(cx || cy){
         var q = a.getBoundingClientRect();
-        x1 = Math.max(x1, q.left); y1 = Math.max(y1, q.top); x2 = Math.min(x2, q.right); y2 = Math.min(y2, q.bottom);
+        if(cx){ x1 = Math.max(x1, q.left); x2 = Math.min(x2, q.right); }
+        if(cy){ y1 = Math.max(y1, q.top); y2 = Math.min(y2, q.bottom); }
         if(x2 <= x1 || y2 <= y1) return false;
       }
       if(cs.position === 'fixed') break;
@@ -311,6 +314,50 @@
   check();
 })();
 
+/* ---------- email menu ----------
+   mail-menu.js and .css are fetched only when a visitor heads for an Email link (pointer over or down, touch, focus),
+   never at load. A press before they arrive waits for the list, or goes on as the plain mailto link if it cannot come. */
+(function(){
+  var SEL = '.reach-li-mail .reach-acts a[href^="mailto:"], a.contact-way.contact-email[href^="mailto:"]';
+  if(!document.querySelector || !document.documentElement.closest || !document.querySelector(SEL)) return;
+  var state = 0, held = null;
+  function go(){
+    if(!held) return;
+    var h = held.getAttribute('href');
+    held.removeAttribute('data-mail-held');
+    held = null;
+    location.href = h;
+  }
+  function load(){
+    if(state) return;
+    state = 1;
+    var l = document.createElement('link'), s = document.createElement('script');
+    l.rel = 'stylesheet'; l.href = '/assets/mail-menu.css';
+    s.src = '/assets/mail-menu.js'; s.async = true;
+    s.onerror = function(){ state = 3; go(); };
+    document.head.appendChild(l);
+    document.head.appendChild(s);
+  }
+  document.addEventListener('gcd-mail-menu', function(e){
+    state = e.detail === 'ready' ? 2 : 3;
+    if(state === 2) held = null; else go();
+  });
+  document.addEventListener('click', function(e){
+    if(state > 1 || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest(SEL) : null;
+    if(!a) return;
+    e.preventDefault();
+    if(held) held.removeAttribute('data-mail-held');
+    held = a;
+    a.setAttribute('data-mail-held', '');
+    load();
+    setTimeout(function(){ if(state < 2){ state = 3; go(); } }, 4000);
+  }, true);
+  Array.prototype.forEach.call(document.querySelectorAll(SEL), function(a){
+    ['pointerenter', 'pointerdown', 'touchstart', 'focusin'].forEach(function(t){ a.addEventListener(t, load, { passive: true }); });
+  });
+})();
+
 /* ---------- copy the email address ----------
    Every [data-copy] button copies its address. It tries the clipboard first, then a hidden text box with the copy
    command, and if both fail it selects the address on the card so the visitor can copy it by hand. Its note
@@ -319,8 +366,10 @@
 (function(){
   if(!document.querySelectorAll) return;
   var btns = document.querySelectorAll('[data-copy]');
-  if(!btns.length) return;
-  Array.prototype.forEach.call(btns, function(b){
+  /* the email list's Copy address arrives later, with a 'gcd-copy' event */
+  document.addEventListener('gcd-copy', function(e){ if(e.target && e.target.hasAttribute && e.target.hasAttribute('data-copy')) setup(e.target); });
+  Array.prototype.forEach.call(btns, setup);
+  function setup(b){
     var box = b.closest ? b.closest('[data-copy-box]') : null;
     var note = box ? box.querySelector('.copy-note') : null;
     var addr = b.getAttribute('data-copy');
@@ -368,5 +417,5 @@
     });
     if(box && box.hidden) box.hidden = false;
     b.hidden = false;
-  });
+  }
 })();
