@@ -76,3 +76,30 @@ parts-spray-800.webp, parts-spray-1600.webp
   Photographer: Pexels @dextarstudio
   Source: https://www.pexels.com/photo/14615263/
   Shows: trim parts on a stand being sprayed
+
+Rendered pictures
+
+part-lugs.webp, part-tire.webp, part-rotor.webp
+  Rendered by Granite City Digital from its own 3D wheel model, the same source as the film frames. No outside source.
+  Shows: five lug nuts, a tire seen tread first, a brake rotor on its hub
+
+parts/lugs.webp, parts/tire.webp, parts/rim.webp, parts/caliper.webp, parts/pads.webp, parts/rotor.webp, parts/hub.webp
+  Rendered by Granite City Digital from its own 3D wheel model, the same source as the film frames. No outside source.
+  Shows: five lug nuts in a ring, a tire, an alloy wheel with no tire, a red brake caliper, two brake pads, a brake rotor, a wheel hub with five studs
+
+Fonts
+
+fonts/barlow-condensed-*.woff2: Barlow Condensed, SIL Open Font License 1.1 (fonts/OFL-barlow-condensed.txt)
+  Downloaded from: Google Fonts, https://fonts.gstatic.com/s/barlowcondensed/v13/ (latin and latin-ext files, weights 600 and 800)
+fonts/fira-sans-*.woff2: Fira Sans, SIL Open Font License 1.1 (fonts/OFL-fira-sans.txt)
+  Downloaded from: source not recorded
+
+film2/ (the door film: land/, port/, the two posters, color/)
+  Rendered by Granite City Digital from its own 3D door model, in the same studio setup as the wheel film. No outside source.
+  Shows: a red car door on a work stand, dented, then pulled, filled, primed, painted and clear coated; and the finished door in red, orange, yellow, blue, white and silver
+
+film2-b/ (the same door film in yellow, shown with the second color set)
+  Rendered by Granite City Digital from its own 3D door model. No outside source.
+
+film2-c/ (the same door film in orange, shown with the third color set)
+  Rendered by Granite City Digital from its own 3D door model. No outside source.

@@ -13,11 +13,27 @@
   function pad(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
   function el(tag, cls, parent) { var e = D.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; }
   function off(list) { list.forEach(function (f) { f.classList.add('film-off'); }); }
+  /* tells the page that the film has added buttons (the bars that step aside watch every control) */
+  function controls() { try { D.dispatchEvent(new CustomEvent('film:controls')); } catch (e) {} }
 
   var films = [];
   nodes.forEach(function (sec) {
     var c = sec.querySelector('script.film-config'), cfg;
     try { cfg = JSON.parse(c.textContent); } catch (e) { sec.classList.add('film-off'); return; }
+    /* bases (optional): the film's folder per palette (the data-palette on <html>, "a" when there is none) */
+    var pal = D.documentElement.getAttribute('data-palette') || 'a';
+    if (cfg.bases && cfg.bases[pal]) cfg.base = cfg.bases[pal];
+    /* stagesFrom (optional): the stage names and lines are read from a list in the page (li > b + span), so the
+       words live once, in the HTML that also shows with scripts off: the number is the kicker, the name the stage
+       line, the sentence a note under it */
+    if (cfg.stagesFrom && cfg.stages) {
+      var lis = sec.querySelectorAll(cfg.stagesFrom + ' li');
+      cfg.stages.forEach(function (s, i) {
+        var li = lis[i], b = li && li.querySelector('b'), sp = li && li.querySelector('span');
+        if (!li) return;
+        s.kicker = pad(i + 1, 2); s.line = b ? b.textContent : ''; s.note = sp ? sp.textContent : '';
+      });
+    }
     films.push({ sec: sec, cfg: cfg });
   });
   if (!films.length) return;
@@ -33,9 +49,15 @@
     img.alt = r.alt || ''; img.loading = 'lazy'; img.decoding = 'async';
     if (r.list && f.cfg.labels) {
       var ol = el('ol', 'film-still-list', box);
-      f.cfg.labels.forEach(function (L) { var li = el('li', '', ol); var b = el('b', '', li); b.textContent = L.name; el('span', '', li).textContent = L.fact; });
+      f.cfg.labels.forEach(function (L) {
+        var li = el('li', '', ol), b;
+        if (f.cfg.cards) { b = el('button', 'pick-name', li); b.type = 'button'; b.setAttribute('data-part', L.key); b.setAttribute('aria-expanded', 'false'); }
+        else b = el('b', '', li);
+        b.textContent = L.name; el('span', '', li).textContent = L.fact;
+      });
     }
     f.sec.appendChild(fig);
+    if (f.cfg.cards) controls();
   }
 
   /* libraries load only when the film can play */
@@ -89,12 +111,34 @@
     Object.keys(w).forEach(function (k) { w[k]({ err: 'none' }); });
   }
 
+  /* frame files wait for the visitor's first move (pointer, touch, wheel, key or scroll); with no move they start
+     idleMs (6 s) after the page's own load, and at once when the page loads already scrolled. Until then only the
+     poster (frame 1) is on the wire, so the first screen never competes with 330 frame downloads. */
+  var armed = false, armList = [], ARM_EV = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'], ARM_OPT = { passive: true, capture: true };
+  function arm() {
+    if (armed) return;
+    armed = true;
+    ARM_EV.forEach(function (ev) { W.removeEventListener(ev, arm, ARM_OPT); });
+    var l = armList; armList = [];
+    l.forEach(function (fn) { fn(); });
+  }
+  function scrolled() { return (W.pageYOffset || D.documentElement.scrollTop || 0) > 0; }
+  ARM_EV.forEach(function (ev) { W.addEventListener(ev, arm, ARM_OPT); });
+  function armAfterLoad() { if (scrolled()) arm(); else setTimeout(arm, (films[0] && films[0].cfg.idleMs) || 6000); }
+  /* the page's loader sets __filmGo when it asks for this file on the visitor's first move or at its idle point */
+  if (W.__filmGo || scrolled()) arm();
+  if (D.readyState === 'complete') armAfterLoad(); else W.addEventListener('load', armAfterLoad, { once: true });
+
   var lenis = null, started = false;
+  /* the page's loader sets __filmHold while the page scrolls smoothly to an anchor: the scroll library starting then
+     would stop that scroll where it is, so the film waits for it to end */
+  function whenStill(fn) { (function wait() { if (W.__filmHold) setTimeout(wait, 100); else fn(); })(); }
   function startAll() {
     if (started || RM.matches) return;
+    if (W.__filmHold) { whenStill(startAll); return; }
     started = true;
     var c0 = films[0].cfg, base = c0.base || '';
-    loadLibs((c0.libs || []).map(function (p) { return base + p; }), function (ok) {
+    loadLibs((c0.libs || []).map(function (p) { return base + p; }), function (ok) { whenStill(function () {
       if (!ok || !W.gsap || !W.ScrollTrigger) { off(films.map(function (f) { return f.sec; })); return; }
       gsap.registerPlugin(ScrollTrigger);
       if (W.Lenis && c0.smooth) {
@@ -102,9 +146,11 @@
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add(function (t) { if (lenis) lenis.raf(t * 1000); });
         gsap.ticker.lagSmoothing(0);
+        /* lets the page end a smooth scroll where it is (a picked part does, so its card is not closed by the glide) */
+        W.__filmRest = function () { if (lenis) lenis.scrollTo(W.pageYOffset || 0, { immediate: true, force: true }); };
       }
       films.forEach(function (f) { f.film = new Film(f.sec, f.cfg); });
-    });
+    }); });
   }
   function stopAll() {
     films.forEach(function (f) { if (f.film) { f.film.destroy(); f.film = null; } });
@@ -124,6 +170,10 @@
     sec.style.setProperty('--film-run', String(run + hold));
 
     var canvas = el('canvas', 'film-canvas'); canvas.setAttribute('aria-hidden', 'true');
+    /* the canvas stays hidden while it would only show frame 1 drawn from the poster: the poster img is that same
+       picture, and a browser scales an img slightly differently from a canvas, so taking over at once would change
+       pixels on a first screen that should stand still. It shows for every other frame (see draw). */
+    var held = true; canvas.style.visibility = 'hidden';
     stage.insertBefore(canvas, posterImg.closest('picture').nextSibling);
     var ctx = canvas.getContext('2d', { alpha: true });
 
@@ -136,10 +186,11 @@
         var p = el('p', 'film-line', inner);
         if (s.kicker) el('span', 'film-kick', p).textContent = s.kicker;
         if (s.line) el('span', 'film-say', p).textContent = s.line;
+        if (s.note) el('span', 'film-note', p).textContent = s.note;
         lineEls.push({ el: p, from: s.from, to: s.to === 'end' ? Infinity : s.to });
       });
       /* the phone fact line sits under the stage line, outside the stack of stage lines */
-      if (cfg.labels) { factEl = el('p', 'film-fact ' + (cfg.linesWrap || ''), lines); factEl.setAttribute('aria-hidden', 'true'); }
+      if (cfg.labels && !cfg.dotsOnly) { factEl = el('p', 'film-fact ' + (cfg.linesWrap || ''), lines); factEl.setAttribute('aria-hidden', 'true'); }
     }
     var clearEls = [].concat(cfg.clearOf || []).map(function (q) { return D.querySelector(q); }).filter(Boolean);
     /* the box the visible stage line takes (its text), not the full width row */
@@ -153,15 +204,25 @@
     /* labels (optional) */
     var labels = [], anchors = null, srList = null;
     if (cfg.labels && cfg.labels.length) {
-      var layer = el('div', 'film-labels', stage); layer.setAttribute('aria-hidden', 'true');
+      var layer = el('div', 'film-labels', stage), cards = !!cfg.cards;
+      if (!cards) layer.setAttribute('aria-hidden', 'true');
       cfg.labels.forEach(function (L) {
-        var w = el('div', 'film-label', layer), lead = el('i', 'film-lead', w), dot = el('i', 'film-dot', w), tag = el('div', 'film-tag', w);
+        var w = el('div', 'film-label', layer), lead = el('i', 'film-lead', w), dot = el('i', 'film-dot', w), tag = el(cards ? 'button' : 'div', 'film-tag', w);
         var b = el('b', '', tag), n = el('span', '', b); n.textContent = L.n; b.appendChild(D.createTextNode(L.name));
         el('em', '', tag).textContent = L.fact;
+        if (cards) {
+          tag.type = 'button'; tag.setAttribute('data-part', L.key); dot.setAttribute('data-part', L.key);
+          tag.setAttribute('aria-label', L.name + ', show details'); tag.setAttribute('aria-expanded', 'false');
+          lead.setAttribute('aria-hidden', 'true'); dot.setAttribute('aria-hidden', 'true');
+        }
         labels.push({ cfg: L, el: w, lead: lead, dot: dot, tag: tag, tw: 0, th: 0, on: false });
       });
-      srList = el('ol', 'vh', stage);
-      cfg.labels.forEach(function (L) { el('li', '', srList).textContent = L.name + ': ' + L.fact; });
+      if (cards) controls();
+      /* dotsOnly: the labels are marks on the picture only (their tags are hidden by the page), nothing is listed */
+      if (!cfg.dotsOnly) {
+        srList = el('ol', 'vh', stage);
+        cfg.labels.forEach(function (L) { el('li', '', srList).textContent = L.name + ': ' + L.fact; });
+      }
       /* the label points: tried twice, labels stay hidden without them */
       var getAnchors = function (left) { fetch(base + cfg.anchors).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (j) { anchors = j; dirty = true; }).catch(function () { if (left) setTimeout(function () { getAnchors(left - 1); }, 800); }); };
       if (cfg.anchors) getAnchors(1);
@@ -230,9 +291,20 @@
         im.src = u;
       });
     }
-    /* the sharp frames wait for the page's own load so they never hold it up */
+    /* the sharp frames wait for the page's own load so they never hold it up, and for the visitor's first move (arm) */
     var pageLoaded = D.readyState === 'complete';
     if (!pageLoaded) W.addEventListener('load', function () { pageLoaded = true; pump(); }, { once: true });
+    if (!armed) armList.push(function () { pump(); });
+    /* near (optional, in screens): a film further down the page asks for no frame until the visitor is within that
+       many screen heights of it; without it the film is near from the start, as a film at the top of the page is */
+    var near = !(cfg.near > 0 && 'IntersectionObserver' in W), nearIo = null;
+    if (!near) {
+      nearIo = new IntersectionObserver(function (es) {
+        if (!es[es.length - 1].isIntersecting) return;
+        near = true; nearIo.disconnect(); nearIo = null; pump();
+      }, { rootMargin: Math.round(cfg.near * 100) + '% 0px' });
+      nearIo.observe(sec);
+    }
     function retryLater(f, g) {
       /* a dropped download (or a file that will not decode) is tried again after 0.6 s and once more after 2 s */
       var k = f.retry || 0;
@@ -241,7 +313,7 @@
       setTimeout(function () { if (g === gen && f.s === 1) { f.s = 0; pump(); } }, k ? 2000 : 600);
     }
     function pump() {
-      if (!pageLoaded || !set) return;
+      if (!pageLoaded || !armed || !set || !near) return;
       var g = gen, n, best, bs, sc;
       while (busy < (cfg.parallel || 6)) {
         best = 0; bs = Infinity;
@@ -333,6 +405,14 @@
     function placePoster() {
       if (!set || !(set.safe || set.fit === 'width') || !cw) { posterImg.style.cssText = ''; return; }
       cover();
+      /* when the page's own CSS already shows the frame in this box (a plain cover, or the page's rule for the box),
+         the img is left alone: restyling it counts as a layout shift even when the picture stays where it was */
+      posterImg.style.cssText = '';
+      var sr = stage.getBoundingClientRect(), ir = posterImg.getBoundingClientRect(), of = getComputedStyle(posterImg).objectFit;
+      var k = of === 'cover' ? Math.max(ir.width / set.w, ir.height / set.h) : of === 'contain' ? Math.min(ir.width / set.w, ir.height / set.h) : 0;
+      var sw = k ? set.w * k : ir.width, sh = k ? set.h * k : ir.height, fx = set.focus ? set.focus[0] : 0.5, fy = set.focus ? set.focus[1] : 0.5;
+      var sx = ir.left - sr.left + (ir.width - sw) * fx, sy = ir.top - sr.top + (ir.height - sh) * fy;
+      if (Math.abs(sx - fit.x) < 0.5 && Math.abs(sy - fit.y) < 0.5 && Math.abs(sw - fit.w) < 0.5 && Math.abs(sh - fit.h) < 0.5) return;
       posterImg.style.cssText = 'object-fit:fill;right:auto;bottom:auto;left:' + fit.x.toFixed(1) + 'px;top:' + fit.y.toFixed(1) + 'px;width:' + fit.w.toFixed(1) + 'px;height:' + fit.h.toFixed(1) + 'px';
     }
     function cover() {
@@ -400,6 +480,11 @@
       paint(imgOf(n), 1);
       if (m) paint(imgOf(m), t);
       ctx.globalAlpha = 1;
+      /* frame 1 alone is the poster img under the canvas, in the same box: the canvas steps aside for it, on open and
+         every time the film comes back to the top, so the top always looks exactly like the first screen */
+      var rest1 = n === 1 && !m && posterOk;
+      if (held !== rest1) { held = rest1; canvas.style.visibility = held ? 'hidden' : ''; }
+      if (sec.__onShown) sec.__onShown(n, N);   /* optional, set by the page: told which frame was just painted */
       return true;
     }
     /* stage lines and labels follow the frame on screen (with blend off: the frame of the image actually painted) */
@@ -564,7 +649,7 @@
       gsap.ticker.remove(tick);
       ScrollTrigger.removeEventListener('refreshInit', onRefreshInit);
       if (tween.scrollTrigger) tween.scrollTrigger.kill(); tween.kill();
-      if (io) io.disconnect(); if (ro) ro.disconnect();
+      if (io) io.disconnect(); if (ro) ro.disconnect(); if (nearIo) nearIo.disconnect();
       if (pickMq.removeEventListener) pickMq.removeEventListener('change', onPick);
       [canvas, lines, bar].concat(labels.length ? [labels[0].el.parentNode, srList] : []).forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
       sec.classList.remove('is-narrow'); sec.classList.remove('is-short'); posterImg.style.cssText = '';
@@ -613,6 +698,18 @@
              narrow stages (the phone frames can move a part back at a different story frame than the laptop frames)
    anchors   JSON file: { land: { pts: [ { key: [x, y] }, ... one per frame ] }, port: {...} }, x and y 0..1 of the frame;
              a row may be null (no parts on show): labels hide on that frame
+   cards     (optional) part cards: each label's tag becomes a button that brings its part forward with a card
+             (film/parts.js reads the same config): { dir (folder of the pictures, from the page), pics { key: [file,
+             width, height, alt] }, more { key: [extra lines] } }; without it tags are plain and the layer is hidden
+             from screen readers, as before (the facts are always in the visually hidden list)
+   bases     (optional) { a: folder, b: folder, c: folder }: the film's folder per palette (data-palette on <html>)
+   stagesFrom (optional) a selector inside the film for a list (li > b + span): stage i takes its number as kicker,
+             the b as its line and the span as a note under it (class film-note), so the words live once in the HTML
+   dotsOnly  (optional) labels are dots on the picture only: no phone fact line and no hidden list (hide the tags in CSS)
+   near      (optional, in screens) a film further down the page: no frame is asked for until the visitor is within
+             this many screen heights of the film (and has made a first move, as always)
+   idleMs    with no pointer, touch, wheel, key or scroll from the visitor, frame downloads start this long after the
+             page's load (default 6000); any of those starts them at once, and so does a page that loads scrolled
    reduced   { still: { land, port }, alt, w, h, list: true } a still shown only under reduced motion, under the stage,
              with the labels as a numbered list (style .film-still, .film-still-in, .film-still-list in the page)
 */

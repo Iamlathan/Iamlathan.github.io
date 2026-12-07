@@ -1,5 +1,6 @@
 /* Scroll film: a pinned stage with a canvas frame sequence, stage lines, a progress line and optional part labels.
-   The page sets the stage height (--sh), the sticky top (--stick) and the run length (--film-run, in stage heights). */
+   The page sets the stage height (--sh), the sticky top (--stick) and the run length (--film-run, in stage heights),
+   and its colors: --film-bg (stage), --film-accent (dots, progress line), --film-num (tag numbers). */
 .film{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;overflow-x:clip;background:var(--film-bg,#0e0f10)}
 .film > *{grid-area:1/1}
 .film-stage{position:relative;height:var(--sh,100vh);overflow:hidden;z-index:1;background:var(--film-bg,#0e0f10)}
@@ -24,26 +25,35 @@
 
 /* progress */
 .film-bar{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:3;pointer-events:none;background:rgba(255,255,255,.08)}
-.film-bar i{position:absolute;inset:0;background:var(--film-accent,#c1121f);transform-origin:0 50%;transform:scaleX(0)}
+.film-bar i{position:absolute;inset:0;background:var(--film-accent,#ff3b30);transform-origin:0 50%;transform:scaleX(0)}
 
-/* part labels: a dot on the part, a 1 px lead line and a small tag */
+/* part labels: a dot on the part, a 1 px lead line and a small tag. A label that is off is also out of reach:
+   it cannot be clicked or take the keyboard focus (visibility follows the fade) */
 .film-labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.film-label{position:absolute;left:0;top:0;opacity:0;transition:opacity 300ms ease}
-.film-label.on{opacity:1}
-.film-dot{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--film-accent,#c1121f);box-shadow:0 0 0 4px rgba(193,18,31,.28)}
+.film-label{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transition:opacity 300ms ease,visibility 0s linear 300ms}
+.film-label.on{opacity:1;visibility:visible;transition:opacity 300ms ease,visibility 0s}
+.film-dot{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--film-accent,#ff3b30);box-shadow:0 0 0 4px rgba(255,59,48,.28);box-shadow:0 0 0 4px color-mix(in srgb,var(--film-accent,#ff3b30) 28%,transparent)}
 .film-lead{position:absolute;left:0;top:0;height:1px;width:0;background:rgba(237,238,240,.55);transform-origin:0 50%}
-.film-tag{position:absolute;left:0;top:0;width:max-content;max-width:230px;padding:8px 11px 9px;border-radius:8px;background:rgba(14,15,16,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#edeef0;font-size:14px;line-height:1.35}
-@supports ((-webkit-backdrop-filter:blur(8px)) or (backdrop-filter:blur(8px))){
-  .film-tag{background:rgba(14,15,16,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-}
+.film-tag{position:absolute;left:0;top:0;width:max-content;max-width:230px;margin:0;padding:8px 11px 9px;border:0;border-radius:8px;background:#0e0f10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#edeef0;font-size:14px;line-height:1.35;text-align:left}
 .film-tag b{display:block;font-weight:600}
-.film-tag b span{color:var(--film-accent-t,#ff6b74);margin-right:6px;font-variant-numeric:tabular-nums}
+.film-tag b span{color:var(--film-num,#b9bec4);margin-right:6px;font-variant-numeric:tabular-nums}
 .film-tag em{display:block;font-style:normal;color:#c9cdd2;margin-top:2px}
 .film.is-narrow .film-tag{font-size:12.5px;padding:6px 9px}
 .film.is-narrow .film-tag em{display:none}
 .film.is-short .film-tag{padding:4px 7px}
 .film.is-short .film-tag b{font-size:0;letter-spacing:0}
 .film.is-short .film-tag b span{font-size:12.5px;margin:0}
+/* tags that open a card are buttons: they and their dots take the pointer while their label is on, and each has a
+   tap area of at least 44 px that does not change the tag's own box */
+button.film-tag{cursor:pointer;-webkit-appearance:none;appearance:none}
+/* the stage is pinned in view, so focusing a button in it must never scroll the page (a scroll plays the film):
+   the negative margin cancels the page's scroll padding for these buttons */
+.film-stage button{scroll-margin:-120px 0}
+.film-label.on button.film-tag,.film-label.on .film-dot[data-part]{pointer-events:auto}
+.film-dot[data-part]{cursor:pointer}
+button.film-tag::after,.film-dot[data-part]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.film-dot[data-part]::after{width:28px;height:28px}
+@media (pointer:coarse){.film-dot[data-part]::after{width:44px;height:44px}}
 
 /* phone fact line under the stage lines (label films) */
 .film-fact{margin:0;opacity:0;transition:opacity 200ms ease}
