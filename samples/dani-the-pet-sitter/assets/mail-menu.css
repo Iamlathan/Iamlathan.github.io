@@ -1,0 +1,32 @@
+/*
+  The email menu on Dani's page (built by mail-menu.js). The page fetches both files only once a visitor reaches for an
+  email link: an "Email Dani" button or an email link inside a sentence. With scripts off they all stay plain email
+  links. A link inside a sentence keeps its own look; nothing here styles it.
+  A small cream panel hung 8 px from its button or from the words of its link, at the floating level: the card corner
+  and the floating shadow, rows
+  48 px tall in the body font with the 2 px pine focus ring inside them, and a thin meadow line above the mail app row.
+  It settles in 180 ms from the edge of its button and closes in 120 ms; with reduced motion it only fades. Closed, it
+  takes no room on the page at all. .is-up is set when it opens above its button.
+*/
+.mail-row{position:relative}
+.mail-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:10;width:224px;max-width:calc(100vw - 32px);padding:8px;border-radius:var(--r-card);background:var(--cream);box-shadow:var(--sh-float);color:var(--bark);font:500 1.0625rem/1.3 var(--body);text-align:left;opacity:0;transition:opacity 120ms ease;transition:opacity 120ms ease,display 120ms allow-discrete}
+.mail-menu.is-open{display:block;opacity:1;transition:opacity 180ms ease}
+@starting-style{.mail-menu.is-open{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .mail-menu{transform:scale(.97);transition:opacity 120ms ease,transform 120ms var(--ease);transition:opacity 120ms ease,transform 120ms var(--ease),display 120ms allow-discrete}
+  .mail-menu.is-open{transform:none;transition:opacity 180ms ease,transform 180ms var(--ease)}
+  @starting-style{.mail-menu.is-open{transform:scale(.97)}}
+}
+.mail-list{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+/* the mail app and Copy address are set apart from the three web mail rows */
+.mail-list .mail-sep{margin-top:6px;padding-top:6px;border-top:1.5px solid var(--meadow-35)}
+.mail-opt{display:flex;align-items:center;width:100%;min-height:48px;margin:0;padding:10px 14px;border:0;border-radius:var(--r-chip);background:transparent;color:var(--bark);font:inherit;text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;transition:background-color 200ms ease,color 200ms ease}
+.mail-opt:active{background:var(--meadow-22);color:var(--pine)}
+.mail-opt:focus-visible{outline:2px solid var(--pine);outline-offset:-2px;border-radius:var(--r-chip)}
+@media (hover:hover) and (pointer:fine){
+  .mail-opt:hover{background:var(--meadow-14);color:var(--pine)}
+  .mail-opt:hover:active{background:var(--meadow-22)}
+}
+/* "Copied" shows as a line at the foot of the list, which stays open while it shows */
+.mail-menu .copy-note{display:block;margin:0;padding:6px 14px 8px;font-size:1rem;font-weight:600;line-height:1.35;color:var(--pine);white-space:normal}
+.mail-menu .copy-note:empty{padding:0}

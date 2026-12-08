@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dani the Pet Sitter | Pet sitting around Jonesville, NC</title>
-<meta name="description" content="Pet sitting, drop-in visits, house sitting and farm chores in Elkin, Jonesville, Wilkes County, Hamptonville and Union Grove, NC, from a former registered vet tech.">
+<meta name="description" content="Pet sitting, drop-in visits, house sitting, overnight stays and farm chores in Surry, Yadkin and Wilkes counties, NC, from a former registered vet tech.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FBF7EC">
 <meta property="og:title" content="Dani the Pet Sitter">
@@ -118,6 +118,55 @@ ul,ol{list-style:none;padding:0}
   .top .btn{padding:8px 18px}
 }
 @media (min-width:1100px){.nav{display:block}}
+
+/* phone menu: below 1100px the five section links open from the Menu button. With scripts off they show as a row under the bar instead. */
+.menu-btn{display:none}
+@media (max-width:1099.98px){
+  html:not(.js) .top .wrap{flex-wrap:wrap;row-gap:4px;padding-top:12px}
+  html:not(.js) .nav{display:block;order:3;flex:1 0 100%;padding-bottom:8px}
+  html:not(.js) .nav ul{flex-wrap:wrap;gap:0 20px}
+
+  .js .nav{display:block;margin-left:auto;margin-right:-4px}
+  .js .menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:8px 18px 8px 14px;border:0;border-radius:999px;background:var(--meadow-22);color:var(--pine);font:600 1rem/1.2 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease),background-color 200ms ease}
+  .js .menu-btn:active{transform:scale(.97)}
+  .js .menu-btn[aria-expanded="true"]{background:var(--meadow-35)}
+  .menu-ic{width:20px;height:20px;flex:none;overflow:visible}
+  .menu-ic path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transform-box:view-box;transform-origin:10px 10px}
+  .menu-btn[aria-expanded="true"] .l1{transform:rotate(45deg) translateY(4.5px)}
+  .menu-btn[aria-expanded="true"] .l2{opacity:0}
+  .menu-btn[aria-expanded="true"] .l3{transform:rotate(-45deg) translateY(-4.5px)}
+
+  .js .nav ul{display:none;position:absolute;top:calc(100% + 8px);left:var(--m);right:var(--m);padding:8px;background:var(--cream);border-radius:var(--r-card);box-shadow:var(--sh-float);transform-origin:top right}
+  .js .nav.open ul{display:block}
+  .js .nav li+li{border-top:2px solid var(--meadow-14)}
+  .js .nav ul a{display:flex;width:100%;min-height:48px;padding:10px 14px;border-radius:var(--r-chip);font-size:1.125rem;text-decoration:none;transition:background-color 200ms ease,color 200ms ease}
+  .js .nav ul a:active{background:var(--meadow-14);color:var(--pine)}
+}
+@media (max-width:1099.98px) and (hover:hover) and (pointer:fine){
+  .js .menu-btn:hover{background:var(--meadow-35)}
+  .js .nav ul a:hover{background:var(--meadow-14);color:var(--pine)}
+}
+@media (max-width:1099.98px) and (prefers-reduced-motion:no-preference){
+  .menu-ic path{transition:transform 200ms var(--ease),opacity 150ms ease}
+  .js .nav.open ul{transition:opacity 160ms var(--ease),transform 160ms var(--ease)}
+  @starting-style{.js .nav.open ul{opacity:0;transform:translateY(-6px) scale(.98)}}
+}
+/* 600px and up: a smaller card under the button side of the bar */
+@media (min-width:600px) and (max-width:1099.98px){
+  .js .nav ul{left:auto;width:18rem}
+}
+/* 380 to 479px: only the drawn icon fits beside Email Dani, so the word Menu is kept for screen readers */
+@media (min-width:380px) and (max-width:479.98px){
+  .js .menu-btn{padding:0}
+  .menu-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
+/* under 380px the bar has no room beside the name and Email Dani, so the button sits on its own row under the name */
+@media (max-width:379.98px){
+  .js .top .wrap{flex-wrap:wrap;row-gap:4px;padding-top:12px}
+  .js .nav{order:3;flex:1 0 100%;margin:0 0 12px}
+}
+/* scripts off, 900 to 1099px: the bar stays on screen and is taller with the link row, so jumps leave room for it */
+@media (min-width:900px) and (max-width:1099.98px){html:not(.js){scroll-padding-top:156px}}
 
 /* hero */
 .hero{padding-top:clamp(28px,5vw,72px);padding-bottom:calc(var(--sec) * .7 + var(--hill))}
@@ -313,7 +362,7 @@ ul,ol{list-style:none;padding:0}
 .form-card .lead{margin-top:12px}
 form{margin-top:clamp(22px,3vw,30px)}
 .fields{display:grid;gap:18px}
-.field{display:grid;gap:6px;min-width:0}
+.field{display:grid;gap:6px;min-width:0;align-content:start}
 .field label{font-weight:600;color:var(--pine);line-height:1.3;white-space:nowrap}
 .field label span{font-weight:400;color:var(--bark)}
 .field input,.field select,.field textarea{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--pine-80);border-radius:var(--r-chip);background:var(--cream);color:var(--bark);font:400 1rem/1.4 var(--body);-webkit-appearance:none;appearance:none}
@@ -383,9 +432,11 @@ form{margin-top:clamp(22px,3vw,30px)}
 .foot-grid{display:grid;gap:36px}
 .foot-name{font-family:var(--head);font-weight:500;font-size:clamp(1.5rem,1.3rem + 1vw,2rem);color:var(--pine);line-height:1.1;letter-spacing:-.01em}
 .foot-label{font-weight:600;color:var(--pine);margin-top:20px}
-.foot-call{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
-.foot-call .btn{flex:1 1 100%;white-space:nowrap}
-@media (min-width:480px){.foot-call .btn{flex:0 0 auto;min-width:12.5rem}}
+/* her address as plain text, so it can be copied by hand: one click selects all of it */
+.foot-addr{width:fit-content;max-width:100%;margin-top:4px;color:var(--bark);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.foot-mail{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.foot-mail .btn{flex:1 1 100%;white-space:nowrap}
+@media (min-width:480px){.foot-mail .btn{flex:0 0 auto;min-width:12.5rem}}
 .foot-links{display:flex;flex-wrap:wrap;gap:4px 24px}
 .foot-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;text-decoration-color:var(--meadow);transition:text-decoration-color 200ms ease}
 .foot-links svg{width:12px;height:12px}
@@ -420,7 +471,8 @@ form{margin-top:clamp(22px,3vw,30px)}
   <div class="wrap">
     <a class="brand" href="#top">Dani the Pet Sitter</a>
     <nav class="nav" aria-label="Sections">
-      <ul>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><svg class="menu-ic" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="l1" d="M3 5.5h14"/><path class="l2" d="M3 10h14"/><path class="l3" d="M3 14.5h14"/></svg><span class="menu-word">Menu</span></button>
+      <ul id="nav-list">
         <li><a href="#services">Services</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#reviews">Reviews</a></li>
@@ -429,7 +481,7 @@ form{margin-top:clamp(22px,3vw,30px)}
       </ul>
     </nav>
     <div class="top-cta">
-      <a class="btn btn-pine" href="tel:+16143273179">Call Dani</a>
+      <a class="btn btn-pine" href="mailto:drsellers2@gmail.com?subject=Pet%20sitting%20request">Email Dani</a>
       <a class="btn btn-sun" href="#request">Request a Visit</a>
     </div>
   </div>
@@ -441,17 +493,19 @@ form{margin-top:clamp(22px,3vw,30px)}
     <div class="wrap hero-grid">
       <div>
         <h1>Dani the <span class="nw">Pet Sitter</span></h1>
-        <p class="lead">Drop-in visits, house sitting, dog walks and farm chores around Jonesville, NC, from a former registered <span class="nw">vet tech</span> who comes to <span class="nw">your home.</span></p>
+        <p class="lead">Drop-in visits, house sitting, overnight stays, dog walks and farm chores around Jonesville, NC, from a former registered <span class="nw">vet tech</span> who comes to <span class="nw">your home.</span></p>
         <div class="cta">
           <a class="btn btn-sun" href="#request">Request a Visit</a>
-          <a class="btn btn-pine" href="https://www.rover.com/members/danielle-s-experienced-pet-sitter-former-rvt/" target="_blank" rel="noopener">Book on Rover<svg aria-hidden="true" focusable="false"><use href="#out"/></svg><span class="vh"> (opens in a new tab)</span></a>
+          <a class="btn btn-pine" href="mailto:drsellers2@gmail.com?subject=Pet%20sitting%20request">Email Dani</a>
         </div>
-        <p class="book-how">Dogs and cats book on Rover, and farm animals, lizards and other pets book with <span class="nw">Dani directly.</span></p>
+        <p class="book-how">Book with Dani directly: send a request or <span class="nw">email her.</span></p>
       </div>
       <div class="hero-art">
         <span class="sun" aria-hidden="true"></span>
         <span class="tint" aria-hidden="true"></span>
+        <!-- PHOTO SLOT hero-main: hero.jpg 1600 x 1067, hero-800.jpg 800 x 533. To swap: keep the same file names and sizes, then update the alt text. -->
         <div class="pic pic-hero"><img src="assets/photos/hero.jpg" srcset="assets/photos/hero-800.jpg 800w, assets/photos/hero.jpg 1600w" sizes="(min-width: 960px) 800px, 96vw" width="1600" height="1067" alt="A golden retriever lying in a green field of yellow dandelions with its tongue out." fetchpriority="high"></div>
+        <!-- PHOTO SLOT hero-inset: hero-cat-tall.jpg 800 x 1000, hero-cat-tall-400.jpg 400 x 500. To swap: keep the same file names and sizes, then update the alt text. -->
         <div class="pic pic-inset"><img src="assets/photos/hero-cat-tall.jpg" srcset="assets/photos/hero-cat-tall-400.jpg 400w, assets/photos/hero-cat-tall.jpg 800w" sizes="(min-width: 960px) 190px, (min-width: 680px) 208px, 31vw" width="800" height="1000" alt="An orange cat sitting on a sunny lawn."></div>
       </div>
     </div>
@@ -483,13 +537,15 @@ form{margin-top:clamp(22px,3vw,30px)}
       <div class="svc">
         <div class="svc-pics rv-f">
           <span class="tint" aria-hidden="true"></span>
+          <!-- PHOTO SLOT services-visit: visit-cat-1600.jpg 1600 x 1068, visit-cat-800.jpg 800 x 534. To swap: keep the same file names and sizes, then update the alt text. -->
           <div class="pic pic-visit"><img src="assets/photos/visit-cat-1600.jpg" srcset="assets/photos/visit-cat-800.jpg 800w, assets/photos/visit-cat-1600.jpg 1600w" sizes="(min-width: 1440px) 850px, (min-width: 900px) 60vw, (min-width: 580px) 545px, 95vw" width="1600" height="1068" loading="lazy" alt="An orange and white cat sitting in long grass in a garden."></div>
+          <!-- PHOTO SLOT services-walk: walk-dog.jpg 1200 x 801, walk-dog-800.jpg 800 x 534. To swap: keep the same file names and sizes, then update the alt text. -->
           <div class="pic pic-walk"><img src="assets/photos/walk-dog.jpg" srcset="assets/photos/walk-dog-800.jpg 800w, assets/photos/walk-dog.jpg 1200w" sizes="(min-width: 580px) 500px, 86vw" width="1200" height="801" loading="lazy" alt="A shaggy little dog running across a grassy field."></div>
         </div>
         <ul class="svc-list" role="list">
           <li>
-            <h3>House sitting</h3>
-            <p>Dani house-sits in your home, so your pets stay put while you are away.</p>
+            <h3>House sitting and overnight stays</h3>
+            <p>Dani stays overnight at your home while you are away, so your pets stay put and are not alone at night.</p>
           </li>
           <li>
             <h3>Drop-in visits</h3>
@@ -511,7 +567,7 @@ form{margin-top:clamp(22px,3vw,30px)}
           </li>
           <li>
             <h3>Cats, dogs and small pets</h3>
-            <p>Dani is experienced with cats, with dogs of all sizes and with a few other small animals. Her Rover profile also lists senior dog and special needs experience. Lizards and other small pets book with Dani directly.</p>
+            <p>Dani is experienced with cats, with dogs of all sizes and with a few other small animals. Her Rover profile also lists senior dog and special needs experience. She looks after lizards and other small pets too.</p>
           </li>
           <li>
             <h3>Nail trims, dog park and vet trips</h3>
@@ -557,6 +613,7 @@ form{margin-top:clamp(22px,3vw,30px)}
         </ol>
         <div class="steps-pic">
           <span class="tint" aria-hidden="true"></span>
+          <!-- PHOTO SLOT steps: steps-kitten-1600.jpg 1600 x 1067, steps-kitten-800.jpg 800 x 533. To swap: keep the same file names and sizes, then update the alt text. -->
           <div class="pic pic-steps"><img src="assets/photos/steps-kitten-1600.jpg" srcset="assets/photos/steps-kitten-800.jpg 800w, assets/photos/steps-kitten-1600.jpg 1600w" sizes="(min-width: 1440px) 720px, (min-width: 900px) 50vw, (min-width: 490px) 795px, 163vw" width="1600" height="1067" loading="lazy" alt="A kitten stepping through grass under leafy plants."></div>
         </div>
       </div>
@@ -569,6 +626,7 @@ form{margin-top:clamp(22px,3vw,30px)}
       <div class="rev-grid">
         <div class="rev-side">
           <p class="rating" role="img" aria-label="5.0 out of 5 on Rover"><b>5.0</b> <span class="stars" aria-hidden="true"><svg focusable="false"><use href="#star"/></svg><svg focusable="false"><use href="#star"/></svg><svg focusable="false"><use href="#star"/></svg><svg focusable="false"><use href="#star"/></svg><svg focusable="false"><use href="#star"/></svg></span> <span>out of 5 on Rover</span></p>
+          <!-- PHOTO SLOT reviews: reviews-cat.jpg 1200 x 800, reviews-cat-800.jpg 800 x 533. To swap: keep the same file names and sizes, then update the alt text. -->
           <div class="pic pic-rev rv-f"><img src="assets/photos/reviews-cat.jpg" srcset="assets/photos/reviews-cat-800.jpg 800w, assets/photos/reviews-cat.jpg 1200w" sizes="(min-width: 1000px) 555px, (min-width: 490px) 495px, 102vw" width="1200" height="800" loading="lazy" alt="A black cat standing on a green lawn."></div>
           <p><a class="txt-link" href="https://www.rover.com/members/danielle-s-experienced-pet-sitter-former-rvt/" target="_blank" rel="noopener">Read more reviews on Rover<span class="vh"> (opens in a new tab)</span></a></p>
         </div>
@@ -628,9 +686,13 @@ form{margin-top:clamp(22px,3vw,30px)}
         <p class="follow">Follow along on <a class="txt-link" href="https://www.tiktok.com/@danithepetsitter" target="_blank" rel="noopener">TikTok<span class="vh"> (opens in a new tab)</span></a> and <a class="txt-link" href="https://www.instagram.com/dani_thepetsitter/" target="_blank" rel="noopener">Instagram<span class="vh"> (opens in a new tab)</span></a>.</p>
       </div>
       <ul class="farm rv" role="list">
+        <!-- PHOTO SLOT farm-goat: farm-goat.jpg 1200 x 800, farm-goat-800.jpg 800 x 533. To swap: keep the same file names and sizes, then update the alt text. -->
         <li class="f-goat"><div class="pic"><img src="assets/photos/farm-goat.jpg" srcset="assets/photos/farm-goat-800.jpg 800w, assets/photos/farm-goat.jpg 1200w" sizes="(min-width: 1000px) 446px, 85vw" width="1200" height="800" loading="lazy" alt="A brown goat resting in green grass."></div><span class="tag"><span aria-hidden="true">🐐</span> Goats</span></li>
+        <!-- PHOTO SLOT farm-horse: farm-horse.jpg 1200 x 868, farm-horse-800.jpg 800 x 578. To swap: keep the same file names and sizes, then update the alt text. -->
         <li class="f-horse"><div class="pic"><img src="assets/photos/farm-horse.jpg" srcset="assets/photos/farm-horse-800.jpg 800w, assets/photos/farm-horse.jpg 1200w" sizes="(min-width: 1000px) 555px, (min-width: 600px) 78vw, 100vw" width="1200" height="868" loading="lazy" alt="A horse looking over a black board fence in a green pasture."></div><span class="tag"><span aria-hidden="true">🐴</span> Horses</span></li>
+        <!-- PHOTO SLOT farm-hens: farm-hens.jpg 1200 x 900, farm-hens-800.jpg 800 x 600. To swap: keep the same file names and sizes, then update the alt text. -->
         <li class="f-hens"><div class="pic"><img src="assets/photos/farm-hens.jpg" srcset="assets/photos/farm-hens-800.jpg 800w, assets/photos/farm-hens.jpg 1200w" sizes="(min-width: 1000px) 400px, 75vw" width="1200" height="900" loading="lazy" alt="Two fluffy tan and white hens on grass."></div><span class="tag"><span aria-hidden="true">🐔</span> Chickens</span></li>
+        <!-- PHOTO SLOT farm-dog: farm-dog.jpg 1200 x 800, farm-dog-800.jpg 800 x 533. To swap: keep the same file names and sizes, then update the alt text. -->
         <li class="f-dog"><div class="pic"><img src="assets/photos/farm-dog.jpg" srcset="assets/photos/farm-dog-800.jpg 800w, assets/photos/farm-dog.jpg 1200w" sizes="(min-width: 1000px) 446px, 85vw" width="1200" height="800" loading="lazy" alt="A tan dog running through tall weeds with a stick in its mouth."></div><span class="tag"><span aria-hidden="true">🐶</span> Dogs</span></li>
       </ul>
     </div>
@@ -641,20 +703,24 @@ form{margin-top:clamp(22px,3vw,30px)}
       <div class="area-grid">
         <div class="area-text">
           <h2>Where Dani works</h2>
-          <p class="lead">Dani is based in Jonesville, NC, and comes to homes in these places.</p>
+          <p class="lead">Dani is based in Jonesville, NC, and travels up to 30 miles to homes in and around Surry, Yadkin and Wilkes counties.</p>
           <ul class="towns" role="list">
+            <li>Mount Airy</li>
+            <li>Ararat</li>
             <li>Elkin</li>
             <li>Jonesville</li>
-            <li>Wilkes County</li>
             <li>Hamptonville</li>
             <li>Union Grove</li>
+            <li>Swan Creek</li>
+            <li>Clemmons</li>
+            <li>Wilkes County</li>
           </ul>
           <p class="after">Not sure you are in range? Add your town to the notes on your request.</p>
         </div>
         <!-- Service area map -->
         <figure class="map-card rv">
           <figcaption>Service area</figcaption>
-          <iframe src="https://maps.google.com/maps?q=Jonesville%2C%20NC&amp;z=10&amp;output=embed" title="Map of the area around Jonesville, NC" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <iframe src="https://maps.google.com/maps?q=Jonesville%2C%20NC&amp;z=9&amp;output=embed" title="Map of the area around Jonesville, NC" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </figure>
         <!-- End of service area map -->
       </div>
@@ -667,7 +733,7 @@ form{margin-top:clamp(22px,3vw,30px)}
       <div class="form-card">
         <h2>Request a Visit</h2>
         <div id="form-wrap">
-          <p class="lead">For farm animals, lizards and other pets, book with Dani directly. Tell Dani about your pets and your dates, or reach her by text or call at <span class="nw">614-327-3179</span>.</p>
+          <p class="lead">Book with Dani directly. Tell her about your pets and your dates here, or <a class="txt-link" href="mailto:drsellers2@gmail.com?subject=Pet%20sitting%20request">email her</a>.</p>
           <form id="visit-form" method="post" novalidate>
             <div class="fields">
               <div class="field">
@@ -676,13 +742,13 @@ form{margin-top:clamp(22px,3vw,30px)}
                 <p class="err" id="e-name" hidden>Add your name so Dani knows who is asking.</p>
               </div>
               <div class="field">
-                <label for="f-phone">Phone <span>(required)</span></label>
-                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
-                <p class="err" id="e-phone" hidden>Add a phone number with the area code.</p>
+                <label for="f-email">Email <span>(required)</span></label>
+                <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+                <p class="err" id="e-email" hidden>Add your email so Dani can reply.</p>
               </div>
               <div class="field full">
-                <label for="f-email">Email</label>
-                <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">
+                <label for="f-phone">Phone <span>(optional)</span></label>
+                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
               </div>
               <div class="field full">
                 <label for="f-pets">Pets <span>(kind and how many)</span></label>
@@ -700,7 +766,7 @@ form{margin-top:clamp(22px,3vw,30px)}
                 <label for="f-service">Service</label>
                 <select id="f-service" name="service">
                   <option>Drop-in visits</option>
-                  <option>House sitting</option>
+                  <option>House sitting and overnight stays</option>
                   <option>Dog walking</option>
                   <option>Farm chores</option>
                   <option>Nail trim</option>
@@ -721,20 +787,25 @@ form{margin-top:clamp(22px,3vw,30px)}
             </div>
             <div class="send">
               <button class="btn btn-sun" id="send" type="submit" disabled>Request a Visit</button>
-              <noscript><p>This preview form needs scripts turned on. Text or call Dani at <span class="nw">614-327-3179</span>.</p></noscript>
+              <noscript><p>This preview form needs scripts turned on. <a class="txt-link" href="mailto:drsellers2@gmail.com?subject=Pet%20sitting%20request">Email Dani</a> instead.</p></noscript>
             </div>
           </form>
         </div>
         <div class="thanks" id="thanks" tabindex="-1" role="status" hidden>
           <h3 id="thanks-title">Thank you.</h3>
           <p>This is a preview page, so your request was not sent.</p>
-          <p>For now, text or call Dani at <span class="nw">614-327-3179</span>.</p>
+          <p>For now, <a class="txt-link" href="mailto:drsellers2@gmail.com?subject=Pet%20sitting%20request">email Dani</a>.</p>
           <button class="btn btn-pine" id="again" type="button">Back to the form</button>
         </div>
-        <p class="under">Dogs and cats: <a class="txt-link" href="https://www.rover.com/members/danielle-s-experienced-pet-sitter-former-rvt/" target="_blank" rel="noopener">book on Rover<span class="vh"> (opens in a new tab)</span></a></p>
+        <p class="under">Find Dani on <a class="txt-link" href="https://www.tiktok.com/@danithepetsitter" target="_blank" rel="noopener">TikTok<span class="vh"> (opens in a new tab)</span></a>, <a class="txt-link" href="https://www.instagram.com/dani_thepetsitter/" target="_blank" rel="noopener">Instagram<span class="vh"> (opens in a new tab)</span></a> and <a class="txt-link" href="https://nextdoor.com/pages/dani-the-pet-sitter" target="_blank" rel="noopener">Nextdoor<span class="vh"> (opens in a new tab)</span></a>.</p>
+        <!--
+        SOCIAL SLOT: hidden until Dani sends her link; put the link in href and move the line out of this comment, into the sentence above.
+        <a class="txt-link" href="FACEBOOK-LINK" target="_blank" rel="noopener">Facebook<span class="vh"> (opens in a new tab)</span></a>
+        -->
       </div>
       <div class="req-pic rv-f">
         <span class="tint" aria-hidden="true"></span>
+        <!-- PHOTO SLOT request: request-dog.jpg 1200 x 857, request-dog-800.jpg 800 x 571. To swap: keep the same file names and sizes, then update the alt text. -->
         <div class="pic pic-req"><img src="assets/photos/request-dog.jpg" srcset="assets/photos/request-dog-800.jpg 800w, assets/photos/request-dog.jpg 1200w" sizes="(min-width: 1000px) 660px, (min-width: 500px) 445px, 91vw" width="1200" height="857" loading="lazy" alt="A fluffy white dog running toward the camera across a clover lawn."></div>
       </div>
     </div>
@@ -751,7 +822,7 @@ form{margin-top:clamp(22px,3vw,30px)}
       <div class="qs rv" id="qs">
         <details class="q" name="questions" open>
           <summary><span class="q-row"><span class="q-t">How do I book?</span><span class="q-ic" aria-hidden="true"><svg focusable="false"><use href="#down"/></svg></span></span></summary>
-          <p class="q-a">Dogs and cats book through Rover, on Dani’s profile. For farm animals, lizards and other pets, send a request with the form on this page, or text or call <span class="nw">614-327-3179</span>.</p>
+          <p class="q-a">Send a request with the form on this page, or <a class="txt-link" href="mailto:drsellers2@gmail.com?subject=Pet%20sitting%20request">email Dani</a>. Every booking is made with Dani directly.</p>
         </details>
         <details class="q" name="questions">
           <summary><span class="q-row"><span class="q-t">Can Dani give my pet medication?</span><span class="q-ic" aria-hidden="true"><svg focusable="false"><use href="#down"/></svg></span></span></summary>
@@ -763,7 +834,7 @@ form{margin-top:clamp(22px,3vw,30px)}
         </details>
         <details class="q" name="questions">
           <summary><span class="q-row"><span class="q-t">What is the difference between a drop-in visit and house sitting?</span><span class="q-ic" aria-hidden="true"><svg focusable="false"><use href="#down"/></svg></span></span></summary>
-          <p class="q-a">A drop-in visit is a stop at your home to check on your pets, for walks or play time. With house sitting, Dani looks after your pets and your home while you are away. Not sure which fits? Choose “Not sure yet” on the request form.</p>
+          <p class="q-a">A drop-in visit is a stop at your home to check on your pets, for walks or play time. With house sitting, Dani stays overnight at your home and looks after your pets and your home while you are away. Not sure which fits? Choose “Not sure yet” on the request form.</p>
         </details>
         <details class="q" name="questions">
           <summary><span class="q-row"><span class="q-t">Can my pet stay at Dani’s home?</span><span class="q-ic" aria-hidden="true"><svg focusable="false"><use href="#down"/></svg></span></span></summary>
@@ -771,7 +842,7 @@ form{margin-top:clamp(22px,3vw,30px)}
         </details>
         <details class="q" name="questions">
           <summary><span class="q-row"><span class="q-t">Can Dani help at the last minute?</span><span class="q-ic" aria-hidden="true"><svg focusable="false"><use href="#down"/></svg></span></span></summary>
-          <p class="q-a">Ask. One Rover client wrote that they needed someone last minute and Dani was able to help. For short notice, text or call <span class="nw">614-327-3179</span>.</p>
+          <p class="q-a">Ask. One Rover client wrote that they needed someone last minute and Dani was able to help. For short notice, say so in the notes on your request, or <a class="txt-link" href="mailto:drsellers2@gmail.com?subject=Pet%20sitting%20request">email Dani</a>.</p>
         </details>
       </div>
     </div>
@@ -784,16 +855,21 @@ form{margin-top:clamp(22px,3vw,30px)}
     <div class="foot-grid">
       <div>
         <p class="foot-name">Dani the Pet Sitter</p>
-        <p class="foot-label">Text or call</p>
-        <div class="foot-call">
-          <a class="btn btn-pine" href="sms:+16143273179">Text 614-327-3179</a>
-          <a class="btn btn-pine" href="tel:+16143273179">Call 614-327-3179</a>
+        <p class="foot-label">Get in touch</p>
+        <p class="foot-addr">drsellers2@gmail.com</p>
+        <div class="foot-mail">
+          <a class="btn btn-pine" href="mailto:drsellers2@gmail.com?subject=Pet%20sitting%20request">Email Dani</a>
         </div>
       </div>
       <ul class="foot-links" role="list">
         <li><a href="https://www.tiktok.com/@danithepetsitter" target="_blank" rel="noopener">TikTok<svg aria-hidden="true" focusable="false"><use href="#out"/></svg><span class="vh"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.instagram.com/dani_thepetsitter/" target="_blank" rel="noopener">Instagram<svg aria-hidden="true" focusable="false"><use href="#out"/></svg><span class="vh"> (opens in a new tab)</span></a></li>
-        <li><a href="https://www.rover.com/members/danielle-s-experienced-pet-sitter-former-rvt/" target="_blank" rel="noopener">Rover<svg aria-hidden="true" focusable="false"><use href="#out"/></svg><span class="vh"> (opens in a new tab)</span></a></li>
+        <li><a href="https://nextdoor.com/pages/dani-the-pet-sitter" target="_blank" rel="noopener">Nextdoor<svg aria-hidden="true" focusable="false"><use href="#out"/></svg><span class="vh"> (opens in a new tab)</span></a></li>
+        <!--
+        SOCIAL SLOT: hidden until Dani sends her link; put the link in href and move the line out of this comment
+        <li><a href="FACEBOOK-LINK" target="_blank" rel="noopener">Facebook<svg aria-hidden="true" focusable="false"><use href="#out"/></svg><span class="vh"> (opens in a new tab)</span></a></li>
+        -->
+        <li><a href="https://www.rover.com/members/danielle-s-experienced-pet-sitter-former-rvt/" target="_blank" rel="noopener">Rover reviews<svg aria-hidden="true" focusable="false"><use href="#out"/></svg><span class="vh"> (opens in a new tab)</span></a></li>
       </ul>
     </div>
     <div class="foot-end">
@@ -809,6 +885,69 @@ form{margin-top:clamp(22px,3vw,30px)}
 <script>
 (function(){
   var d=document;
+
+  /* phone menu: the Menu button opens the section links; a link tap, Escape, a tap outside or focus moving away closes them. It and the email list both hang from the top bar, so opening one closes the other. */
+  var nav=d.querySelector('.nav'),mb=nav?nav.querySelector('.menu-btn'):null;
+  if(mb){
+    var isOpen=function(){return mb.getAttribute('aria-expanded')==='true'};
+    var setMenu=function(open,back){
+      if(open){nav.classList.add('open')}else{nav.classList.remove('open')}
+      mb.setAttribute('aria-expanded',open?'true':'false');
+      if(open){try{d.dispatchEvent(new CustomEvent('nav-menu',{detail:'open'}))}catch(err){}}
+      if(!open&&back){mb.focus()}
+    };
+    mb.addEventListener('click',function(){setMenu(!isOpen())});
+    nav.addEventListener('click',function(ev){var t=ev.target;if(t&&t.closest&&t.closest('a')){setMenu(false)}});
+    d.addEventListener('keydown',function(ev){
+      if((ev.key==='Escape'||ev.key==='Esc')&&isOpen()){setMenu(false,nav.contains(d.activeElement))}
+    });
+    d.addEventListener('click',function(ev){if(isOpen()&&!nav.contains(ev.target)){setMenu(false)}});
+    nav.addEventListener('focusout',function(ev){var to=ev.relatedTarget;if(isOpen()&&to&&!nav.contains(to)){setMenu(false)}});
+    d.addEventListener('mail-menu',function(ev){if(ev.detail==='open'&&isOpen()){setMenu(false)}});
+  }
+
+  /* email menu: the three Email Dani buttons and the email links inside sentences open a small list (Gmail, Outlook, Yahoo Mail, the mail app, copy the address). Its two files are fetched only when a visitor reaches for one of them (pointer over or down, touch, keyboard focus), never at page load. A press before they arrive waits for the list; if they cannot come within 4 seconds the button or link goes on as the plain email link. With scripts off they all stay plain email links. */
+  (function(){
+    var SEL='a.btn[href^="mailto:"],a.txt-link[href^="mailto:"]',root=d.documentElement;
+    if(!root.closest||!d.querySelector(SEL)){return}
+    var st=0,held=null;
+    function go(){
+      if(!held){return}
+      var h=held.getAttribute('href');
+      held.removeAttribute('data-mail-held');
+      held=null;
+      location.href=h;
+    }
+    function off(){st=3;root.setAttribute('data-mail-menu','off');go()}
+    function load(){
+      if(st){return}
+      st=1;
+      var l=d.createElement('link'),s=d.createElement('script');
+      l.rel='stylesheet';l.href='assets/mail-menu.css';
+      s.src='assets/mail-menu.js';s.async=true;
+      s.onerror=off;
+      d.head.appendChild(l);
+      d.head.appendChild(s);
+    }
+    d.addEventListener('mail-menu',function(ev){
+      if(ev.detail==='ready'){st=2;held=null}
+      else if(ev.detail==='off'){st=3;go()}
+    });
+    d.addEventListener('click',function(ev){
+      if(st>1||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey){return}
+      var a=ev.target&&ev.target.closest?ev.target.closest(SEL):null;
+      if(!a){return}
+      ev.preventDefault();
+      if(held){held.removeAttribute('data-mail-held')}
+      held=a;
+      a.setAttribute('data-mail-held','');
+      load();
+      setTimeout(function(){if(st<2){off()}},4000);
+    },true);
+    [].slice.call(d.querySelectorAll(SEL)).forEach(function(a){
+      ['pointerenter','pointerdown','touchstart','focusin'].forEach(function(t){a.addEventListener(t,load,{passive:true})});
+    });
+  })();
 
   /* reveal: once per block, never when reduced motion is on */
   var blocks=[].slice.call(d.querySelectorAll('.rv,.rv-f'));
@@ -910,9 +1049,9 @@ form{margin-top:clamp(22px,3vw,30px)}
     });
   });
 
-  /* the form: checks name and phone, then shows the thank you. It sends nothing. */
+  /* the form: checks name and email, then shows the thank you. A typed phone is not checked. It sends nothing. */
   var form=d.getElementById('visit-form'),wrap=d.getElementById('form-wrap'),thanks=d.getElementById('thanks'),send=d.getElementById('send');
-  var nameF=d.getElementById('f-name'),phoneF=d.getElementById('f-phone');
+  var nameF=d.getElementById('f-name'),emailF=d.getElementById('f-email');
   function mark(field,errId,bad){
     var e=d.getElementById(errId);
     if(bad){field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby',errId);e.hidden=false}
@@ -920,17 +1059,17 @@ form{margin-top:clamp(22px,3vw,30px)}
     return bad;
   }
   function nameBad(){return nameF.value.replace(/\s+/g,'')===''}
-  function phoneBad(){var n=phoneF.value.replace(/\D/g,'');return !(n.length===10||(n.length===11&&n.charAt(0)==='1'))}
+  function emailBad(){return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailF.value.replace(/^\s+|\s+$/g,''))}
   nameF.addEventListener('input',function(){if(nameF.hasAttribute('aria-invalid')){mark(nameF,'e-name',nameBad())}});
-  phoneF.addEventListener('input',function(){if(phoneF.hasAttribute('aria-invalid')){mark(phoneF,'e-phone',phoneBad())}});
+  emailF.addEventListener('input',function(){if(emailF.hasAttribute('aria-invalid')){mark(emailF,'e-email',emailBad())}});
   /* a fast second click right after the thank you shows, or right after the form comes back, does nothing */
   var hold=false;
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     if(hold||!thanks.hidden){return}
-    var b1=mark(nameF,'e-name',nameBad()),b2=mark(phoneF,'e-phone',phoneBad());
+    var b1=mark(nameF,'e-name',nameBad()),b2=mark(emailF,'e-email',emailBad());
     if(b1){nameF.focus();return}
-    if(b2){phoneF.focus();return}
+    if(b2){emailF.focus();return}
     var who=nameF.value.replace(/\s+/g,' ').replace(/^ | $/g,'').slice(0,40);
     d.getElementById('thanks-title').textContent='Thank you, '+who+'.';
     wrap.hidden=true;thanks.hidden=false;thanks.focus();
